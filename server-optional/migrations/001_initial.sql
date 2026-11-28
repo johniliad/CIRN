@@ -85,3 +85,13 @@ CREATE TABLE audit (
   CONSTRAINT fk_audit_user FOREIGN KEY (user_id) REFERENCES users(id),
   CONSTRAINT fk_audit_case FOREIGN KEY (case_id) REFERENCES cases(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Development/service-account bootstrap for the origin-secret deployment model.
+-- Replace these identities during organization-specific provisioning if a different
+-- service user or tenant model is required. The origin secret remains a separate secret.
+INSERT INTO tenants(id,name,created_at) VALUES
+  ('00000000-0000-4000-8000-000000000001','CIRN service tenant',UTC_TIMESTAMP());
+INSERT INTO users(id,tenant_id,display_name,active) VALUES
+  ('00000000-0000-4000-8000-000000000000','00000000-0000-4000-8000-000000000001','CIRN sync service',TRUE);
+INSERT INTO memberships(user_id,tenant_id,role) VALUES
+  ('00000000-0000-4000-8000-000000000000','00000000-0000-4000-8000-000000000001','SERVICE');

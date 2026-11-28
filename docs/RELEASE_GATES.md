@@ -35,9 +35,10 @@ Development-chain residual advisories affect `@vitest/mocker`, `tinypool`, `vite
    - Tests: `tests/sync/conflict.test.ts` verifies client-side conflict/idempotency semantics; PHP files pass `php -l` syntax checks. There is no executing Slim/MySQL integration test.
    - Exact reason: Composer and a MySQL 8 service are unavailable in the local environment. The server source is present but is not release-cleared.
 
-3. **Optional server authentication is proxy-dependent**
-   - File: `server-optional/public/index.php` middleware reads `x-cirn-authenticated-user` and optionally accepts a development identity.
-   - Exact reason: no organization identity provider or authenticated reverse proxy is available here. Deployment documentation requires TLS, authentication, tenant/case authorization, secure token/cookie controls and rate limiting, but those infrastructure controls are not executable or verified in this repository gate.
+3. **Optional server uses an origin gate plus service identity, not per-user authentication**
+   - Files: `server-optional/public/.htaccess`, `server-optional/public/index.php`.
+   - Current behavior: Apache denies requests without the configured `X-Origin-Secret`; PHP can optionally enforce the same secret through `CIRN_ORIGIN_SECRET`; case authorization uses the configured `CIRN_SERVICE_USER_ID` service identity.
+   - Exact reason: `X-Origin-Secret` is an origin gate, not authentication of individual users. No organization identity provider or reverse proxy is available here, so per-user authentication, rate limiting and production infrastructure controls remain unverified.
 
 4. **Offline update staging is simplified**
    - Files/signatures: `src/offline/update.ts` exports `stageUpdate`, `activateStagedUpdate` and `rollbackIncompleteUpdate`.

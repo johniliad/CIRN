@@ -70,7 +70,9 @@ Organization-specific legal, evidence, retention, contact, browser and backup ch
 - The PHP/MySQL collaboration service is independent and is enabled only after all local release gates pass.
 - Local creation, triage, recommendations, evidence metadata, clocks, reports and export must continue when the server is unavailable.
 - A local case is promoted to shared mode only by explicit user action; no silent upload occurs.
-- Server deployment requires TLS, authentication, tenant/case authorization, secure cookies or token controls, rate limiting, backups and audit review.
+- Server deployment requires TLS, an origin-secret gate, tenant/case authorization, secure cookies or token controls where user identity is added, rate limiting, backups and audit review.
+- `server-optional/public/.htaccess` denies requests unless `X-Origin-Secret` matches the configured secret. Replace the `XXXXX` placeholder with a long random value and send that value only from the trusted reverse proxy or client gateway. The origin secret is not per-user authentication.
+- The current PHP service authorizes operations through the configured `CIRN_SERVICE_USER_ID` service identity. Do not expose the service as a multiuser product until real per-user authentication is added and verified.
 - Server access logs must not contain incident data or hashed personal identifiers treated as pseudonymous-safe by default.
 - The server cannot honestly attest to local event times before receipt; local and received times remain separate.
 

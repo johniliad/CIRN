@@ -1,0 +1,7 @@
+# CIRN optional sync service origin gate.
+# Replace XXXXX with a long random secret before deployment, and configure the
+# trusted reverse proxy/client gateway to send the same X-Origin-Secret value.
+# This header is an origin gate, not per-user authentication.
+RewriteEngine On
+RewriteCond %{HTTP:X-Origin-Secret} !^XXXXX$
+RewriteRule ^ - [F,L]

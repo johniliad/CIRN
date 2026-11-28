@@ -30,11 +30,19 @@ $app->add(function (Request $request, Handler $handler): ResponseInterface {
     if ($httpsRequired && $forwarded !== 'https' && $request->getUri()->getScheme() !== 'https') {
         return new Response(426);
     }
-    $userId = $request->getHeaderLine('x-cirn-authenticated-user');
-    if ($userId === '' && getenv('CIRN_AUTH_MODE') === 'development') {
-        $userId = '00000000-0000-4000-8000-000000000000';
+
+    // Apache .htaccess is the primary origin-secret gate. This PHP check is defense
+    // in depth for deployments where the same secret is also exposed as an environment variable.
+    $expectedOriginSecret = getenv('CIRN_ORIGIN_SECRET') ?: '';
+    if ($expectedOriginSecret !== '' && !hash_equals($expectedOriginSecret, $request->getHeaderLine('x-origin-secret'))) {
+        return new Response(403);
     }
-    return $handler->handle($request->withAttribute('cirnUserId', $userId));
+
+    $serviceUserId = getenv('CIRN_SERVICE_USER_ID') ?: '00000000-0000-4000-8000-000000000000';
+    if (!preg_match('/^[0-9a-fA-F-]{36}$/', $serviceUserId)) {
+        return new Response(500);
+    }
+    return $handler->handle($request->withAttribute('cirnUserId', $serviceUserId));
 });
 
 $app->add(function (Request $request, Handler $handler): ResponseInterface {
@@ -76,6 +84,7 @@ $app->get('/api/v1/capabilities', fn(Request $request, Response $response): Resp
     'legalTimeConflictReview' => true,
     'idempotentAppend' => true,
     'serverSideCaseAuthorization' => true,
+    'identityModel' => 'origin-secret plus configured service user',
 ]));
 
 $app->post('/api/v1/cases', function (Request $request): ResponseInterface {
