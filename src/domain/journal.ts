@@ -17,6 +17,7 @@ import type {
   ServiceTrack,
   TimestampFact
 } from '@/domain/types';
+import type { EntityContext, LegalProfile, SubmissionRecord } from '@/domain/legalTypes';
 import { validateCaseInvariant, validateJournalSequence } from '@/domain/invariants';
 import { entityPayload, upsertById } from '@/domain/journalPayloads';
 import { setPhaseState, transitionCaseStatus } from '@/domain/transitions';
@@ -32,7 +33,10 @@ import {
   factSchema,
   legalHoldSchema,
   serviceTrackSchema,
-  timestampFactSchema
+  timestampFactSchema,
+  entityContextSchema,
+  legalProfileEntitySchema,
+  submissionRecordEntitySchema
 } from '@/domain/schemas';
 
 const phasePayloadSchema = z.object({
@@ -120,6 +124,15 @@ export function applyCaseEvent(snapshot: CaseSnapshot, event: CaseJournalEvent):
   } else if (event.eventType === 'ASSESSMENT_RECORDED') {
     const assessment = entityPayload(assessmentResultSchema, event, 'assessment') as AssessmentResult;
     next = { ...snapshot, assessments: upsertById(snapshot.assessments, assessment) };
+  } else if (event.eventType === 'ENTITY_CONTEXT_UPSERTED') {
+    const entityContext = entityPayload(entityContextSchema, event, 'entityContext') as EntityContext;
+    next = { ...snapshot, entityContexts: upsertById(snapshot.entityContexts, entityContext) };
+  } else if (event.eventType === 'LEGAL_PROFILE_UPSERTED') {
+    const profile = entityPayload(legalProfileEntitySchema, event, 'legalProfile') as LegalProfile;
+    next = { ...snapshot, legalProfiles: upsertById(snapshot.legalProfiles, profile) };
+  } else if (event.eventType === 'SUBMISSION_UPSERTED') {
+    const submission = entityPayload(submissionRecordEntitySchema, event, 'submission') as SubmissionRecord;
+    next = { ...snapshot, submissions: upsertById(snapshot.submissions, submission) };
   }
   if (next !== snapshot && next.incident.revision === snapshot.incident.revision) {
     next = {

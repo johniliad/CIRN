@@ -284,6 +284,9 @@ export function makeSnapshot(overrides: Partial<CaseSnapshot> = {}): CaseSnapsho
     correctiveActions: [],
     actionInstances: [],
     assessments: [],
+    entityContexts: [],
+    legalProfiles: [],
+    submissions: [],
     ...overrides
   };
 }

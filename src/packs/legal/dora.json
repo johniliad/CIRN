@@ -1,0 +1,191 @@
+{
+  "id": "legal-dora",
+  "profileKey": "DORA",
+  "name": "DORA major incident reporting",
+  "version": "1.0.0",
+  "effectiveAt": "2026-11-28T00:00:00Z",
+  "jurisdiction": "EU",
+  "sourceIds": [
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S24"
+  ],
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "entityTests": {
+    "requiredRoles": [
+      "FINANCIAL_ENTITY"
+    ],
+    "sectorsAny": [],
+    "countriesAny": [],
+    "servicesAny": [],
+    "sizeIn": [],
+    "explicitMismatchMeansNotApplicable": true
+  },
+  "obligations": [
+    {
+      "id": "DORA-CLASSIFICATION",
+      "profileKey": "DORA",
+      "kind": "STATUTORY",
+      "name": "Major incident classification worksheet",
+      "sourceReference": "Regulation (EU) 2022/2554 and Delegated Regulation (EU) 2024/1772",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "DORA_ICT_AWARENESS",
+      "durationType": "MANUAL_ASSESSMENT",
+      "durationValue": null,
+      "specificDueAt": null,
+      "recipient": "Internal regulatory owner",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": false,
+      "incompleteRules": [
+        "Complete Article 6/category logic, denominators, estimation rules, recurring aggregation and exemptions require independently reviewed structured rules."
+      ]
+    },
+    {
+      "id": "DORA-INITIAL-MAJOR",
+      "profileKey": "DORA",
+      "kind": "STATUTORY",
+      "name": "Initial major incident report",
+      "sourceReference": "Delegated Regulation (EU) 2025/301 Article 5",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "DORA_MAJOR_CLASSIFICATION",
+      "durationType": "ELAPSED_HOURS",
+      "durationValue": 4,
+      "specificDueAt": null,
+      "recipient": "Competent financial authority",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": false,
+      "incompleteRules": [
+        "Weekend/holiday relief eligibility is entity- and report-dependent and is not granted automatically."
+      ]
+    },
+    {
+      "id": "DORA-INTERMEDIATE",
+      "profileKey": "DORA",
+      "kind": "STATUTORY",
+      "name": "Intermediate major incident report",
+      "sourceReference": "Delegated Regulation (EU) 2025/301 Article 5",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "submissionOf:DORA-INITIAL-MAJOR",
+      "durationType": "ELAPSED_HOURS",
+      "durationValue": 72,
+      "specificDueAt": null,
+      "recipient": "Competent financial authority",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": false,
+      "incompleteRules": [
+        "Relief eligibility and recovery-update details require legal review."
+      ]
+    },
+    {
+      "id": "DORA-FINAL",
+      "profileKey": "DORA",
+      "kind": "STATUTORY",
+      "name": "Final major incident report",
+      "sourceReference": "Delegated Regulation (EU) 2025/301 Article 5",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "submissionOf:DORA-INTERMEDIATE",
+      "durationType": "CALENDAR_MONTHS",
+      "durationValue": 1,
+      "specificDueAt": null,
+      "recipient": "Competent financial authority",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": false,
+      "incompleteRules": [
+        "Anchor must be the latest updated intermediate report where applicable."
+      ]
+    },
+    {
+      "id": "DORA-THREAT-VOLUNTARY",
+      "profileKey": "DORA",
+      "kind": "STATUTORY",
+      "name": "Significant cyber-threat voluntary notification assessment",
+      "sourceReference": "Regulation (EU) 2022/2554 and Implementing Regulation (EU) 2025/302",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "DORA_THREAT_AWARENESS",
+      "durationType": "MANUAL_ASSESSMENT",
+      "durationValue": null,
+      "specificDueAt": null,
+      "recipient": "Competent financial authority",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": false,
+      "incompleteRules": [
+        "Voluntary threat notification is distinct from major incident reporting."
+      ]
+    }
+  ],
+  "unresolvedMappings": [
+    "The compact specification summary is not the executable definition; classification remains assessment-required until complete reviewed rules exist."
+  ]
+}

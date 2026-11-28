@@ -30,7 +30,7 @@ Every persisted domain object uses:
 | `caseMode` | `LIVE` or `TRAINING`; live/training isolation is enforced by storage and export boundaries in later checkpoints. |
 | `provenance` | Recording actor, attribution class, source system, methodology-pack version where relevant and import lineage. |
 
-Strings and arrays are bounded. Executable methodology content uses `.strict()` runtime parsing: unknown keys are rejected. Payloads in journal events are validated according to event type before they are applied.
+Strings and arrays are bounded. Executable methodology content uses `.strict()` runtime parsing: unknown keys are rejected. Payloads in journal events are validated according to event type before they are applied. Legal entity contexts, legal profiles and submission records are first-class snapshot entities so deadline calculations preserve attributed applicability, anchors and actual external submission state.
 
 ## Timestamp contract
 

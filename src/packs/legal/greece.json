@@ -1,0 +1,128 @@
+{
+  "id": "legal-greece-nis2",
+  "profileKey": "GREECE_NIS2",
+  "name": "Greece Law 5160/2024 reporting route",
+  "version": "1.0.0",
+  "effectiveAt": "2026-11-28T00:00:00Z",
+  "jurisdiction": "Greece",
+  "sourceIds": [
+    "S22",
+    "S23",
+    "S10"
+  ],
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "entityTests": {
+    "requiredRoles": [
+      "NIS2_ENTITY"
+    ],
+    "sectorsAny": [],
+    "countriesAny": [
+      "GR",
+      "Greece"
+    ],
+    "servicesAny": [],
+    "sizeIn": [],
+    "explicitMismatchMeansNotApplicable": true
+  },
+  "obligations": [
+    {
+      "id": "GR-NIS2-EARLY-WARNING-24",
+      "profileKey": "GREECE_NIS2",
+      "kind": "STATUTORY",
+      "name": "Greek early warning form/route",
+      "sourceReference": "Law 5160/2024 Article 16; NCA reporting page",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "NIS2_SIGNIFICANCE_AWARENESS",
+      "durationType": "ELAPSED_HOURS",
+      "durationValue": 24,
+      "specificDueAt": null,
+      "recipient": "Greek competent authority",
+      "timezone": "Europe/Athens",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": true,
+      "incompleteRules": [
+        "Competent authority depends on enabled sector and current national decisions."
+      ]
+    },
+    {
+      "id": "GR-NIS2-NOTIFICATION-72",
+      "profileKey": "GREECE_NIS2",
+      "kind": "STATUTORY",
+      "name": "Greek 72-hour/intermediate form route",
+      "sourceReference": "Law 5160/2024 Article 16; NCA reporting page",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "NIS2_SIGNIFICANCE_AWARENESS",
+      "durationType": "ELAPSED_HOURS",
+      "durationValue": 72,
+      "specificDueAt": null,
+      "recipient": "Greek competent authority",
+      "timezone": "Europe/Athens",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": true,
+      "incompleteRules": [
+        "Official local terminology and sector routing require review."
+      ]
+    },
+    {
+      "id": "GR-NIS2-FINAL-ONE-MONTH",
+      "profileKey": "GREECE_NIS2",
+      "kind": "STATUTORY",
+      "name": "Greek final report route",
+      "sourceReference": "Law 5160/2024 Article 16; NCA reporting page",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "submissionOf:GR-NIS2-NOTIFICATION-72",
+      "durationType": "CALENDAR_MONTHS",
+      "durationValue": 1,
+      "specificDueAt": null,
+      "recipient": "Greek competent authority",
+      "timezone": "Europe/Athens",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": false,
+      "incompleteRules": [
+        "Current form version and competent authority must be validated."
+      ]
+    }
+  ],
+  "unresolvedMappings": [
+    "National law consolidated text, sector authority and current form versions remain pending production review."
+  ]
+}

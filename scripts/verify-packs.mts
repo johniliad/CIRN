@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseAction } from '@/domain/schemas';
 import { loadBundledPack, bundledPackManifest } from '@/packs/index';
+import { loadLegalPacks } from '@/legal/packs';
 
 const root = 'src/packs';
 const failures: string[] = [];
@@ -25,7 +26,7 @@ function jsonFiles(directory: string): string[] {
 }
 
 function verifyDigest(): void {
-  const files = [...jsonFiles(join(root, 'actions')), ...jsonFiles(join(root, 'scenarios')), join(root, 'sources.json')];
+  const files = [...jsonFiles(join(root, 'actions')), ...jsonFiles(join(root, 'scenarios')), ...jsonFiles(join(root, 'legal')), join(root, 'sources.json')];
   const digest = createHash('sha256').update(Buffer.concat(files.map((file) => readFileSync(file)))).digest('hex');
   if (digest !== bundledPackManifest.digest) failures.push(`Manifest digest mismatch: expected ${bundledPackManifest.digest}, calculated ${digest}`);
 }
@@ -87,8 +88,19 @@ try {
   for (const id of ['R-SAFE-01','R-LEAD-01','R-EVID-01','R-EVID-02','R-PRIV-01','R-REG-01','R-BC-01','R-ID-01','R-SCOPE-01','R-CONT-01','R-REC-01','R-REC-02','R-CLOSE-01','R-PIR-01','R-HOLD-01','R-OFF-01','R-CLOCK-01','R-UPDATE-01']) {
     if (!ruleIds.has(id)) failures.push(`Missing baseline rule ${id}`);
   }
+  const legalPacks = loadLegalPacks();
+  if (legalPacks.length !== 6) failures.push(`Expected 6 legal packs, found ${legalPacks.length}.`);
+  const obligationIds = new Set<string>();
+  for (const legalPack of legalPacks) {
+    if (legalPack.verificationStatus !== 'ARTICLE_VERIFIED' && legalPack.unresolvedMappings.length === 0) failures.push(`Legal pack ${legalPack.profileKey} hides unresolved mappings.`);
+    for (const obligation of legalPack.obligations) {
+      if (obligationIds.has(obligation.id)) failures.push(`Duplicate legal obligation ${obligation.id}.`);
+      obligationIds.add(obligation.id);
+      if (obligation.organizationConfigured && obligation.kind !== 'ORGANIZATION_CONFIGURED') failures.push(`Custom obligation ${obligation.id} is mislabeled.`);
+    }
+  }
   verifyDigest();
-  for (const file of [...jsonFiles(join(root, 'actions')), ...jsonFiles(join(root, 'scenarios')), join(root, 'sources.json'), join(root, 'manifest.json')]) {
+  for (const file of [...jsonFiles(join(root, 'actions')), ...jsonFiles(join(root, 'scenarios')), ...jsonFiles(join(root, 'legal')), join(root, 'sources.json'), join(root, 'manifest.json')]) {
     inspect(JSON.parse(readFileSync(file, 'utf8')), file);
   }
 } catch (error) {
@@ -100,4 +112,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log('Pack verification passed (157 actions, 18 baseline rules, 8 scenario playbooks, digest verified).');
+console.log('Pack verification passed (157 actions, 18 baseline rules, 8 scenario playbooks, 6 legal packs, digest verified).');

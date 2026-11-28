@@ -160,6 +160,8 @@ export type CustomObligationInput = {
   readonly trigger: string;
   readonly anchor: string;
   readonly timeBasis: LegalDurationType;
+  readonly durationValue?: number | null | undefined;
+  readonly specificDueAt?: string | null | undefined;
   readonly recipient: string;
   readonly timezone: string;
   readonly requiredFields: readonly string[];

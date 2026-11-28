@@ -19,6 +19,7 @@ import {
   optionalShortTextSchema,
   phaseSchema,
   phaseStateSchema,
+  profileStateSchema,
   serviceTrackStateSchema,
   severitySchema,
   shortTextSchema,
@@ -284,4 +285,56 @@ export const journalEventSchema = z.object({
   recordedAt: instantSchema,
   supersedesEventId: idSchema.nullable(),
   payload: z.record(z.string(), z.unknown())
+}).strict();
+
+export const entityContextSchema = z.object({
+  ...entityBaseShape,
+  organizationId: idSchema,
+  legalEntityName: shortTextSchema,
+  establishmentCountries: boundedShortArraySchema,
+  serviceCountries: boundedShortArraySchema,
+  sectors: boundedShortArraySchema,
+  services: boundedShortArraySchema,
+  regulatedRoles: z.array(z.enum(['CONTROLLER', 'PROCESSOR', 'MANUFACTURER', 'DIGITAL_PROVIDER', 'FINANCIAL_ENTITY', 'NIS2_ENTITY', 'CUSTOM'])).max(20),
+  sizeClass: z.enum(['MICRO', 'SMALL', 'MEDIUM', 'LARGE', 'UNKNOWN']),
+  exemptionsClaimed: boundedShortArraySchema,
+  supervisoryRelationships: boundedShortArraySchema,
+  contracts: boundedLongArraySchema,
+  assessorActorId: idSchema.nullable(),
+  assessedAt: nullableInstantSchema,
+  sources: boundedShortArraySchema,
+  notes: shortTextSchema
+}).strict();
+
+export const legalProfileEntitySchema = z.object({
+  ...entityBaseShape,
+  profileKey: shortTextSchema,
+  name: shortTextSchema,
+  jurisdiction: shortTextSchema,
+  entityContextId: idSchema,
+  status: profileStateSchema,
+  incidentTriggerStatus: z.enum(['NOT_ASSESSED', 'POSSIBLE', 'TRIGGERED', 'NOT_TRIGGERED', 'REVIEW_REQUIRED']),
+  verificationStatus: z.enum(['UNVERIFIED', 'PARTIALLY_VERIFIED', 'ARTICLE_VERIFIED', 'REVIEW_REQUIRED', 'NOT_CLAIMED']),
+  assessorActorId: idSchema.nullable(),
+  assessedAt: nullableInstantSchema,
+  reviewAt: nullableInstantSchema,
+  sourceIds: boundedShortArraySchema,
+  unresolvedQuestions: boundedLongArraySchema,
+  enabled: z.boolean()
+}).strict();
+
+export const submissionRecordEntitySchema = z.object({
+  ...entityBaseShape,
+  caseId: idSchema,
+  obligationId: shortTextSchema,
+  contentVersion: versionSchema,
+  channel: shortTextSchema,
+  submittedAt: nullableInstantSchema,
+  sender: optionalShortTextSchema,
+  recipientReference: optionalShortTextSchema,
+  receiptReceivedAt: nullableInstantSchema,
+  receiptReference: optionalShortTextSchema,
+  acknowledgementMeaning: z.enum(['RECEIPT_ONLY', 'ACKNOWLEDGED', 'UNKNOWN', 'NOT_RECEIVED']),
+  followUpRequired: z.boolean(),
+  notes: longTextSchema
 }).strict();

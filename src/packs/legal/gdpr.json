@@ -1,0 +1,156 @@
+{
+  "id": "legal-gdpr",
+  "profileKey": "GDPR",
+  "name": "GDPR personal-data breach duties",
+  "version": "1.0.0",
+  "effectiveAt": "2026-11-28T00:00:00Z",
+  "jurisdiction": "EU/EEA",
+  "sourceIds": [
+    "S18",
+    "S20",
+    "S21"
+  ],
+  "verificationStatus": "PARTIALLY_VERIFIED",
+  "entityTests": {
+    "requiredRoles": [
+      "CONTROLLER",
+      "PROCESSOR"
+    ],
+    "sectorsAny": [],
+    "countriesAny": [],
+    "servicesAny": [],
+    "sizeIn": [],
+    "explicitMismatchMeansNotApplicable": true
+  },
+  "obligations": [
+    {
+      "id": "GDPR-AUTHORITY-72",
+      "profileKey": "GDPR",
+      "kind": "STATUTORY",
+      "name": "Controller authority notification outer planning limit",
+      "sourceReference": "GDPR Articles 4(12), 33 and 24",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "GDPR_CONTROLLER_AWARENESS",
+      "durationType": "ELAPSED_HOURS",
+      "durationValue": 72,
+      "specificDueAt": null,
+      "recipient": "Lead supervisory authority",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": true,
+      "incompleteRules": [
+        "No-risk conclusion requires documented controller assessment; availability, integrity and confidentiality all require assessment."
+      ]
+    },
+    {
+      "id": "GDPR-PROCESSOR-TO-CONTROLLER",
+      "profileKey": "GDPR",
+      "kind": "STATUTORY",
+      "name": "Processor notification to controller without undue delay",
+      "sourceReference": "GDPR Article 33",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "GDPR_PROCESSOR_AWARENESS",
+      "durationType": "WITHOUT_UNDUE_DELAY",
+      "durationValue": null,
+      "specificDueAt": null,
+      "recipient": "Controller",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": true,
+      "incompleteRules": []
+    },
+    {
+      "id": "GDPR-SUBJECT-HIGH-RISK",
+      "profileKey": "GDPR",
+      "kind": "STATUTORY",
+      "name": "High-risk communication to data subjects",
+      "sourceReference": "GDPR Article 34",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "GDPR_HIGH_RISK_DETERMINATION",
+      "durationType": "WITHOUT_UNDUE_DELAY",
+      "durationValue": null,
+      "specificDueAt": null,
+      "recipient": "Affected data subjects",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": true,
+      "incompleteRules": [
+        "Article 34 contextual exceptions and phasing require documented privacy/legal assessment."
+      ]
+    },
+    {
+      "id": "GDPR-BREACH-RECORD",
+      "profileKey": "GDPR",
+      "kind": "STATUTORY",
+      "name": "Breach documentation and reasoning record",
+      "sourceReference": "GDPR Articles 33(5) and 24",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "GDPR_CONTROLLER_AWARENESS",
+      "durationType": "MANUAL_ASSESSMENT",
+      "durationValue": null,
+      "specificDueAt": null,
+      "recipient": "Internal accountability record",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": false,
+      "incompleteRules": [
+        "Non-notification and delay reasoning must be documented; this is not an external clock."
+      ]
+    }
+  ],
+  "unresolvedMappings": [
+    "Article-level production review remains required; CIRN does not infer risk solely from record count."
+  ]
+}

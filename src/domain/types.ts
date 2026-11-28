@@ -12,6 +12,7 @@ import type {
   TimestampPrecision,
   ActionState
 } from '@/domain/enums';
+import type { EntityContext, LegalProfile, SubmissionRecord } from '@/domain/legalTypes';
 
 export type ProvenanceAttribution = 'SELF_ASSERTED' | 'SERVER_AUTHENTICATED' | 'IMPORTED' | 'SYSTEM_DERIVED';
 
@@ -312,6 +313,9 @@ export type CaseSnapshot = {
   readonly correctiveActions: readonly CorrectiveAction[];
   readonly actionInstances: readonly ActionInstance[];
   readonly assessments: readonly AssessmentResult[];
+  readonly entityContexts: readonly EntityContext[];
+  readonly legalProfiles: readonly LegalProfile[];
+  readonly submissions: readonly SubmissionRecord[];
 };
 
 export type CaseJournalEventType = JournalEventType;

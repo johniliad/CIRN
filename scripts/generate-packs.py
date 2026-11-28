@@ -107,7 +107,7 @@ for filename,code,heading,title in scenario_defs:
     (root/'scenarios'/f'{filename}.json').write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(filename,len(actions))
 payload=b''
-for p in sorted((root/'actions').glob('*.json'))+sorted((root/'scenarios').glob('*.json'))+[root/'sources.json']:
+for p in sorted((root/'actions').glob('*.json'))+sorted((root/'scenarios').glob('*.json'))+sorted((root/'legal').glob('*.json'))+[root/'sources.json']:
     payload+=p.read_bytes()
 manifest={'id':'cirn-bundled-methodology','version':'1.0.0','schemaVersion':1,'effectiveAt':now,'digest':hashlib.sha256(payload).hexdigest(),'sourceIds':[s['id'] for s in sources]}
 (root/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')

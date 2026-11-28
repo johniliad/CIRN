@@ -1,7 +1,8 @@
 import type { ActionDefinition, ActionDependencyRequirement, OrganizationPolicy, Recommendation, RuleDefinition } from '@/domain/actionTypes';
 import type { ActionState } from '@/domain/enums';
 import type { CaseSnapshot } from '@/domain/types';
-import type { ClockResult } from '@/domain/legalTypes';
+import type { ClockResult, ObligationDefinition } from '@/domain/legalTypes';
+import { computeClocks } from '@/legal/clocks';
 import type { Clock } from '@/time/clock';
 import { actionOccurrenceKey } from '@/rules/instances';
 import { sortRecommendations } from '@/rules/ordering';
@@ -13,6 +14,7 @@ export interface MethodologyPack {
   readonly version: string;
   readonly actions: readonly ActionDefinition[];
   readonly rules: readonly RuleDefinition[];
+  readonly legalObligations?: readonly ObligationDefinition[] | undefined;
 }
 
 export interface AssessmentQuestion {
@@ -102,8 +104,8 @@ export function evaluate(caseSnapshot: CaseSnapshot, methodologyPack: Methodolog
     const existing = caseSnapshot.actionInstances.find((candidate) => candidate.occurrenceKey === occurrenceKey);
     const missingDependencies = blockedDependencies(action, caseSnapshot);
     const dependencyStateMap = dependencyStates(action, caseSnapshot);
-    const unknownAsk = evaluation.truth === 'UNKNOWN' && action.unknownBehavior === 'ASK';
-    const unknownBlock = evaluation.truth === 'UNKNOWN' && action.unknownBehavior === 'BLOCK';
+    const unknownAsk = evaluation.truth === 'UNKNOWN' && rule.unknownBehavior === 'ASK';
+    const unknownBlock = evaluation.truth === 'UNKNOWN' && rule.unknownBehavior === 'BLOCK';
     if (unknownAsk) {
       for (const [index, prompt] of action.questions.entries()) {
         questions.push({ id: `${rule.id}:q${index}`, ruleId: rule.id, actionDefinitionId: action.id, prompt, factPaths: evaluation.unknownPaths });
@@ -113,7 +115,7 @@ export function evaluate(caseSnapshot: CaseSnapshot, methodologyPack: Methodolog
       blockers.push({ id: `${rule.id}:unknown`, ruleId: rule.id, actionDefinitionId: action.id, reason: 'Required facts are unknown and this rule blocks recommendation until assessed.', factPaths: evaluation.unknownPaths });
       return;
     }
-    const shouldPropose = evaluation.truth === 'TRUE' || evaluation.truth === 'UNKNOWN' && (action.unknownBehavior === 'ASK' || action.unknownBehavior === 'ASSUME_UNKNOWN');
+    const shouldPropose = evaluation.truth === 'TRUE' || evaluation.truth === 'UNKNOWN' && (rule.unknownBehavior === 'ASK' || rule.unknownBehavior === 'ASSUME_UNKNOWN');
     const staleExisting = existing && !['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED'].includes(existing.state) && evaluation.truth === 'FALSE';
     if (!shouldPropose && !staleExisting) return;
     const state: ActionState = existing?.state ?? (missingDependencies.length > 0 ? 'BLOCKED' : 'PROPOSED');
@@ -162,13 +164,21 @@ export function evaluate(caseSnapshot: CaseSnapshot, methodologyPack: Methodolog
   });
   const sorted = sortRecommendations(recommendations, nowUtc);
   const severity = evaluateSeverity(caseSnapshot, organizationPolicy);
+  const clocks = (caseSnapshot.legalProfiles ?? []).flatMap((profile) => computeClocks((methodologyPack.legalObligations ?? []).filter((obligation) => obligation.profileKey === profile.profileKey), {
+    caseId: caseSnapshot.incident.id,
+    legalEntityId: profile.entityContextId,
+    profile,
+    timestampFacts: caseSnapshot.timestampFacts,
+    submissions: caseSnapshot.submissions,
+    context: { nowUtc, holidayCalendars: [], policyVersion: organizationPolicy?.severityPolicyVersion ?? 'unconfigured', manualReviewRequired: false },
+  }));
   return {
     recommendations: sorted,
     topRecommendations: sorted.slice(0, 7),
     questions,
     blockers,
     candidateClassifications: [{ kind: 'SEVERITY', value: severity.severity, confidence: severity.unknownInputs.length > 0 ? 'LOW' : 'MEDIUM', ruleId: severity.matchedRuleIds[0] ?? 'SEV-DEFAULT-UNCERTAIN' }],
-    clocks: [],
+    clocks,
     explanations: sorted.map((item) => item.explanation),
     severity,
     inputVersions: {

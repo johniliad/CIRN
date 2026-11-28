@@ -34,7 +34,10 @@ import {
   decisionSchema,
   communicationSchema,
   correctiveActionSchema,
-  custodyEventSchema
+  custodyEventSchema,
+  entityContextSchema,
+  legalProfileEntitySchema,
+  submissionRecordEntitySchema
 } from '@/domain/entitySchemas';
 
 export const incidentCaseSchema = incidentSchema;
@@ -51,7 +54,10 @@ export {
   custodyEventSchema,
   legalHoldSchema,
   actionInstanceSchema,
-  assessmentResultSchema
+  assessmentResultSchema,
+  entityContextSchema,
+  legalProfileEntitySchema,
+  submissionRecordEntitySchema
 };
 
 const predicateOps = ['all', 'any', 'not', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'in', 'exists', 'known', 'elapsedGte', 'actionState', 'phaseState', 'profileEnabled'] as const;

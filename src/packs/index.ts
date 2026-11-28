@@ -21,6 +21,7 @@ import cloud from '@/packs/scenarios/cloud.json';
 import supplier from '@/packs/scenarios/supplier.json';
 import insider from '@/packs/scenarios/insider.json';
 import { assertPackReady, type PackManifest } from '@/packs/manifest';
+import { loadObligationDefinitions } from '@/legal/packs';
 
 const actionFiles = [preparation, detection, containment, eradication, recovery, remediation, closure, review, evidence, crosscut];
 const scenarioFiles = [ransomware, phishing, personalData, ddos, endpoint, cloud, supplier, insider];
@@ -38,7 +39,7 @@ function genericRules(actions: readonly ActionDefinition[]): RuleDefinition[] {
     id: `RULE-${action.id}`,
     actionDefinitionId: action.id,
     predicate: action.predicate,
-    unknownBehavior: action.unknownBehavior,
+    unknownBehavior: 'ASSUME_FALSE',
     priorityClass: action.executionRisk === 'SAFETY' ? 'SAFETY' : action.workflowGate === 'REQUIRED_FOR_TRANSITION' ? 'GATE_BLOCKER' : 'NORMAL',
     resultTemplate: `${action.title} is requested for the current incident scope.`,
     sourceMappings: action.sourceMappings,
@@ -93,6 +94,7 @@ export function loadBundledPack(): MethodologyPack {
     version: manifestJson.version,
     actions,
     rules: [...genericRules(actions), ...baselineRules(actions)],
+    legalObligations: loadObligationDefinitions(),
   };
 }
 

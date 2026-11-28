@@ -1,0 +1,131 @@
+{
+  "id": "legal-digital-providers",
+  "profileKey": "NIS2_DIGITAL_PROVIDER",
+  "name": "NIS2 digital-provider significance extension",
+  "version": "1.0.0",
+  "effectiveAt": "2026-11-28T00:00:00Z",
+  "jurisdiction": "EU",
+  "sourceIds": [
+    "S11",
+    "S12"
+  ],
+  "verificationStatus": "REVIEW_REQUIRED",
+  "entityTests": {
+    "requiredRoles": [
+      "DIGITAL_PROVIDER"
+    ],
+    "sectorsAny": [],
+    "countriesAny": [],
+    "servicesAny": [
+      "DNS",
+      "cloud",
+      "data-centre",
+      "managed service",
+      "online service",
+      "trust service"
+    ],
+    "sizeIn": [],
+    "explicitMismatchMeansNotApplicable": true
+  },
+  "obligations": [
+    {
+      "id": "DP-SIGNIFICANCE-WORKSHEET",
+      "profileKey": "NIS2_DIGITAL_PROVIDER",
+      "kind": "STATUTORY",
+      "name": "Digital-provider significance assessment",
+      "sourceReference": "Implementing Regulation (EU) 2024/2690",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "NIS2_SIGNIFICANCE_AWARENESS",
+      "durationType": "MANUAL_ASSESSMENT",
+      "durationValue": null,
+      "specificDueAt": null,
+      "recipient": "Internal regulatory owner",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": false,
+      "incompleteRules": [
+        "Provider-category-specific criteria, denominators, recurring incident aggregation and exemptions are incomplete; no automatic not-significant conclusion is allowed."
+      ]
+    },
+    {
+      "id": "DP-EARLY-WARNING-24",
+      "profileKey": "NIS2_DIGITAL_PROVIDER",
+      "kind": "STATUTORY",
+      "name": "Digital-provider early warning when significance confirmed",
+      "sourceReference": "Implementing Regulation (EU) 2024/2690 and Directive (EU) 2022/2555",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "NIS2_SIGNIFICANCE_AWARENESS",
+      "durationType": "ELAPSED_HOURS",
+      "durationValue": 24,
+      "specificDueAt": null,
+      "recipient": "Competent authority/CSIRT",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": true,
+      "incompleteRules": [
+        "Applies only after category-specific significance assessment."
+      ]
+    },
+    {
+      "id": "DP-NOTIFICATION-72",
+      "profileKey": "NIS2_DIGITAL_PROVIDER",
+      "kind": "STATUTORY",
+      "name": "Digital-provider notification when significance confirmed",
+      "sourceReference": "Implementing Regulation (EU) 2024/2690 and Directive (EU) 2022/2555",
+      "sourceVersion": "2026-11-28-register",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "triggerPredicateDescription": "Assessor confirms the legal profile applies and the incident trigger is credible; unknown facts produce review rather than a clean negative.",
+      "anchorSemantic": "NIS2_SIGNIFICANCE_AWARENESS",
+      "durationType": "ELAPSED_HOURS",
+      "durationValue": 72,
+      "specificDueAt": null,
+      "recipient": "Competent authority/CSIRT",
+      "timezone": "Europe/Brussels",
+      "requiredFields": [
+        "assessor",
+        "rationale",
+        "contentVersion",
+        "channel",
+        "submittedAt",
+        "recipientReference"
+      ],
+      "approverRole": "REGULATORY_OWNER",
+      "holidayCalendarId": null,
+      "businessDayRuleId": null,
+      "organizationConfigured": false,
+      "withoutUndueDelayIndependent": true,
+      "incompleteRules": [
+        "Recurring incident and service-specific conditions require review."
+      ]
+    }
+  ],
+  "unresolvedMappings": [
+    "Relevant financial loss uses the lower of EUR 500,000 or 5% of preceding-year turnover only for the specified categories; never apply it to all sectors."
+  ]
+}

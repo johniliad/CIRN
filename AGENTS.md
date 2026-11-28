@@ -12,7 +12,7 @@
 - Full gate: `npm run check`
 - Regenerate JSON Schema contracts after changing domain schemas: `npm run generate:schemas`; freshness gate: `npm run verify:schemas`
 - Exact Node 22 spot gate used in checkpoint 1:
-  `npx -y node@22 node_modules/typescript/bin/tsc --noEmit && npx -y node@22 node_modules/eslint/bin/eslint.js . && npx -y node@22 node_modules/vitest/vitest.mjs run && npx -y node@22 scripts/verify-packs.mjs && npx -y node@22 node_modules/vite-node/vite-node.mjs scripts/generate-json-schemas.ts --check && npx -y node@22 node_modules/vite/bin/vite.js build`
+  `npx -y node@22 node_modules/typescript/bin/tsc --noEmit && npx -y node@22 node_modules/eslint/bin/eslint.js . && npx -y node@22 node_modules/vitest/vitest.mjs run && npx -y node@22 node_modules/vite-node/vite-node.mjs scripts/verify-packs.mts && npx -y node@22 node_modules/vite-node/vite-node.mjs scripts/generate-json-schemas.ts --check && npx -y node@22 node_modules/vite/bin/vite.js build`
 - `npm run dev` may fail on the network filesystem because of file watching; use `npx vite preview --host 127.0.0.1 --port 4173` after a build for visual review.
 
 ## Git
@@ -21,4 +21,4 @@
 
 ## Approval workflow
 
-Implement the ten checkpoints in `docs/IMPLEMENTATION_CHECKLIST.md` one at a time. Stop after each checkpoint for explicit user approval before starting the next.
+Implement the ten checkpoints in `docs/IMPLEMENTATION_CHECKLIST.md` one at a time and normally stop after each for approval. In the current session the user explicitly approved continuous execution of checkpoints 3 through 8 without intermediate approval; still commit and verify each checkpoint separately.

@@ -19,6 +19,8 @@ import {
   journalEventSchema,
   legalHoldSchema,
   legalProfileSchema,
+  entityContextSchema,
+  submissionRecordEntitySchema,
   serviceTrackSchema,
   timestampFactSchema
 } from '@/domain/schemas';
@@ -129,6 +131,8 @@ const schemas: readonly NamedSchema[] = [
   { name: 'assessment-result', title: 'CIRN Assessment Result', schema: assessmentResultSchema },
   { name: 'journal-event', title: 'CIRN Journal Event', schema: journalEventSchema },
   { name: 'legal-profile', title: 'CIRN Legal Profile', schema: legalProfileSchema },
+  { name: 'entity-context', title: 'CIRN Legal Entity Context', schema: entityContextSchema },
+  { name: 'submission-record', title: 'CIRN Submission Record', schema: submissionRecordEntitySchema },
   { name: 'action-definition', title: 'CIRN Action Definition', schema: actionDefinitionSchema },
   { name: 'import-manifest', title: 'CIRN Import Manifest', schema: importManifestSchema }
 ];
