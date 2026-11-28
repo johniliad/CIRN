@@ -1,0 +1,581 @@
+{
+  "packId": "cirn-recovery",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "phase": "RECOVERY",
+  "actions": [
+    {
+      "id": "V01",
+      "version": "1.0.0",
+      "title": "Prioritize service recovery",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "BUSINESS_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v01",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is prioritize service recovery required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Prioritize service recovery.",
+        "Perform the vendor-neutral response work needed to produce: Dependency-aware order and approved objectives.",
+        "Record the result, actor, time, uncertainty and supporting references for: Dependency-aware order and approved objectives."
+      ],
+      "completionChecks": [
+        "Dependency-aware order and approved objectives"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S03",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V01: Prioritize service recovery",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V02",
+      "version": "1.0.0",
+      "title": "Validate restoration assets before use",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SYSTEM_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v02",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is validate restoration assets before use required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Validate restoration assets before use.",
+        "Perform the vendor-neutral response work needed to produce: Integrity/trust checks for backup/image/configuration.",
+        "Record the result, actor, time, uncertainty and supporting references for: Integrity/trust checks for backup/image/configuration."
+      ],
+      "completionChecks": [
+        "Integrity/trust checks for backup/image/configuration"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S01",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V02: Validate restoration assets before use",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V03",
+      "version": "1.0.0",
+      "title": "Approve isolated restoration plan",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v03",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is approve isolated restoration plan required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Approve isolated restoration plan.",
+        "Perform the vendor-neutral response work needed to produce: Environment, access, monitoring and rollback.",
+        "Record the result, actor, time, uncertainty and supporting references for: Environment, access, monitoring and rollback."
+      ],
+      "completionChecks": [
+        "Environment, access, monitoring and rollback"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V03: Approve isolated restoration plan",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V04",
+      "version": "1.0.0",
+      "title": "Record restore/rebuild execution",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SYSTEM_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v04",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is record restore/rebuild execution required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Record restore/rebuild execution.",
+        "Perform the vendor-neutral response work needed to produce: External execution times, versions and restored scope.",
+        "Record the result, actor, time, uncertainty and supporting references for: External execution times, versions and restored scope."
+      ],
+      "completionChecks": [
+        "External execution times, versions and restored scope"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V04: Record restore/rebuild execution",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V05",
+      "version": "1.0.0",
+      "title": "Test technical controls and functionality",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REVIEWER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v05",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is test technical controls and functionality required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Test technical controls and functionality.",
+        "Perform the vendor-neutral response work needed to produce: Auth, logging, protection and functional test results.",
+        "Record the result, actor, time, uncertainty and supporting references for: Auth, logging, protection and functional test results."
+      ],
+      "completionChecks": [
+        "Auth, logging, protection and functional test results"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V05: Test technical controls and functionality",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V06",
+      "version": "1.0.0",
+      "title": "Reconcile restored data and transactions",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "BUSINESS_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v06",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is reconcile restored data and transactions required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Reconcile restored data and transactions.",
+        "Perform the vendor-neutral response work needed to produce: Loss/gap/duplication assessment and reconciliation evidence.",
+        "Record the result, actor, time, uncertainty and supporting references for: Loss/gap/duplication assessment and reconciliation evidence."
+      ],
+      "completionChecks": [
+        "Loss/gap/duplication assessment and reconciliation evidence"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V06: Reconcile restored data and transactions",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V07",
+      "version": "1.0.0",
+      "title": "Accept service for reconnection",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "BUSINESS_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v07",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is accept service for reconnection required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Accept service for reconnection.",
+        "Perform the vendor-neutral response work needed to produce: Technical approval, business acceptance and residual risk.",
+        "Record the result, actor, time, uncertainty and supporting references for: Technical approval, business acceptance and residual risk."
+      ],
+      "completionChecks": [
+        "Technical approval, business acceptance and residual risk"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V07: Accept service for reconnection",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V08",
+      "version": "1.0.0",
+      "title": "Monitor restored service",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "ANALYST",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v08",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is monitor restored service required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Monitor restored service.",
+        "Perform the vendor-neutral response work needed to produce: Monitoring window, indicators, owner and escalation triggers.",
+        "Record the result, actor, time, uncertainty and supporting references for: Monitoring window, indicators, owner and escalation triggers."
+      ],
+      "completionChecks": [
+        "Monitoring window, indicators, owner and escalation triggers"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S03",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V08: Monitor restored service",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V09",
+      "version": "1.0.0",
+      "title": "Evaluate RTO/RPO outcomes",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "CONTINUITY_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v09",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is evaluate rto/rpo outcomes required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Evaluate RTO/RPO outcomes.",
+        "Perform the vendor-neutral response work needed to produce: Targets, actuals, unknowns and documented deviations.",
+        "Record the result, actor, time, uncertainty and supporting references for: Targets, actuals, unknowns and documented deviations."
+      ],
+      "completionChecks": [
+        "Targets, actuals, unknowns and documented deviations"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V09: Evaluate RTO/RPO outcomes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "V10",
+      "version": "1.0.0",
+      "title": "Declare service recovery complete",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.v10",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "V05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        {
+          "actionDefinitionId": "V06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        {
+          "actionDefinitionId": "V07",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        {
+          "actionDefinitionId": "V08",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Is declare service recovery complete required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Declare service recovery complete.",
+        "Perform the vendor-neutral response work needed to produce: Scope-specific acceptance after V05–V08.",
+        "Record the result, actor, time, uncertainty and supporting references for: Scope-specific acceptance after V05–V08."
+      ],
+      "completionChecks": [
+        "Scope-specific acceptance after V05–V08"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S01",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "V10: Declare service recovery complete",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

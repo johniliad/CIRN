@@ -1,0 +1,1081 @@
+{
+  "packId": "cirn-scenario-ran",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "code": "RAN",
+  "name": "Ransomware and data extortion",
+  "entrySignals": [
+    "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed."
+  ],
+  "disambiguatingQuestions": [
+    "Which scenario facts are confirmed, suspected, refuted or unknown?",
+    "Which services, users, data, identity systems and safety consequences are in scope?"
+  ],
+  "cautions": [
+    "Activate multiple playbooks when facts overlap.",
+    "Scenario tasks extend rather than replace evidence, legal, continuity and communication duties."
+  ],
+  "tasks": [
+    {
+      "id": "SC-RAN-01",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.01"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Record affected services, earliest signs and ongoing damage. Check critical operations and safety with business/continuity owners.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Record affected services, earliest signs and ongoing damage. Check critical operations and safety with business/continuity owners.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-01",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-02",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.02"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Establish clean coordination and administration access if identity or management-plane compromise is plausible.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Establish clean coordination and administration access if identity or management-plane compromise is plausible.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-02",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-03",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.03"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Compare scoped isolation paths and record authorized containment. Isolation should consider continuing damage, evidence volatility and business dependencies. Do not impose universal shutdown or universal keep-running advice.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Compare scoped isolation paths and record authorized containment. Isolation should consider continuing damage, evidence volatility and business dependencies. Do not impose universal shutdown or universal keep-running advice.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-03",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-04",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.04"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Preserve representative notes, identifiers, relevant logs and volatile evidence where feasible; do not open suspicious executables in CIRN.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Preserve representative notes, identifiers, relevant logs and volatile evidence where feasible; do not open suspicious executables in CIRN.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-04",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-05",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.05"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Protect backup administration and assess whether backup systems, replicas and restore credentials share the compromised trust boundary.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Protect backup administration and assess whether backup systems, replicas and restore credentials share the compromised trust boundary.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-05",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-06",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.06"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Assess lateral movement, privileged access and persistence. Add identity/cloud playbooks if relevant.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Assess lateral movement, privileged access and persistence. Add identity/cloud playbooks if relevant.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-06",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-07",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.07"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Investigate potential exfiltration separately from encryption. “No encryption” and “restored from backup” do not resolve exposure questions.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Investigate potential exfiltration separately from encryption. “No encryption” and “restored from backup” do not resolve exposure questions.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-07",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-08",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.08"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Engage appropriate DFIR, legal, insurer and provider contacts using verified channels; record notice/consent conditions without promising coverage.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Engage appropriate DFIR, legal, insurer and provider contacts using verified channels; record notice/consent conditions without promising coverage.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-08",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-09",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.09"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Plan clean recovery with trusted restoration material, controlled access and service-by-service acceptance.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Plan clean recovery with trusted restoration material, controlled access and service-by-service acceptance.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-09",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-10",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.10"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Reconcile business data, maintain enhanced monitoring and test whether the original access path remains possible.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Reconcile business data, maintain enhanced monitoring and test whether the original access path remains possible.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-10",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-11",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.11"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Address systemic causes and recovery-plan failures through assigned corrective actions.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Address systemic causes and recovery-plan failures through assigned corrective actions.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-11",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-RAN-12",
+      "entryCondition": "Encryption, ransom note, mass modification, extortion claim, inaccessible files or backup sabotage. Confirm whether encryption, exfiltration, destructive behavior or only an unverified claim is observed.",
+      "factsAsked": [
+        "facts.scenario.ran.active",
+        "facts.actionRequest.sc.ran.12"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "If extortion decisions arise, route to authorized executives and legal specialists. CIRN provides a decision record, no payment facilitation, blanket legal conclusion or promise of decryption/deletion.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "If extortion decisions arise, route to authorized executives and legal specialists. CIRN provides a decision record, no payment facilitation, blanket legal conclusion or promise of decryption/deletion.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-RAN-12",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "SC-RAN-01",
+      "version": "1.0.0",
+      "title": "Record affected services, earliest signs and ongoing damage",
+      "phase": "DETECTION",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Record affected services, earliest signs and ongoing damage. Check critical operations and safety with business/continuity owners.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Record affected services, earliest signs and ongoing damage. Check critical operations and safety with business/continuity owners."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-01: Record affected services, earliest signs and ongoing damage",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-02",
+      "version": "1.0.0",
+      "title": "Establish clean coordination and administration access if identity or management-plane compromise is plausible",
+      "phase": "DETECTION",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Establish clean coordination and administration access if identity or management-plane compromise is plausible.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Establish clean coordination and administration access if identity or management-plane compromise is plausible."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-02: Establish clean coordination and administration access if identity or management-plane compromise is plausible",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-03",
+      "version": "1.0.0",
+      "title": "Compare scoped isolation paths and record authorized containment",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-02",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Compare scoped isolation paths and record authorized containment. Isolation should consider continuing damage, evidence volatility and business dependencies. Do not impose universal shutdown or universal keep-running advice.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Compare scoped isolation paths and record authorized containment. Isolation should consider continuing damage, evidence volatility and business dependencies. Do not impose universal shutdown or universal keep-running advice."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-03: Compare scoped isolation paths and record authorized containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-04",
+      "version": "1.0.0",
+      "title": "Preserve representative notes, identifiers, relevant logs and volatile evidence where feasible; do not open suspicious e",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Preserve representative notes, identifiers, relevant logs and volatile evidence where feasible; do not open suspicious executables in CIRN.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Preserve representative notes, identifiers, relevant logs and volatile evidence where feasible; do not open suspicious executables in CIRN."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-04: Preserve representative notes, identifiers, relevant logs and volatile evidence where feasible; do not open suspicious e",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-05",
+      "version": "1.0.0",
+      "title": "Protect backup administration and assess whether backup systems, replicas and restore credentials share the compromised ",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-04",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Protect backup administration and assess whether backup systems, replicas and restore credentials share the compromised trust boundary.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Protect backup administration and assess whether backup systems, replicas and restore credentials share the compromised trust boundary."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-05: Protect backup administration and assess whether backup systems, replicas and restore credentials share the compromised ",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-06",
+      "version": "1.0.0",
+      "title": "Assess lateral movement, privileged access and persistence",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Assess lateral movement, privileged access and persistence. Add identity/cloud playbooks if relevant.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Assess lateral movement, privileged access and persistence. Add identity/cloud playbooks if relevant."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-06: Assess lateral movement, privileged access and persistence",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-07",
+      "version": "1.0.0",
+      "title": "Investigate potential exfiltration separately from encryption",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Investigate potential exfiltration separately from encryption. “No encryption” and “restored from backup” do not resolve exposure questions.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Investigate potential exfiltration separately from encryption. “No encryption” and “restored from backup” do not resolve exposure questions."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-07: Investigate potential exfiltration separately from encryption",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-08",
+      "version": "1.0.0",
+      "title": "Engage appropriate DFIR, legal, insurer and provider contacts using verified channels; record notice/consent conditions ",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-07",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Engage appropriate DFIR, legal, insurer and provider contacts using verified channels; record notice/consent conditions without promising coverage.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Engage appropriate DFIR, legal, insurer and provider contacts using verified channels; record notice/consent conditions without promising coverage."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-08: Engage appropriate DFIR, legal, insurer and provider contacts using verified channels; record notice/consent conditions ",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-09",
+      "version": "1.0.0",
+      "title": "Plan clean recovery with trusted restoration material, controlled access and service-by-service acceptance",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-08",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Plan clean recovery with trusted restoration material, controlled access and service-by-service acceptance.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Plan clean recovery with trusted restoration material, controlled access and service-by-service acceptance."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-09: Plan clean recovery with trusted restoration material, controlled access and service-by-service acceptance",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-10",
+      "version": "1.0.0",
+      "title": "Reconcile business data, maintain enhanced monitoring and test whether the original access path remains possible",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-09",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Reconcile business data, maintain enhanced monitoring and test whether the original access path remains possible.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Reconcile business data, maintain enhanced monitoring and test whether the original access path remains possible."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-10: Reconcile business data, maintain enhanced monitoring and test whether the original access path remains possible",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-11",
+      "version": "1.0.0",
+      "title": "Address systemic causes and recovery-plan failures through assigned corrective actions",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-10",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Address systemic causes and recovery-plan failures through assigned corrective actions.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Address systemic causes and recovery-plan failures through assigned corrective actions."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-11: Address systemic causes and recovery-plan failures through assigned corrective actions",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-RAN-12",
+      "version": "1.0.0",
+      "title": "If extortion decisions arise, route to authorized executives and legal specialists",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "RAN"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ran.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-RAN-11",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this RAN scenario task for the affected scope?"
+      ],
+      "steps": [
+        "If extortion decisions arise, route to authorized executives and legal specialists. CIRN provides a decision record, no payment facilitation, blanket legal conclusion or promise of decryption/deletion.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "If extortion decisions arise, route to authorized executives and legal specialists. CIRN provides a decision record, no payment facilitation, blanket legal conclusion or promise of decryption/deletion."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-RAN-12: If extortion decisions arise, route to authorized executives and legal specialists",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

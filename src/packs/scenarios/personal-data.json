@@ -1,0 +1,814 @@
+{
+  "packId": "cirn-scenario-pdb",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "code": "PDB",
+  "name": "Personal data breach",
+  "entrySignals": [
+    "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident."
+  ],
+  "disambiguatingQuestions": [
+    "Which scenario facts are confirmed, suspected, refuted or unknown?",
+    "Which services, users, data, identity systems and safety consequences are in scope?"
+  ],
+  "cautions": [
+    "Activate multiple playbooks when facts overlap.",
+    "Scenario tasks extend rather than replace evidence, legal, continuity and communication duties."
+  ],
+  "tasks": [
+    {
+      "id": "SC-PDB-01",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.01"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Ask what personal data, processing role, data subjects and countries may be involved; permit unknown counts.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Ask what personal data, processing role, data subjects and countries may be involved; permit unknown counts.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-01",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PDB-02",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.02"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Record the observation and separate organizational awareness assessment. Engage privacy/legal roles without waiting for complete forensic certainty.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Record the observation and separate organizational awareness assessment. Engage privacy/legal roles without waiting for complete forensic certainty.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-02",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PDB-03",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.03"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Identify whether confidentiality, integrity or availability is affected and what consequences could follow for people.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Identify whether confidentiality, integrity or availability is affected and what consequences could follow for people.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-03",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PDB-04",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.04"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Separate confirmed scope from estimates, and record estimation method and updates.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Separate confirmed scope from estimates, and record estimation method and updates.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-04",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PDB-05",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.05"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Assess controller/processor relationships and any other controller notification routes.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Assess controller/processor relationships and any other controller notification routes.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-05",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PDB-06",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.06"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Preserve a breach register entry and the notification/communication reasoning, including any decision not to notify.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Preserve a breach register entry and the notification/communication reasoning, including any decision not to notify.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-06",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PDB-07",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.07"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Draft audience-specific information with facts, uncertainties, consequences, measures and contact role. Route for approval.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Draft audience-specific information with facts, uncertainties, consequences, measures and contact role. Route for approval.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-07",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PDB-08",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.08"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Track actual submissions and phased updates independently from draft creation.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Track actual submissions and phased updates independently from draft creation.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-08",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PDB-09",
+      "entryCondition": "Possible loss, unavailability, alteration, unauthorized disclosure or access involving personal data. Can coexist with any other incident.",
+      "factsAsked": [
+        "facts.scenario.pdb.active",
+        "facts.actionRequest.sc.pdb.09"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Verify containment, affected-person protections and follow-up measures.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Verify containment, affected-person protections and follow-up measures.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PDB-09",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "SC-PDB-01",
+      "version": "1.0.0",
+      "title": "Ask what personal data, processing role, data subjects and countries may be involved; permit unknown counts",
+      "phase": "DETECTION",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Ask what personal data, processing role, data subjects and countries may be involved; permit unknown counts.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Ask what personal data, processing role, data subjects and countries may be involved; permit unknown counts."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-01: Ask what personal data, processing role, data subjects and countries may be involved; permit unknown counts",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PDB-02",
+      "version": "1.0.0",
+      "title": "Record the observation and separate organizational awareness assessment",
+      "phase": "DETECTION",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PDB-01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Record the observation and separate organizational awareness assessment. Engage privacy/legal roles without waiting for complete forensic certainty.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Record the observation and separate organizational awareness assessment. Engage privacy/legal roles without waiting for complete forensic certainty."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-02: Record the observation and separate organizational awareness assessment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PDB-03",
+      "version": "1.0.0",
+      "title": "Identify whether confidentiality, integrity or availability is affected and what consequences could follow for people",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PDB-02",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Identify whether confidentiality, integrity or availability is affected and what consequences could follow for people.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Identify whether confidentiality, integrity or availability is affected and what consequences could follow for people."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-03: Identify whether confidentiality, integrity or availability is affected and what consequences could follow for people",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PDB-04",
+      "version": "1.0.0",
+      "title": "Separate confirmed scope from estimates, and record estimation method and updates",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PDB-03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Separate confirmed scope from estimates, and record estimation method and updates.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Separate confirmed scope from estimates, and record estimation method and updates."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-04: Separate confirmed scope from estimates, and record estimation method and updates",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PDB-05",
+      "version": "1.0.0",
+      "title": "Assess controller/processor relationships and any other controller notification routes",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PDB-04",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Assess controller/processor relationships and any other controller notification routes.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Assess controller/processor relationships and any other controller notification routes."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-05: Assess controller/processor relationships and any other controller notification routes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PDB-06",
+      "version": "1.0.0",
+      "title": "Preserve a breach register entry and the notification/communication reasoning, including any decision not to notify",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PDB-05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Preserve a breach register entry and the notification/communication reasoning, including any decision not to notify.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Preserve a breach register entry and the notification/communication reasoning, including any decision not to notify."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-06: Preserve a breach register entry and the notification/communication reasoning, including any decision not to notify",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PDB-07",
+      "version": "1.0.0",
+      "title": "Draft audience-specific information with facts, uncertainties, consequences, measures and contact role",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PDB-06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Draft audience-specific information with facts, uncertainties, consequences, measures and contact role. Route for approval.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Draft audience-specific information with facts, uncertainties, consequences, measures and contact role. Route for approval."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-07: Draft audience-specific information with facts, uncertainties, consequences, measures and contact role",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PDB-08",
+      "version": "1.0.0",
+      "title": "Track actual submissions and phased updates independently from draft creation",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PDB-07",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Track actual submissions and phased updates independently from draft creation.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Track actual submissions and phased updates independently from draft creation."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-08: Track actual submissions and phased updates independently from draft creation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PDB-09",
+      "version": "1.0.0",
+      "title": "Verify containment, affected-person protections and follow-up measures",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "PDB"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.pdb.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PDB-08",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PDB scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Verify containment, affected-person protections and follow-up measures.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Verify containment, affected-person protections and follow-up measures."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PDB-09: Verify containment, affected-person protections and follow-up measures",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

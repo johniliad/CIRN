@@ -1,0 +1,332 @@
+{
+  "packId": "cirn-review",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "phase": "POST_INCIDENT_REVIEW",
+  "actions": [
+    {
+      "id": "J01",
+      "version": "1.0.0",
+      "title": "Facilitate a factual review",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REVIEWER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.j01",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is facilitate a factual review required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Facilitate a factual review.",
+        "Perform the vendor-neutral response work needed to produce: Participants, timeline, contributing factors and uncertainties.",
+        "Record the result, actor, time, uncertainty and supporting references for: Participants, timeline, contributing factors and uncertainties."
+      ],
+      "completionChecks": [
+        "Participants, timeline, contributing factors and uncertainties"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S07",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "J01: Facilitate a factual review",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "J02",
+      "version": "1.0.0",
+      "title": "Examine detection/decision/coordination gaps",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REVIEWER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.j02",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is examine detection/decision/coordination gaps required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Examine detection/decision/coordination gaps.",
+        "Perform the vendor-neutral response work needed to produce: What worked, failed or delayed and why.",
+        "Record the result, actor, time, uncertainty and supporting references for: What worked, failed or delayed and why."
+      ],
+      "completionChecks": [
+        "What worked, failed or delayed and why"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "J02: Examine detection/decision/coordination gaps",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "J03",
+      "version": "1.0.0",
+      "title": "Review evidence and reporting performance",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REGULATORY_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.j03",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is review evidence and reporting performance required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Review evidence and reporting performance.",
+        "Perform the vendor-neutral response work needed to produce: Missing evidence, duty decisions, delays and improvements.",
+        "Record the result, actor, time, uncertainty and supporting references for: Missing evidence, duty decisions, delays and improvements."
+      ],
+      "completionChecks": [
+        "Missing evidence, duty decisions, delays and improvements"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "J03: Review evidence and reporting performance",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "J04",
+      "version": "1.0.0",
+      "title": "Approve lessons and corrective backlog",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.j04",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is approve lessons and corrective backlog required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Approve lessons and corrective backlog.",
+        "Perform the vendor-neutral response work needed to produce: Accepted/rejected lessons with reasons and linked actions.",
+        "Record the result, actor, time, uncertainty and supporting references for: Accepted/rejected lessons with reasons and linked actions."
+      ],
+      "completionChecks": [
+        "Accepted/rejected lessons with reasons and linked actions"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "J04: Approve lessons and corrective backlog",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "J05",
+      "version": "1.0.0",
+      "title": "Update plans/playbooks/training",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REVIEWER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.j05",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is update plans/playbooks/training required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Update plans/playbooks/training.",
+        "Perform the vendor-neutral response work needed to produce: Versioned changes and validation/rehearsal references.",
+        "Record the result, actor, time, uncertainty and supporting references for: Versioned changes and validation/rehearsal references."
+      ],
+      "completionChecks": [
+        "Versioned changes and validation/rehearsal references"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S07",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "J05: Update plans/playbooks/training",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "J06",
+      "version": "1.0.0",
+      "title": "Track improvement effectiveness",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REVIEWER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.j06",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is track improvement effectiveness required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Track improvement effectiveness.",
+        "Perform the vendor-neutral response work needed to produce: Verification results and reopened failed actions.",
+        "Record the result, actor, time, uncertainty and supporting references for: Verification results and reopened failed actions."
+      ],
+      "completionChecks": [
+        "Verification results and reopened failed actions"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "J06: Track improvement effectiveness",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

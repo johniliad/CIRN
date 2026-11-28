@@ -1,0 +1,725 @@
+{
+  "packId": "cirn-scenario-cld",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "code": "CLD",
+  "name": "Cloud, SaaS and identity compromise",
+  "entrySignals": [
+    "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification."
+  ],
+  "disambiguatingQuestions": [
+    "Which scenario facts are confirmed, suspected, refuted or unknown?",
+    "Which services, users, data, identity systems and safety consequences are in scope?"
+  ],
+  "cautions": [
+    "Activate multiple playbooks when facts overlap.",
+    "Scenario tasks extend rather than replace evidence, legal, continuity and communication duties."
+  ],
+  "tasks": [
+    {
+      "id": "SC-CLD-01",
+      "entryCondition": "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification.",
+      "factsAsked": [
+        "facts.scenario.cld.active",
+        "facts.actionRequest.sc.cld.01"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Record tenant/subscription/account/project and service boundaries; identify cloud versus customer responsibilities for this event.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Record tenant/subscription/account/project and service boundaries; identify cloud versus customer responsibilities for this event.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-CLD-01",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-CLD-02",
+      "entryCondition": "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification.",
+      "factsAsked": [
+        "facts.scenario.cld.active",
+        "facts.actionRequest.sc.cld.02"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Preserve audit/sign-in/activity logs and request provider preservation before expiry where appropriate.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Preserve audit/sign-in/activity logs and request provider preservation before expiry where appropriate.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-CLD-02",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-CLD-03",
+      "entryCondition": "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification.",
+      "factsAsked": [
+        "facts.scenario.cld.active",
+        "facts.actionRequest.sc.cld.03"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Assess federation, administrative roles, applications, service principals, API credentials, keys, security methods and recovery channels as relevant.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Assess federation, administrative roles, applications, service principals, API credentials, keys, security methods and recovery channels as relevant.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-CLD-03",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-CLD-04",
+      "entryCondition": "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification.",
+      "factsAsked": [
+        "facts.scenario.cld.active",
+        "facts.actionRequest.sc.cld.04"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Establish trusted administration access and avoid unplanned lockout of the response team.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Establish trusted administration access and avoid unplanned lockout of the response team.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-CLD-04",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-CLD-05",
+      "entryCondition": "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification.",
+      "factsAsked": [
+        "facts.scenario.cld.active",
+        "facts.actionRequest.sc.cld.05"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Contain affected tokens, keys and principals with scope-specific verification and propagation/limitation notes.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Contain affected tokens, keys and principals with scope-specific verification and propagation/limitation notes.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-CLD-05",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-CLD-06",
+      "entryCondition": "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification.",
+      "factsAsked": [
+        "facts.scenario.cld.active",
+        "facts.actionRequest.sc.cld.06"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Investigate persistence, new trust relationships, data access, resource changes and unexpected costs.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Investigate persistence, new trust relationships, data access, resource changes and unexpected costs.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-CLD-06",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-CLD-07",
+      "entryCondition": "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification.",
+      "factsAsked": [
+        "facts.scenario.cld.active",
+        "facts.actionRequest.sc.cld.07"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Coordinate provider evidence and service limits; record unavailable telemetry rather than treating it as negative evidence.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Coordinate provider evidence and service limits; record unavailable telemetry rather than treating it as negative evidence.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-CLD-07",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-CLD-08",
+      "entryCondition": "Unauthorized sign-in, role change, application grant, key use, resource action, data access or provider notification.",
+      "factsAsked": [
+        "facts.scenario.cld.active",
+        "facts.actionRequest.sc.cld.08"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Restore tenant/account trust, validate least-privilege configuration and monitor re-entry.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Restore tenant/account trust, validate least-privilege configuration and monitor re-entry.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-CLD-08",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "SC-CLD-01",
+      "version": "1.0.0",
+      "title": "Record tenant/subscription/account/project and service boundaries; identify cloud versus customer responsibilities for t",
+      "phase": "DETECTION",
+      "scenarios": [
+        "CLD"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.cld.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Which facts support or refute this CLD scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Record tenant/subscription/account/project and service boundaries; identify cloud versus customer responsibilities for this event.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Record tenant/subscription/account/project and service boundaries; identify cloud versus customer responsibilities for this event."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-CLD-01: Record tenant/subscription/account/project and service boundaries; identify cloud versus customer responsibilities for t",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-CLD-02",
+      "version": "1.0.0",
+      "title": "Preserve audit/sign-in/activity logs and request provider preservation before expiry where appropriate",
+      "phase": "DETECTION",
+      "scenarios": [
+        "CLD"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.cld.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-CLD-01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this CLD scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Preserve audit/sign-in/activity logs and request provider preservation before expiry where appropriate.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Preserve audit/sign-in/activity logs and request provider preservation before expiry where appropriate."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-CLD-02: Preserve audit/sign-in/activity logs and request provider preservation before expiry where appropriate",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-CLD-03",
+      "version": "1.0.0",
+      "title": "Assess federation, administrative roles, applications, service principals, API credentials, keys, security methods and r",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "CLD"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.cld.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-CLD-02",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this CLD scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Assess federation, administrative roles, applications, service principals, API credentials, keys, security methods and recovery channels as relevant.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Assess federation, administrative roles, applications, service principals, API credentials, keys, security methods and recovery channels as relevant."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-CLD-03: Assess federation, administrative roles, applications, service principals, API credentials, keys, security methods and r",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-CLD-04",
+      "version": "1.0.0",
+      "title": "Establish trusted administration access and avoid unplanned lockout of the response team",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "CLD"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.cld.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-CLD-03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this CLD scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Establish trusted administration access and avoid unplanned lockout of the response team.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Establish trusted administration access and avoid unplanned lockout of the response team."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-CLD-04: Establish trusted administration access and avoid unplanned lockout of the response team",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-CLD-05",
+      "version": "1.0.0",
+      "title": "Contain affected tokens, keys and principals with scope-specific verification and propagation/limitation notes",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "CLD"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.cld.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-CLD-04",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this CLD scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Contain affected tokens, keys and principals with scope-specific verification and propagation/limitation notes.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Contain affected tokens, keys and principals with scope-specific verification and propagation/limitation notes."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-CLD-05: Contain affected tokens, keys and principals with scope-specific verification and propagation/limitation notes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-CLD-06",
+      "version": "1.0.0",
+      "title": "Investigate persistence, new trust relationships, data access, resource changes and unexpected costs",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "CLD"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.cld.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-CLD-05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this CLD scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Investigate persistence, new trust relationships, data access, resource changes and unexpected costs.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Investigate persistence, new trust relationships, data access, resource changes and unexpected costs."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-CLD-06: Investigate persistence, new trust relationships, data access, resource changes and unexpected costs",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-CLD-07",
+      "version": "1.0.0",
+      "title": "Coordinate provider evidence and service limits; record unavailable telemetry rather than treating it as negative eviden",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "CLD"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.cld.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-CLD-06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this CLD scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Coordinate provider evidence and service limits; record unavailable telemetry rather than treating it as negative evidence.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Coordinate provider evidence and service limits; record unavailable telemetry rather than treating it as negative evidence."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-CLD-07: Coordinate provider evidence and service limits; record unavailable telemetry rather than treating it as negative eviden",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-CLD-08",
+      "version": "1.0.0",
+      "title": "Restore tenant/account trust, validate least-privilege configuration and monitor re-entry",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "CLD"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.cld.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-CLD-07",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this CLD scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Restore tenant/account trust, validate least-privilege configuration and monitor re-entry.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Restore tenant/account trust, validate least-privilege configuration and monitor re-entry."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-CLD-08: Restore tenant/account trust, validate least-privilege configuration and monitor re-entry",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

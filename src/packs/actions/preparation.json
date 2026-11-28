@@ -1,0 +1,656 @@
+{
+  "packId": "cirn-preparation",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "phase": "PREPARATION",
+  "actions": [
+    {
+      "id": "P01",
+      "version": "1.0.0",
+      "title": "Approve incident plan and authority",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p01",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is approve incident plan and authority required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Approve incident plan and authority.",
+        "Perform the vendor-neutral response work needed to produce: Plan version, approver, delegated limits, review date.",
+        "Record the result, actor, time, uncertainty and supporting references for: Plan version, approver, delegated limits, review date."
+      ],
+      "completionChecks": [
+        "Plan version, approver, delegated limits, review date"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S06",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P01: Approve incident plan and authority",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P02",
+      "version": "1.0.0",
+      "title": "Assign primary/deputy roles and contacts",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p02",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is assign primary/deputy roles and contacts required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Assign primary/deputy roles and contacts.",
+        "Perform the vendor-neutral response work needed to produce: Tested roster and escalation tree.",
+        "Record the result, actor, time, uncertainty and supporting references for: Tested roster and escalation tree."
+      ],
+      "completionChecks": [
+        "Tested roster and escalation tree"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S07",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P02: Assign primary/deputy roles and contacts",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P03",
+      "version": "1.0.0",
+      "title": "Establish trusted alternate coordination",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p03",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is establish trusted alternate coordination required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Establish trusted alternate coordination.",
+        "Perform the vendor-neutral response work needed to produce: Verified out-of-band channels and clean-device access plan.",
+        "Record the result, actor, time, uncertainty and supporting references for: Verified out-of-band channels and clean-device access plan."
+      ],
+      "completionChecks": [
+        "Verified out-of-band channels and clean-device access plan"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P03: Establish trusted alternate coordination",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P04",
+      "version": "1.0.0",
+      "title": "Map critical services and dependencies",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "BUSINESS_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p04",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is map critical services and dependencies required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Map critical services and dependencies.",
+        "Perform the vendor-neutral response work needed to produce: Service inventory, owners, recovery order, RTO/RPO/maximum tolerable disruption where defined.",
+        "Record the result, actor, time, uncertainty and supporting references for: Service inventory, owners, recovery order, RTO/RPO/maximum tolerable disruption where defined."
+      ],
+      "completionChecks": [
+        "Service inventory, owners, recovery order, RTO/RPO/maximum tolerable disruption where defined"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S03",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P04: Map critical services and dependencies",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P05",
+      "version": "1.0.0",
+      "title": "Prepare evidence handling and repositories",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EVIDENCE_CUSTODIAN",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p05",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is prepare evidence handling and repositories required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Prepare evidence handling and repositories.",
+        "Perform the vendor-neutral response work needed to produce: Preservation, acquisition authority, location, access and custody procedure.",
+        "Record the result, actor, time, uncertainty and supporting references for: Preservation, acquisition authority, location, access and custody procedure."
+      ],
+      "completionChecks": [
+        "Preservation, acquisition authority, location, access and custody procedure"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P05: Prepare evidence handling and repositories",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P06",
+      "version": "1.0.0",
+      "title": "Inventory log sources and expiry",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "ANALYST",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p06",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is inventory log sources and expiry required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Inventory log sources and expiry.",
+        "Perform the vendor-neutral response work needed to produce: Log owners, scope, timezone and retention windows.",
+        "Record the result, actor, time, uncertainty and supporting references for: Log owners, scope, timezone and retention windows."
+      ],
+      "completionChecks": [
+        "Log owners, scope, timezone and retention windows"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S12",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P06: Inventory log sources and expiry",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P07",
+      "version": "1.0.0",
+      "title": "Establish legal/contractual reporting matrix",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REGULATORY_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p07",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is establish legal/contractual reporting matrix required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Establish legal/contractual reporting matrix.",
+        "Perform the vendor-neutral response work needed to produce: Applicability owner, triggers, recipients, routes and source versions.",
+        "Record the result, actor, time, uncertainty and supporting references for: Applicability owner, triggers, recipients, routes and source versions."
+      ],
+      "completionChecks": [
+        "Applicability owner, triggers, recipients, routes and source versions"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S12",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P07: Establish legal/contractual reporting matrix",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P08",
+      "version": "1.0.0",
+      "title": "Validate backups and restore exercises",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SYSTEM_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p08",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is validate backups and restore exercises required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Validate backups and restore exercises.",
+        "Perform the vendor-neutral response work needed to produce: Tested restoration evidence and protected access path.",
+        "Record the result, actor, time, uncertainty and supporting references for: Tested restoration evidence and protected access path."
+      ],
+      "completionChecks": [
+        "Tested restoration evidence and protected access path"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S03",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P08: Validate backups and restore exercises",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P09",
+      "version": "1.0.0",
+      "title": "Prepare supplier/DFIR/insurer engagement",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SUPPLIER_LIAISON",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p09",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is prepare supplier/dfir/insurer engagement required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Prepare supplier/DFIR/insurer engagement.",
+        "Perform the vendor-neutral response work needed to produce: Contacts, engagement conditions and contractual notice references.",
+        "Record the result, actor, time, uncertainty and supporting references for: Contacts, engagement conditions and contractual notice references."
+      ],
+      "completionChecks": [
+        "Contacts, engagement conditions and contractual notice references"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S09",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P09: Prepare supplier/DFIR/insurer engagement",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P10",
+      "version": "1.0.0",
+      "title": "Rehearse incident and continuity plans",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "CONTINUITY_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p10",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is rehearse incident and continuity plans required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Rehearse incident and continuity plans.",
+        "Perform the vendor-neutral response work needed to produce: Exercise record, gaps, owners and dates.",
+        "Record the result, actor, time, uncertainty and supporting references for: Exercise record, gaps, owners and dates."
+      ],
+      "completionChecks": [
+        "Exercise record, gaps, owners and dates"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S07",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P10: Rehearse incident and continuity plans",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P11",
+      "version": "1.0.0",
+      "title": "Prepare CIRN offline access and exports",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p11",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is prepare cirn offline access and exports required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Prepare CIRN offline access and exports.",
+        "Perform the vendor-neutral response work needed to produce: Offline-ready check, vault unlock and backup-import rehearsal.",
+        "Record the result, actor, time, uncertainty and supporting references for: Offline-ready check, vault unlock and backup-import rehearsal."
+      ],
+      "completionChecks": [
+        "Offline-ready check, vault unlock and backup-import rehearsal"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P11: Prepare CIRN offline access and exports",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "P12",
+      "version": "1.0.0",
+      "title": "Establish severity and escalation policy",
+      "phase": "PREPARATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EXECUTIVE_APPROVER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.p12",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is establish severity and escalation policy required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Establish severity and escalation policy.",
+        "Perform the vendor-neutral response work needed to produce: Approved thresholds, authority and review intervals.",
+        "Record the result, actor, time, uncertainty and supporting references for: Approved thresholds, authority and review intervals."
+      ],
+      "completionChecks": [
+        "Approved thresholds, authority and review intervals"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "P12: Establish severity and escalation policy",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

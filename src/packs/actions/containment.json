@@ -1,0 +1,557 @@
+{
+  "packId": "cirn-containment",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "phase": "CONTAINMENT",
+  "actions": [
+    {
+      "id": "C01",
+      "version": "1.0.0",
+      "title": "Compare containment options",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c01",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is compare containment options required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Compare containment options.",
+        "Perform the vendor-neutral response work needed to produce: Scope, benefit, business impact, evidence risk, reversibility.",
+        "Record the result, actor, time, uncertainty and supporting references for: Scope, benefit, business impact, evidence risk, reversibility."
+      ],
+      "completionChecks": [
+        "Scope, benefit, business impact, evidence risk, reversibility"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S08",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C01: Compare containment options",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C02",
+      "version": "1.0.0",
+      "title": "Authorize containment",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "HIGH",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "EMERGENCY_EXCEPTION_ALLOWED",
+      "executionRisk": "BUSINESS_DISRUPTION",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c02",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "C01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Is authorize containment required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Authorize containment.",
+        "Perform the vendor-neutral response work needed to produce: Decision within authority or executive escalation.",
+        "Record the result, actor, time, uncertainty and supporting references for: Decision within authority or executive escalation."
+      ],
+      "completionChecks": [
+        "Decision within authority or executive escalation"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C02: Authorize containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C03",
+      "version": "1.0.0",
+      "title": "Coordinate scoped isolation",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SYSTEM_OWNER",
+      "urgency": "HIGH",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "EMERGENCY_EXCEPTION_ALLOWED",
+      "executionRisk": "BUSINESS_DISRUPTION",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c03",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is coordinate scoped isolation required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Coordinate scoped isolation.",
+        "Perform the vendor-neutral response work needed to produce: External execution record, time, scope and responsible operator.",
+        "Record the result, actor, time, uncertainty and supporting references for: External execution record, time, scope and responsible operator."
+      ],
+      "completionChecks": [
+        "External execution record, time, scope and responsible operator"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C03: Coordinate scoped isolation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C04",
+      "version": "1.0.0",
+      "title": "Address compromised identities and sessions",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c04",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is address compromised identities and sessions required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Address compromised identities and sessions.",
+        "Perform the vendor-neutral response work needed to produce: Scoped containment plan and verification; no password-only assumption.",
+        "Record the result, actor, time, uncertainty and supporting references for: Scoped containment plan and verification; no password-only assumption."
+      ],
+      "completionChecks": [
+        "Scoped containment plan and verification; no password-only assumption"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C04: Address compromised identities and sessions",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C05",
+      "version": "1.0.0",
+      "title": "Protect backups and management planes",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c05",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is protect backups and management planes required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Protect backups and management planes.",
+        "Perform the vendor-neutral response work needed to produce: Access review and preservation of trusted restoration options.",
+        "Record the result, actor, time, uncertainty and supporting references for: Access review and preservation of trusted restoration options."
+      ],
+      "completionChecks": [
+        "Access review and preservation of trusted restoration options"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S05",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C05: Protect backups and management planes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C06",
+      "version": "1.0.0",
+      "title": "Engage providers and suppliers",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SUPPLIER_LIAISON",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c06",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is engage providers and suppliers required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Engage providers and suppliers.",
+        "Perform the vendor-neutral response work needed to produce: Requests, acknowledgments, evidence preservation and response commitments.",
+        "Record the result, actor, time, uncertainty and supporting references for: Requests, acknowledgments, evidence preservation and response commitments."
+      ],
+      "completionChecks": [
+        "Requests, acknowledgments, evidence preservation and response commitments"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S09",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C06: Engage providers and suppliers",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C07",
+      "version": "1.0.0",
+      "title": "Validate containment effectiveness",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "ANALYST",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c07",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is validate containment effectiveness required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Validate containment effectiveness.",
+        "Perform the vendor-neutral response work needed to produce: Measured indicators, residual paths and recheck time.",
+        "Record the result, actor, time, uncertainty and supporting references for: Measured indicators, residual paths and recheck time."
+      ],
+      "completionChecks": [
+        "Measured indicators, residual paths and recheck time"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C07: Validate containment effectiveness",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C08",
+      "version": "1.0.0",
+      "title": "Decide continuity/workaround activation",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "CONTINUITY_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c08",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is decide continuity/workaround activation required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Decide continuity/workaround activation.",
+        "Perform the vendor-neutral response work needed to produce: Approved BC/DR decision and impact.",
+        "Record the result, actor, time, uncertainty and supporting references for: Approved BC/DR decision and impact."
+      ],
+      "completionChecks": [
+        "Approved BC/DR decision and impact"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S03",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C08: Decide continuity/workaround activation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C09",
+      "version": "1.0.0",
+      "title": "Refresh scope after containment",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c09",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is refresh scope after containment required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Refresh scope after containment.",
+        "Perform the vendor-neutral response work needed to produce: New affected assets and updated hypotheses.",
+        "Record the result, actor, time, uncertainty and supporting references for: New affected assets and updated hypotheses."
+      ],
+      "completionChecks": [
+        "New affected assets and updated hypotheses"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C09: Refresh scope after containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "C10",
+      "version": "1.0.0",
+      "title": "Reassess containment business/evidence conflicts",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.c10",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is reassess containment business/evidence conflicts required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Reassess containment business/evidence conflicts.",
+        "Perform the vendor-neutral response work needed to produce: Tradeoff decision, compensating records and review.",
+        "Record the result, actor, time, uncertainty and supporting references for: Tradeoff decision, compensating records and review."
+      ],
+      "completionChecks": [
+        "Tradeoff decision, compensating records and review"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "C10: Reassess containment business/evidence conflicts",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

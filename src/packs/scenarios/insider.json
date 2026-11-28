@@ -1,0 +1,725 @@
+{
+  "packId": "cirn-scenario-ins",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "code": "INS",
+  "name": "Insider and privileged-user incident",
+  "entrySignals": [
+    "Suspected intentional or accidental misuse, data access or privilege abuse."
+  ],
+  "disambiguatingQuestions": [
+    "Which scenario facts are confirmed, suspected, refuted or unknown?",
+    "Which services, users, data, identity systems and safety consequences are in scope?"
+  ],
+  "cautions": [
+    "Activate multiple playbooks when facts overlap.",
+    "Scenario tasks extend rather than replace evidence, legal, continuity and communication duties."
+  ],
+  "tasks": [
+    {
+      "id": "SC-INS-01",
+      "entryCondition": "Suspected intentional or accidental misuse, data access or privilege abuse.",
+      "factsAsked": [
+        "facts.scenario.ins.active",
+        "facts.actionRequest.sc.ins.01"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Restrict case access on a need-to-know basis; involve legal/HR according to approved policy.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Restrict case access on a need-to-know basis; involve legal/HR according to approved policy.",
+      "caution": "Preserve due process, proportionality, need-to-know access and legal/HR authority; do not assume guilt or use covert surveillance by default.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-INS-01",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-INS-02",
+      "entryCondition": "Suspected intentional or accidental misuse, data access or privilege abuse.",
+      "factsAsked": [
+        "facts.scenario.ins.active",
+        "facts.actionRequest.sc.ins.02"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Preserve relevant records under lawful authority. Do not recommend covert surveillance by default.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Preserve relevant records under lawful authority. Do not recommend covert surveillance by default.",
+      "caution": "Preserve due process, proportionality, need-to-know access and legal/HR authority; do not assume guilt or use covert surveillance by default.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-INS-02",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-INS-03",
+      "entryCondition": "Suspected intentional or accidental misuse, data access or privilege abuse.",
+      "factsAsked": [
+        "facts.scenario.ins.active",
+        "facts.actionRequest.sc.ins.03"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Separate allegation, observed behavior, technical facts and inferred intent.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Separate allegation, observed behavior, technical facts and inferred intent.",
+      "caution": "Preserve due process, proportionality, need-to-know access and legal/HR authority; do not assume guilt or use covert surveillance by default.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-INS-03",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-INS-04",
+      "entryCondition": "Suspected intentional or accidental misuse, data access or privilege abuse.",
+      "factsAsked": [
+        "facts.scenario.ins.active",
+        "facts.actionRequest.sc.ins.04"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Assess proportionate access restriction and continuity; avoid alerting a suspect through careless notifications.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Assess proportionate access restriction and continuity; avoid alerting a suspect through careless notifications.",
+      "caution": "Preserve due process, proportionality, need-to-know access and legal/HR authority; do not assume guilt or use covert surveillance by default.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-INS-04",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-INS-05",
+      "entryCondition": "Suspected intentional or accidental misuse, data access or privilege abuse.",
+      "factsAsked": [
+        "facts.scenario.ins.active",
+        "facts.actionRequest.sc.ins.05"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Identify devices, accounts, data, third-party access and possible collusion without assuming guilt.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Identify devices, accounts, data, third-party access and possible collusion without assuming guilt.",
+      "caution": "Preserve due process, proportionality, need-to-know access and legal/HR authority; do not assume guilt or use covert surveillance by default.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-INS-05",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-INS-06",
+      "entryCondition": "Suspected intentional or accidental misuse, data access or privilege abuse.",
+      "factsAsked": [
+        "facts.scenario.ins.active",
+        "facts.actionRequest.sc.ins.06"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Coordinate evidence, interview and employment processes with accountable specialists.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Coordinate evidence, interview and employment processes with accountable specialists.",
+      "caution": "Preserve due process, proportionality, need-to-know access and legal/HR authority; do not assume guilt or use covert surveillance by default.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-INS-06",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-INS-07",
+      "entryCondition": "Suspected intentional or accidental misuse, data access or privilege abuse.",
+      "factsAsked": [
+        "facts.scenario.ins.active",
+        "facts.actionRequest.sc.ins.07"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Restore appropriate access/control and record business/security validation.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Restore appropriate access/control and record business/security validation.",
+      "caution": "Preserve due process, proportionality, need-to-know access and legal/HR authority; do not assume guilt or use covert surveillance by default.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-INS-07",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-INS-08",
+      "entryCondition": "Suspected intentional or accidental misuse, data access or privilege abuse.",
+      "factsAsked": [
+        "facts.scenario.ins.active",
+        "facts.actionRequest.sc.ins.08"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Review segregation, access lifecycle, monitoring and process weaknesses without exposing unnecessary personnel information.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Review segregation, access lifecycle, monitoring and process weaknesses without exposing unnecessary personnel information.",
+      "caution": "Preserve due process, proportionality, need-to-know access and legal/HR authority; do not assume guilt or use covert surveillance by default.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-INS-08",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "SC-INS-01",
+      "version": "1.0.0",
+      "title": "Restrict case access on a need-to-know basis; involve legal/HR according to approved policy",
+      "phase": "DETECTION",
+      "scenarios": [
+        "INS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ins.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Which facts support or refute this INS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Restrict case access on a need-to-know basis; involve legal/HR according to approved policy.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Restrict case access on a need-to-know basis; involve legal/HR according to approved policy."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-INS-01: Restrict case access on a need-to-know basis; involve legal/HR according to approved policy",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-INS-02",
+      "version": "1.0.0",
+      "title": "Preserve relevant records under lawful authority",
+      "phase": "DETECTION",
+      "scenarios": [
+        "INS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ins.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-INS-01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this INS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Preserve relevant records under lawful authority. Do not recommend covert surveillance by default.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Preserve relevant records under lawful authority. Do not recommend covert surveillance by default."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-INS-02: Preserve relevant records under lawful authority",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-INS-03",
+      "version": "1.0.0",
+      "title": "Separate allegation, observed behavior, technical facts and inferred intent",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "INS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ins.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-INS-02",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this INS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Separate allegation, observed behavior, technical facts and inferred intent.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Separate allegation, observed behavior, technical facts and inferred intent."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-INS-03: Separate allegation, observed behavior, technical facts and inferred intent",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-INS-04",
+      "version": "1.0.0",
+      "title": "Assess proportionate access restriction and continuity; avoid alerting a suspect through careless notifications",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "INS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ins.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-INS-03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this INS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Assess proportionate access restriction and continuity; avoid alerting a suspect through careless notifications.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Assess proportionate access restriction and continuity; avoid alerting a suspect through careless notifications."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-INS-04: Assess proportionate access restriction and continuity; avoid alerting a suspect through careless notifications",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-INS-05",
+      "version": "1.0.0",
+      "title": "Identify devices, accounts, data, third-party access and possible collusion without assuming guilt",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "INS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ins.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-INS-04",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this INS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Identify devices, accounts, data, third-party access and possible collusion without assuming guilt.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Identify devices, accounts, data, third-party access and possible collusion without assuming guilt."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-INS-05: Identify devices, accounts, data, third-party access and possible collusion without assuming guilt",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-INS-06",
+      "version": "1.0.0",
+      "title": "Coordinate evidence, interview and employment processes with accountable specialists",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "INS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ins.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-INS-05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this INS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Coordinate evidence, interview and employment processes with accountable specialists.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Coordinate evidence, interview and employment processes with accountable specialists."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-INS-06: Coordinate evidence, interview and employment processes with accountable specialists",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-INS-07",
+      "version": "1.0.0",
+      "title": "Restore appropriate access/control and record business/security validation",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "INS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ins.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-INS-06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this INS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Restore appropriate access/control and record business/security validation.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Restore appropriate access/control and record business/security validation."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-INS-07: Restore appropriate access/control and record business/security validation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-INS-08",
+      "version": "1.0.0",
+      "title": "Review segregation, access lifecycle, monitoring and process weaknesses without exposing unnecessary personnel informati",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "INS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.ins.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-INS-07",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this INS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Review segregation, access lifecycle, monitoring and process weaknesses without exposing unnecessary personnel information.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Review segregation, access lifecycle, monitoring and process weaknesses without exposing unnecessary personnel information."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-INS-08: Review segregation, access lifecycle, monitoring and process weaknesses without exposing unnecessary personnel informati",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

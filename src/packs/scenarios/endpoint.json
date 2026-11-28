@@ -1,0 +1,725 @@
+{
+  "packId": "cirn-scenario-end",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "code": "END",
+  "name": "Malware and endpoint compromise",
+  "entrySignals": [
+    "Endpoint alert, suspicious execution, persistence or unauthorized activity."
+  ],
+  "disambiguatingQuestions": [
+    "Which scenario facts are confirmed, suspected, refuted or unknown?",
+    "Which services, users, data, identity systems and safety consequences are in scope?"
+  ],
+  "cautions": [
+    "Activate multiple playbooks when facts overlap.",
+    "Scenario tasks extend rather than replace evidence, legal, continuity and communication duties."
+  ],
+  "tasks": [
+    {
+      "id": "SC-END-01",
+      "entryCondition": "Endpoint alert, suspicious execution, persistence or unauthorized activity.",
+      "factsAsked": [
+        "facts.scenario.end.active",
+        "facts.actionRequest.sc.end.01"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Validate the alert and affected business scope; keep the original telemetry reference.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Validate the alert and affected business scope; keep the original telemetry reference.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-END-01",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-END-02",
+      "entryCondition": "Endpoint alert, suspicious execution, persistence or unauthorized activity.",
+      "factsAsked": [
+        "facts.scenario.end.active",
+        "facts.actionRequest.sc.end.02"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Choose proportionate isolation with awareness of remote evidence access, critical operations and continued damage.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Choose proportionate isolation with awareness of remote evidence access, critical operations and continued damage.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-END-02",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-END-03",
+      "entryCondition": "Endpoint alert, suspicious execution, persistence or unauthorized activity.",
+      "factsAsked": [
+        "facts.scenario.end.active",
+        "facts.actionRequest.sc.end.03"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Assess credential/session exposure and adjacent assets.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Assess credential/session exposure and adjacent assets.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-END-03",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-END-04",
+      "entryCondition": "Endpoint alert, suspicious execution, persistence or unauthorized activity.",
+      "factsAsked": [
+        "facts.scenario.end.active",
+        "facts.actionRequest.sc.end.04"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Preserve relevant evidence before cleaning when feasible; log emergency deviations.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Preserve relevant evidence before cleaning when feasible; log emergency deviations.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-END-04",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-END-05",
+      "entryCondition": "Endpoint alert, suspicious execution, persistence or unauthorized activity.",
+      "factsAsked": [
+        "facts.scenario.end.active",
+        "facts.actionRequest.sc.end.05"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Evaluate persistence, entry vector and coverage limitations rather than trusting a single detection verdict.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Evaluate persistence, entry vector and coverage limitations rather than trusting a single detection verdict.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-END-05",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-END-06",
+      "entryCondition": "Endpoint alert, suspicious execution, persistence or unauthorized activity.",
+      "factsAsked": [
+        "facts.scenario.end.active",
+        "facts.actionRequest.sc.end.06"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Approve clean/rebuild/replace choice based on trust requirements and specialist advice.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Approve clean/rebuild/replace choice based on trust requirements and specialist advice.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-END-06",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-END-07",
+      "entryCondition": "Endpoint alert, suspicious execution, persistence or unauthorized activity.",
+      "factsAsked": [
+        "facts.scenario.end.active",
+        "facts.actionRequest.sc.end.07"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Treat exposed credentials and exploited weakness as applicable; validate endpoint and management protections.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Treat exposed credentials and exploited weakness as applicable; validate endpoint and management protections.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-END-07",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-END-08",
+      "entryCondition": "Endpoint alert, suspicious execution, persistence or unauthorized activity.",
+      "factsAsked": [
+        "facts.scenario.end.active",
+        "facts.actionRequest.sc.end.08"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Reconnect only after scoped acceptance and monitoring.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Reconnect only after scoped acceptance and monitoring.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-END-08",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "SC-END-01",
+      "version": "1.0.0",
+      "title": "Validate the alert and affected business scope; keep the original telemetry reference",
+      "phase": "DETECTION",
+      "scenarios": [
+        "END"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.end.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Which facts support or refute this END scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Validate the alert and affected business scope; keep the original telemetry reference.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Validate the alert and affected business scope; keep the original telemetry reference."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-END-01: Validate the alert and affected business scope; keep the original telemetry reference",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-END-02",
+      "version": "1.0.0",
+      "title": "Choose proportionate isolation with awareness of remote evidence access, critical operations and continued damage",
+      "phase": "DETECTION",
+      "scenarios": [
+        "END"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.end.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-END-01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this END scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Choose proportionate isolation with awareness of remote evidence access, critical operations and continued damage.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Choose proportionate isolation with awareness of remote evidence access, critical operations and continued damage."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-END-02: Choose proportionate isolation with awareness of remote evidence access, critical operations and continued damage",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-END-03",
+      "version": "1.0.0",
+      "title": "Assess credential/session exposure and adjacent assets",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "END"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.end.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-END-02",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this END scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Assess credential/session exposure and adjacent assets.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Assess credential/session exposure and adjacent assets."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-END-03: Assess credential/session exposure and adjacent assets",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-END-04",
+      "version": "1.0.0",
+      "title": "Preserve relevant evidence before cleaning when feasible; log emergency deviations",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "END"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.end.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-END-03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this END scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Preserve relevant evidence before cleaning when feasible; log emergency deviations.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Preserve relevant evidence before cleaning when feasible; log emergency deviations."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-END-04: Preserve relevant evidence before cleaning when feasible; log emergency deviations",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-END-05",
+      "version": "1.0.0",
+      "title": "Evaluate persistence, entry vector and coverage limitations rather than trusting a single detection verdict",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "END"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.end.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-END-04",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this END scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Evaluate persistence, entry vector and coverage limitations rather than trusting a single detection verdict.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Evaluate persistence, entry vector and coverage limitations rather than trusting a single detection verdict."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-END-05: Evaluate persistence, entry vector and coverage limitations rather than trusting a single detection verdict",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-END-06",
+      "version": "1.0.0",
+      "title": "Approve clean/rebuild/replace choice based on trust requirements and specialist advice",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "END"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.end.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-END-05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this END scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Approve clean/rebuild/replace choice based on trust requirements and specialist advice.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Approve clean/rebuild/replace choice based on trust requirements and specialist advice."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-END-06: Approve clean/rebuild/replace choice based on trust requirements and specialist advice",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-END-07",
+      "version": "1.0.0",
+      "title": "Treat exposed credentials and exploited weakness as applicable; validate endpoint and management protections",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "END"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.end.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-END-06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this END scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Treat exposed credentials and exploited weakness as applicable; validate endpoint and management protections.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Treat exposed credentials and exploited weakness as applicable; validate endpoint and management protections."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-END-07: Treat exposed credentials and exploited weakness as applicable; validate endpoint and management protections",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-END-08",
+      "version": "1.0.0",
+      "title": "Reconnect only after scoped acceptance and monitoring",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "END"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.end.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-END-07",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this END scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Reconnect only after scoped acceptance and monitoring.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Reconnect only after scoped acceptance and monitoring."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-END-08: Reconnect only after scoped acceptance and monitoring",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

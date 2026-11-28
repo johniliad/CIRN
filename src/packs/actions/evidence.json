@@ -1,0 +1,341 @@
+{
+  "packId": "cirn-evidence",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "phase": "EVIDENCE_RETENTION",
+  "actions": [
+    {
+      "id": "H01",
+      "version": "1.0.0",
+      "title": "Register evidence and preservation authority",
+      "phase": "EVIDENCE_RETENTION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EVIDENCE_CUSTODIAN",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "EVIDENCE_LOSS",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.h01",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is register evidence and preservation authority required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Register evidence and preservation authority.",
+        "Perform the vendor-neutral response work needed to produce: Metadata, collection/preservation owner and purpose.",
+        "Record the result, actor, time, uncertainty and supporting references for: Metadata, collection/preservation owner and purpose."
+      ],
+      "completionChecks": [
+        "Metadata, collection/preservation owner and purpose"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "H01: Register evidence and preservation authority",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "H02",
+      "version": "1.0.0",
+      "title": "Record integrity and custody",
+      "phase": "EVIDENCE_RETENTION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EVIDENCE_CUSTODIAN",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "EVIDENCE_LOSS",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.h02",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is record integrity and custody required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Record integrity and custody.",
+        "Perform the vendor-neutral response work needed to produce: Hash status if applicable, transfers and verification events.",
+        "Record the result, actor, time, uncertainty and supporting references for: Hash status if applicable, transfers and verification events."
+      ],
+      "completionChecks": [
+        "Hash status if applicable, transfers and verification events"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S01",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "H02: Record integrity and custody",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "H03",
+      "version": "1.0.0",
+      "title": "Assess retention/hold requirements",
+      "phase": "EVIDENCE_RETENTION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "LEGAL",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.h03",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is assess retention/hold requirements required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Assess retention/hold requirements.",
+        "Perform the vendor-neutral response work needed to produce: Basis, scope, schedule, exceptions and reviewer.",
+        "Record the result, actor, time, uncertainty and supporting references for: Basis, scope, schedule, exceptions and reviewer."
+      ],
+      "completionChecks": [
+        "Basis, scope, schedule, exceptions and reviewer"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "H03: Assess retention/hold requirements",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "H04",
+      "version": "1.0.0",
+      "title": "Periodically verify accessibility/integrity",
+      "phase": "EVIDENCE_RETENTION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EVIDENCE_CUSTODIAN",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "EVIDENCE_LOSS",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.h04",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is periodically verify accessibility/integrity required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Periodically verify accessibility/integrity.",
+        "Perform the vendor-neutral response work needed to produce: Readability and integrity results or recorded inability.",
+        "Record the result, actor, time, uncertainty and supporting references for: Readability and integrity results or recorded inability."
+      ],
+      "completionChecks": [
+        "Readability and integrity results or recorded inability"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "H04: Periodically verify accessibility/integrity",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "H05",
+      "version": "1.0.0",
+      "title": "Review proposed disposal",
+      "phase": "EVIDENCE_RETENTION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "LEGAL",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.h05",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "H03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Is review proposed disposal required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Review proposed disposal.",
+        "Perform the vendor-neutral response work needed to produce: Hold check, authority, scope and approval.",
+        "Record the result, actor, time, uncertainty and supporting references for: Hold check, authority, scope and approval."
+      ],
+      "completionChecks": [
+        "Hold check, authority, scope and approval"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "H05: Review proposed disposal",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "H06",
+      "version": "1.0.0",
+      "title": "Record external disposition",
+      "phase": "EVIDENCE_RETENTION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EVIDENCE_CUSTODIAN",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.h06",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is record external disposition required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Record external disposition.",
+        "Perform the vendor-neutral response work needed to produce: Method, executor, date, verification and exceptions.",
+        "Record the result, actor, time, uncertainty and supporting references for: Method, executor, date, verification and exceptions."
+      ],
+      "completionChecks": [
+        "Method, executor, date, verification and exceptions"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S33",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "H06: Record external disposition",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

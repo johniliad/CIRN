@@ -1,0 +1,340 @@
+{
+  "packId": "cirn-remediation",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "phase": "REMEDIATION",
+  "actions": [
+    {
+      "id": "M01",
+      "version": "1.0.0",
+      "title": "Identify systemic contributing causes",
+      "phase": "REMEDIATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.m01",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is identify systemic contributing causes required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Identify systemic contributing causes.",
+        "Perform the vendor-neutral response work needed to produce: Evidence-based causes and confidence; avoid forced single cause.",
+        "Record the result, actor, time, uncertainty and supporting references for: Evidence-based causes and confidence; avoid forced single cause."
+      ],
+      "completionChecks": [
+        "Evidence-based causes and confidence; avoid forced single cause"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "M01: Identify systemic contributing causes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "M02",
+      "version": "1.0.0",
+      "title": "Create corrective actions",
+      "phase": "REMEDIATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "BUSINESS_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.m02",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is create corrective actions required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Create corrective actions.",
+        "Perform the vendor-neutral response work needed to produce: Cause link, owner, due date, priority and test.",
+        "Record the result, actor, time, uncertainty and supporting references for: Cause link, owner, due date, priority and test."
+      ],
+      "completionChecks": [
+        "Cause link, owner, due date, priority and test"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "M02: Create corrective actions",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "M03",
+      "version": "1.0.0",
+      "title": "Implement or hand over improvements",
+      "phase": "REMEDIATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "BUSINESS_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.m03",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is implement or hand over improvements required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Implement or hand over improvements.",
+        "Perform the vendor-neutral response work needed to produce: Change/evidence references and accountable acceptance.",
+        "Record the result, actor, time, uncertainty and supporting references for: Change/evidence references and accountable acceptance."
+      ],
+      "completionChecks": [
+        "Change/evidence references and accountable acceptance"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "M03: Implement or hand over improvements",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "M04",
+      "version": "1.0.0",
+      "title": "Validate effectiveness",
+      "phase": "REMEDIATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REVIEWER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.m04",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "M03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED"
+          ]
+        }
+      ],
+      "questions": [
+        "Is validate effectiveness required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Validate effectiveness.",
+        "Perform the vendor-neutral response work needed to produce: Measurable before/after or exercise result.",
+        "Record the result, actor, time, uncertainty and supporting references for: Measurable before/after or exercise result."
+      ],
+      "completionChecks": [
+        "Measurable before/after or exercise result"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "M04: Validate effectiveness",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "M05",
+      "version": "1.0.0",
+      "title": "Record deferred risk and review date",
+      "phase": "REMEDIATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EXECUTIVE_APPROVER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.m05",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is record deferred risk and review date required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Record deferred risk and review date.",
+        "Perform the vendor-neutral response work needed to produce: Residual risk, compensating controls and expiry.",
+        "Record the result, actor, time, uncertainty and supporting references for: Residual risk, compensating controls and expiry."
+      ],
+      "completionChecks": [
+        "Residual risk, compensating controls and expiry"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "M05: Record deferred risk and review date",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "M06",
+      "version": "1.0.0",
+      "title": "Check recurrence against prior improvements",
+      "phase": "REMEDIATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "ANALYST",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.m06",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is check recurrence against prior improvements required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Check recurrence against prior improvements.",
+        "Perform the vendor-neutral response work needed to produce: Linked incidents and effectiveness reassessment.",
+        "Record the result, actor, time, uncertainty and supporting references for: Linked incidents and effectiveness reassessment."
+      ],
+      "completionChecks": [
+        "Linked incidents and effectiveness reassessment"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "M06: Check recurrence against prior improvements",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

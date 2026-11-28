@@ -1,0 +1,725 @@
+{
+  "packId": "cirn-scenario-dos",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "code": "DOS",
+  "name": "DDoS and availability disruption",
+  "entrySignals": [
+    "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents."
+  ],
+  "disambiguatingQuestions": [
+    "Which scenario facts are confirmed, suspected, refuted or unknown?",
+    "Which services, users, data, identity systems and safety consequences are in scope?"
+  ],
+  "cautions": [
+    "Activate multiple playbooks when facts overlap.",
+    "Scenario tasks extend rather than replace evidence, legal, continuity and communication duties."
+  ],
+  "tasks": [
+    {
+      "id": "SC-DOS-01",
+      "entryCondition": "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents.",
+      "factsAsked": [
+        "facts.scenario.dos.active",
+        "facts.actionRequest.sc.dos.01"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Record actual service/user impact, geography, start estimate and dependency health.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Record actual service/user impact, geography, start estimate and dependency health.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-DOS-01",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-DOS-02",
+      "entryCondition": "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents.",
+      "factsAsked": [
+        "facts.scenario.dos.active",
+        "facts.actionRequest.sc.dos.02"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Confirm scope through trusted monitoring; do not assume all simultaneous failures have one cause.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Confirm scope through trusted monitoring; do not assume all simultaneous failures have one cause.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-DOS-02",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-DOS-03",
+      "entryCondition": "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents.",
+      "factsAsked": [
+        "facts.scenario.dos.active",
+        "facts.actionRequest.sc.dos.03"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Engage ISP/CDN/DNS/cloud/application providers as relevant; preserve provider observations and time references.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Engage ISP/CDN/DNS/cloud/application providers as relevant; preserve provider observations and time references.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-DOS-03",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-DOS-04",
+      "entryCondition": "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents.",
+      "factsAsked": [
+        "facts.scenario.dos.active",
+        "facts.actionRequest.sc.dos.04"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Compare filtering, traffic diversion, capacity, degraded service and continuity options; record cost, side effects and authority.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Compare filtering, traffic diversion, capacity, degraded service and continuity options; record cost, side effects and authority.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-DOS-04",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-DOS-05",
+      "entryCondition": "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents.",
+      "factsAsked": [
+        "facts.scenario.dos.active",
+        "facts.actionRequest.sc.dos.05"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Monitor whether mitigations restore real user service and whether legitimate traffic is blocked.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Monitor whether mitigations restore real user service and whether legitimate traffic is blocked.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-DOS-05",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-DOS-06",
+      "entryCondition": "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents.",
+      "factsAsked": [
+        "facts.scenario.dos.active",
+        "facts.actionRequest.sc.dos.06"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Check for simultaneous intrusion, data access or control-plane abuse using proportional investigation.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Check for simultaneous intrusion, data access or control-plane abuse using proportional investigation.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-DOS-06",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-DOS-07",
+      "entryCondition": "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents.",
+      "factsAsked": [
+        "facts.scenario.dos.active",
+        "facts.actionRequest.sc.dos.07"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Establish rollback criteria and staged withdrawal of temporary controls.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Establish rollback criteria and staged withdrawal of temporary controls.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-DOS-07",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-DOS-08",
+      "entryCondition": "Unavailability, overload, traffic anomaly or provider notice. Distinguish malicious traffic from capacity, dependency, configuration and provider incidents.",
+      "factsAsked": [
+        "facts.scenario.dos.active",
+        "facts.actionRequest.sc.dos.08"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Validate stable service, transaction backlog and recurrence monitoring.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Validate stable service, transaction backlog and recurrence monitoring.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-DOS-08",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "SC-DOS-01",
+      "version": "1.0.0",
+      "title": "Record actual service/user impact, geography, start estimate and dependency health",
+      "phase": "DETECTION",
+      "scenarios": [
+        "DOS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.dos.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Which facts support or refute this DOS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Record actual service/user impact, geography, start estimate and dependency health.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Record actual service/user impact, geography, start estimate and dependency health."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-DOS-01: Record actual service/user impact, geography, start estimate and dependency health",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-DOS-02",
+      "version": "1.0.0",
+      "title": "Confirm scope through trusted monitoring; do not assume all simultaneous failures have one cause",
+      "phase": "DETECTION",
+      "scenarios": [
+        "DOS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.dos.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-DOS-01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this DOS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Confirm scope through trusted monitoring; do not assume all simultaneous failures have one cause.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Confirm scope through trusted monitoring; do not assume all simultaneous failures have one cause."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-DOS-02: Confirm scope through trusted monitoring; do not assume all simultaneous failures have one cause",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-DOS-03",
+      "version": "1.0.0",
+      "title": "Engage ISP/CDN/DNS/cloud/application providers as relevant; preserve provider observations and time references",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "DOS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.dos.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-DOS-02",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this DOS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Engage ISP/CDN/DNS/cloud/application providers as relevant; preserve provider observations and time references.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Engage ISP/CDN/DNS/cloud/application providers as relevant; preserve provider observations and time references."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-DOS-03: Engage ISP/CDN/DNS/cloud/application providers as relevant; preserve provider observations and time references",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-DOS-04",
+      "version": "1.0.0",
+      "title": "Compare filtering, traffic diversion, capacity, degraded service and continuity options; record cost, side effects and a",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "DOS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.dos.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-DOS-03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this DOS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Compare filtering, traffic diversion, capacity, degraded service and continuity options; record cost, side effects and authority.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Compare filtering, traffic diversion, capacity, degraded service and continuity options; record cost, side effects and authority."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-DOS-04: Compare filtering, traffic diversion, capacity, degraded service and continuity options; record cost, side effects and a",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-DOS-05",
+      "version": "1.0.0",
+      "title": "Monitor whether mitigations restore real user service and whether legitimate traffic is blocked",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "DOS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.dos.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-DOS-04",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this DOS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Monitor whether mitigations restore real user service and whether legitimate traffic is blocked.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Monitor whether mitigations restore real user service and whether legitimate traffic is blocked."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-DOS-05: Monitor whether mitigations restore real user service and whether legitimate traffic is blocked",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-DOS-06",
+      "version": "1.0.0",
+      "title": "Check for simultaneous intrusion, data access or control-plane abuse using proportional investigation",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "DOS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.dos.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-DOS-05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this DOS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Check for simultaneous intrusion, data access or control-plane abuse using proportional investigation.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Check for simultaneous intrusion, data access or control-plane abuse using proportional investigation."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-DOS-06: Check for simultaneous intrusion, data access or control-plane abuse using proportional investigation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-DOS-07",
+      "version": "1.0.0",
+      "title": "Establish rollback criteria and staged withdrawal of temporary controls",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "DOS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.dos.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-DOS-06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this DOS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Establish rollback criteria and staged withdrawal of temporary controls.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Establish rollback criteria and staged withdrawal of temporary controls."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-DOS-07: Establish rollback criteria and staged withdrawal of temporary controls",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-DOS-08",
+      "version": "1.0.0",
+      "title": "Validate stable service, transaction backlog and recurrence monitoring",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "DOS"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.dos.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-DOS-07",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this DOS scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Validate stable service, transaction backlog and recurrence monitoring.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Validate stable service, transaction backlog and recurrence monitoring."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-DOS-08: Validate stable service, transaction backlog and recurrence monitoring",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

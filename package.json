@@ -15,7 +15,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lint": "eslint .",
-    "verify:packs": "node scripts/verify-packs.mjs",
+    "verify:packs": "vite-node scripts/verify-packs.mts",
     "check": "npm run typecheck && npm run lint && npm run test && npm run verify:packs && npm run verify:schemas && npm run build",
     "generate:schemas": "vite-node scripts/generate-json-schemas.ts",
     "verify:schemas": "vite-node scripts/generate-json-schemas.ts --check"

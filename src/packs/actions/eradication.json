@@ -1,0 +1,386 @@
+{
+  "packId": "cirn-eradication",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "phase": "ERADICATION",
+  "actions": [
+    {
+      "id": "E01",
+      "version": "1.0.0",
+      "title": "Confirm immediate cause and treatment scope",
+      "phase": "ERADICATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.e01",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is confirm immediate cause and treatment scope required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Confirm immediate cause and treatment scope.",
+        "Perform the vendor-neutral response work needed to produce: Supported cause hypothesis and uncertainty.",
+        "Record the result, actor, time, uncertainty and supporting references for: Supported cause hypothesis and uncertainty."
+      ],
+      "completionChecks": [
+        "Supported cause hypothesis and uncertainty"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "S08",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "E01: Confirm immediate cause and treatment scope",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "E02",
+      "version": "1.0.0",
+      "title": "Approve rebuild/clean/replace plan",
+      "phase": "ERADICATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SYSTEM_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.e02",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is approve rebuild/clean/replace plan required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Approve rebuild/clean/replace plan.",
+        "Perform the vendor-neutral response work needed to produce: Chosen treatment, trust basis, rollback and evidence impact.",
+        "Record the result, actor, time, uncertainty and supporting references for: Chosen treatment, trust basis, rollback and evidence impact."
+      ],
+      "completionChecks": [
+        "Chosen treatment, trust basis, rollback and evidence impact"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "E02: Approve rebuild/clean/replace plan",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "E03",
+      "version": "1.0.0",
+      "title": "Remove persistence and unauthorized access paths",
+      "phase": "ERADICATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.e03",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is remove persistence and unauthorized access paths required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Remove persistence and unauthorized access paths.",
+        "Perform the vendor-neutral response work needed to produce: External treatment records and independent verification.",
+        "Record the result, actor, time, uncertainty and supporting references for: External treatment records and independent verification."
+      ],
+      "completionChecks": [
+        "External treatment records and independent verification"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "E03: Remove persistence and unauthorized access paths",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "E04",
+      "version": "1.0.0",
+      "title": "Remediate exploited weaknesses in affected scope",
+      "phase": "ERADICATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SYSTEM_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.e04",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is remediate exploited weaknesses in affected scope required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Remediate exploited weaknesses in affected scope.",
+        "Perform the vendor-neutral response work needed to produce: Patches/configuration records and compensating controls.",
+        "Record the result, actor, time, uncertainty and supporting references for: Patches/configuration records and compensating controls."
+      ],
+      "completionChecks": [
+        "Patches/configuration records and compensating controls"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "E04: Remediate exploited weaknesses in affected scope",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "E05",
+      "version": "1.0.0",
+      "title": "Restore identity trust appropriately",
+      "phase": "ERADICATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.e05",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is restore identity trust appropriately required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Restore identity trust appropriately.",
+        "Perform the vendor-neutral response work needed to produce: Credentials, tokens, keys, federation/apps/trust assessed as relevant.",
+        "Record the result, actor, time, uncertainty and supporting references for: Credentials, tokens, keys, federation/apps/trust assessed as relevant."
+      ],
+      "completionChecks": [
+        "Credentials, tokens, keys, federation/apps/trust assessed as relevant"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "E05: Restore identity trust appropriately",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "E06",
+      "version": "1.0.0",
+      "title": "Hunt across related scope",
+      "phase": "ERADICATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "ANALYST",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.e06",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is hunt across related scope required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Hunt across related scope.",
+        "Perform the vendor-neutral response work needed to produce: Search plan, coverage, limitations and findings.",
+        "Record the result, actor, time, uncertainty and supporting references for: Search plan, coverage, limitations and findings."
+      ],
+      "completionChecks": [
+        "Search plan, coverage, limitations and findings"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "E06: Hunt across related scope",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "E07",
+      "version": "1.0.0",
+      "title": "Verify eradication for recovery scope",
+      "phase": "ERADICATION",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REVIEWER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.e07",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is verify eradication for recovery scope required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Verify eradication for recovery scope.",
+        "Perform the vendor-neutral response work needed to produce: Cleanliness/trust assessment and unresolved risks.",
+        "Record the result, actor, time, uncertainty and supporting references for: Cleanliness/trust assessment and unresolved risks."
+      ],
+      "completionChecks": [
+        "Cleanliness/trust assessment and unresolved risks"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "E07: Verify eradication for recovery scope",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

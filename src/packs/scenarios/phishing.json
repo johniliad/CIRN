@@ -1,0 +1,814 @@
+{
+  "packId": "cirn-scenario-phi",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "code": "PHI",
+  "name": "Phishing, credential compromise and BEC",
+  "entrySignals": [
+    "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon."
+  ],
+  "disambiguatingQuestions": [
+    "Which scenario facts are confirmed, suspected, refuted or unknown?",
+    "Which services, users, data, identity systems and safety consequences are in scope?"
+  ],
+  "cautions": [
+    "Activate multiple playbooks when facts overlap.",
+    "Scenario tasks extend rather than replace evidence, legal, continuity and communication duties."
+  ],
+  "tasks": [
+    {
+      "id": "SC-PHI-01",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.01"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Preserve original message metadata/headers through the approved mail process. Do not fetch remote message content or URLs from CIRN.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Preserve original message metadata/headers through the approved mail process. Do not fetch remote message content or URLs from CIRN.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-01",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PHI-02",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.02"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Determine user interaction and affected accounts, devices and financial processes.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Determine user interaction and affected accounts, devices and financial processes.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-02",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PHI-03",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.03"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "For a credible payment fraud path, alert the business/treasury owner immediately and document trusted counterparty/bank verification; CIRN makes no bank transaction.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "For a credible payment fraud path, alert the business/treasury owner immediately and document trusted counterparty/bank verification; CIRN makes no bank transaction.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-03",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PHI-04",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.04"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Assess affected sessions, authentication methods, delegated applications, OAuth grants, recovery settings, mailbox rules and forwarding as applicable.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Assess affected sessions, authentication methods, delegated applications, OAuth grants, recovery settings, mailbox rules and forwarding as applicable.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-04",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PHI-05",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.05"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Plan scoped session/token revocation and credential/security-method recovery from trusted administration context. Password change alone is not a sufficient universal completion criterion.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Plan scoped session/token revocation and credential/security-method recovery from trusted administration context. Password change alone is not a sufficient universal completion criterion.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-05",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PHI-06",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.06"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Scope other recipients and related activity. Message removal and tenant-wide actions require appropriate authority and impact review.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Scope other recipients and related activity. Message removal and tenant-wide actions require appropriate authority and impact review.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-06",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PHI-07",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.07"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Investigate mailbox/data access and sent-message impersonation; activate privacy/cloud/endpoint workstreams as indicated.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Investigate mailbox/data access and sent-message impersonation; activate privacy/cloud/endpoint workstreams as indicated.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-07",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PHI-08",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.08"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Validate restored account control and business workflows, then monitor recurrence.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Validate restored account control and business workflows, then monitor recurrence.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-08",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    },
+    {
+      "id": "SC-PHI-09",
+      "entryCondition": "Suspicious message, malicious link interaction, credential entry, fraudulent payment request or unexpected session. Distinguish message received, link clicked, payload executed, credentials entered, session stolen and payment acted upon.",
+      "factsAsked": [
+        "facts.scenario.phi.active",
+        "facts.actionRequest.sc.phi.09"
+      ],
+      "owner": "TECHNICAL_LEAD",
+      "steps": [
+        "Record preventive improvements addressing technical and process weaknesses; avoid using user blame as root-cause analysis.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "output": "Record preventive improvements addressing technical and process weaknesses; avoid using user blame as root-cause analysis.",
+      "caution": "Do not treat this scenario-specific task as automatic authority for disruptive technical action.",
+      "source": {
+        "sourceId": "CIRN_DESIGN",
+        "sourceVersion": "2026-11-28-register",
+        "articleOrSection": null,
+        "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+        "scope": "SC-PHI-09",
+        "verificationLevel": "TOPIC_ALIGNMENT",
+        "verifier": "specification research reviewer",
+        "verifiedAt": "2026-11-28T00:00:00Z",
+        "mappingLevel": "TOPIC_ALIGNMENT",
+        "topic": "incident-response"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "SC-PHI-01",
+      "version": "1.0.0",
+      "title": "Preserve original message metadata/headers through the approved mail process",
+      "phase": "DETECTION",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Preserve original message metadata/headers through the approved mail process. Do not fetch remote message content or URLs from CIRN.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Preserve original message metadata/headers through the approved mail process. Do not fetch remote message content or URLs from CIRN."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-01: Preserve original message metadata/headers through the approved mail process",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PHI-02",
+      "version": "1.0.0",
+      "title": "Determine user interaction and affected accounts, devices and financial processes",
+      "phase": "DETECTION",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PHI-01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Determine user interaction and affected accounts, devices and financial processes.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Determine user interaction and affected accounts, devices and financial processes."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-02: Determine user interaction and affected accounts, devices and financial processes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PHI-03",
+      "version": "1.0.0",
+      "title": "For a credible payment fraud path, alert the business/treasury owner immediately and document trusted counterparty/bank ",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PHI-02",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "For a credible payment fraud path, alert the business/treasury owner immediately and document trusted counterparty/bank verification; CIRN makes no bank transaction.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "For a credible payment fraud path, alert the business/treasury owner immediately and document trusted counterparty/bank verification; CIRN makes no bank transaction."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-03: For a credible payment fraud path, alert the business/treasury owner immediately and document trusted counterparty/bank ",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PHI-04",
+      "version": "1.0.0",
+      "title": "Assess affected sessions, authentication methods, delegated applications, OAuth grants, recovery settings, mailbox rules",
+      "phase": "CONTAINMENT",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PHI-03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Assess affected sessions, authentication methods, delegated applications, OAuth grants, recovery settings, mailbox rules and forwarding as applicable.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Assess affected sessions, authentication methods, delegated applications, OAuth grants, recovery settings, mailbox rules and forwarding as applicable."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-04: Assess affected sessions, authentication methods, delegated applications, OAuth grants, recovery settings, mailbox rules",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PHI-05",
+      "version": "1.0.0",
+      "title": "Plan scoped session/token revocation and credential/security-method recovery from trusted administration context",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PHI-04",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Plan scoped session/token revocation and credential/security-method recovery from trusted administration context. Password change alone is not a sufficient universal completion criterion.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Plan scoped session/token revocation and credential/security-method recovery from trusted administration context. Password change alone is not a sufficient universal completion criterion."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-05: Plan scoped session/token revocation and credential/security-method recovery from trusted administration context",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PHI-06",
+      "version": "1.0.0",
+      "title": "Scope other recipients and related activity",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PHI-05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Scope other recipients and related activity. Message removal and tenant-wide actions require appropriate authority and impact review.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Scope other recipients and related activity. Message removal and tenant-wide actions require appropriate authority and impact review."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-06: Scope other recipients and related activity",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PHI-07",
+      "version": "1.0.0",
+      "title": "Investigate mailbox/data access and sent-message impersonation; activate privacy/cloud/endpoint workstreams as indicated",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PHI-06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Investigate mailbox/data access and sent-message impersonation; activate privacy/cloud/endpoint workstreams as indicated.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Investigate mailbox/data access and sent-message impersonation; activate privacy/cloud/endpoint workstreams as indicated."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-07: Investigate mailbox/data access and sent-message impersonation; activate privacy/cloud/endpoint workstreams as indicated",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PHI-08",
+      "version": "1.0.0",
+      "title": "Validate restored account control and business workflows, then monitor recurrence",
+      "phase": "RECOVERY",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PHI-07",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Validate restored account control and business workflows, then monitor recurrence.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Validate restored account control and business workflows, then monitor recurrence."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-08: Validate restored account control and business workflows, then monitor recurrence",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "SC-PHI-09",
+      "version": "1.0.0",
+      "title": "Record preventive improvements addressing technical and process weaknesses; avoid using user blame as root-cause analysi",
+      "phase": "POST_INCIDENT_REVIEW",
+      "scenarios": [
+        "PHI"
+      ],
+      "ownerRole": "TECHNICAL_LEAD",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.scenario.phi.active",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "SC-PHI-08",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Which facts support or refute this PHI scenario task for the affected scope?"
+      ],
+      "steps": [
+        "Record preventive improvements addressing technical and process weaknesses; avoid using user blame as root-cause analysis.",
+        "Record the observation, decision or verification with actor, time, scope, uncertainty and supporting reference."
+      ],
+      "completionChecks": [
+        "Record preventive improvements addressing technical and process weaknesses; avoid using user blame as root-cause analysis."
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "SC-PHI-09: Record preventive improvements addressing technical and process weaknesses; avoid using user blame as root-cause analysi",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "packId": "cirn-closure",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "phase": "CLOSURE",
+  "actions": [
+    {
+      "id": "L01",
+      "version": "1.0.0",
+      "title": "Review scope and recovery acceptance",
+      "phase": "CLOSURE",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.l01",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is review scope and recovery acceptance required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Review scope and recovery acceptance.",
+        "Perform the vendor-neutral response work needed to produce: All active scopes resolved or expressly handed over.",
+        "Record the result, actor, time, uncertainty and supporting references for: All active scopes resolved or expressly handed over."
+      ],
+      "completionChecks": [
+        "All active scopes resolved or expressly handed over"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "L01: Review scope and recovery acceptance",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "L02",
+      "version": "1.0.0",
+      "title": "Reconcile duties and communications",
+      "phase": "CLOSURE",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "REGULATORY_OWNER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.l02",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is reconcile duties and communications required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Reconcile duties and communications.",
+        "Perform the vendor-neutral response work needed to produce: Submitted/pending/not-applicable statuses and owners.",
+        "Record the result, actor, time, uncertainty and supporting references for: Submitted/pending/not-applicable statuses and owners."
+      ],
+      "completionChecks": [
+        "Submitted/pending/not-applicable statuses and owners"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "L02: Reconcile duties and communications",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "L03",
+      "version": "1.0.0",
+      "title": "Approve residual risks and open work",
+      "phase": "CLOSURE",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EXECUTIVE_APPROVER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.l03",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is approve residual risks and open work required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Approve residual risks and open work.",
+        "Perform the vendor-neutral response work needed to produce: Time-bounded risk acceptance and improvement handover.",
+        "Record the result, actor, time, uncertainty and supporting references for: Time-bounded risk acceptance and improvement handover."
+      ],
+      "completionChecks": [
+        "Time-bounded risk acceptance and improvement handover"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "L03: Approve residual risks and open work",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "L04",
+      "version": "1.0.0",
+      "title": "Finalize incident summary",
+      "phase": "CLOSURE",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "SCRIBE",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.l04",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is finalize incident summary required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Finalize incident summary.",
+        "Perform the vendor-neutral response work needed to produce: Versioned factual narrative with limitations.",
+        "Record the result, actor, time, uncertainty and supporting references for: Versioned factual narrative with limitations."
+      ],
+      "completionChecks": [
+        "Versioned factual narrative with limitations"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "L04: Finalize incident summary",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "L05",
+      "version": "1.0.0",
+      "title": "Assign evidence retention and holds",
+      "phase": "CLOSURE",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "EVIDENCE_CUSTODIAN",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.l05",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is assign evidence retention and holds required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Assign evidence retention and holds.",
+        "Perform the vendor-neutral response work needed to produce: Retention plan, custodian, active holds and review date.",
+        "Record the result, actor, time, uncertainty and supporting references for: Retention plan, custodian, active holds and review date."
+      ],
+      "completionChecks": [
+        "Retention plan, custodian, active holds and review date"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "L05: Assign evidence retention and holds",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "L06",
+      "version": "1.0.0",
+      "title": "Schedule review and operational handover",
+      "phase": "CLOSURE",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.l06",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [],
+      "questions": [
+        "Is schedule review and operational handover required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Schedule review and operational handover.",
+        "Perform the vendor-neutral response work needed to produce: Review date, participants, monitoring and duty transfer.",
+        "Record the result, actor, time, uncertainty and supporting references for: Review date, participants, monitoring and duty transfer."
+      ],
+      "completionChecks": [
+        "Review date, participants, monitoring and duty transfer"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "L06: Schedule review and operational handover",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    },
+    {
+      "id": "L07",
+      "version": "1.0.0",
+      "title": "Record closure decision",
+      "phase": "CLOSURE",
+      "scenarios": [
+        "BASELINE"
+      ],
+      "ownerRole": "INCIDENT_COMMANDER",
+      "urgency": "NORMAL",
+      "recommendationStrength": "STRONGLY_RECOMMENDED",
+      "obligationBasis": [
+        "CIRN_DESIGN"
+      ],
+      "legalApplicability": "UNASSESSED",
+      "workflowGate": "NONE",
+      "executionRisk": "LOW",
+      "predicate": {
+        "op": "eq",
+        "path": "facts.actionRequest.l07",
+        "value": true
+      },
+      "unknownBehavior": "ASK",
+      "dependencies": [
+        {
+          "actionDefinitionId": "L01",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        {
+          "actionDefinitionId": "L02",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        {
+          "actionDefinitionId": "L03",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        {
+          "actionDefinitionId": "L04",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        {
+          "actionDefinitionId": "L05",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        {
+          "actionDefinitionId": "L06",
+          "satisfyingStates": [
+            "COMPLETED",
+            "WAIVED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      ],
+      "questions": [
+        "Is record closure decision required for the current scope, and what facts remain uncertain?"
+      ],
+      "steps": [
+        "Confirm scope, authority, dependencies and evidence constraints for: Record closure decision.",
+        "Perform the vendor-neutral response work needed to produce: Time, approver, gate results and exceptions.",
+        "Record the result, actor, time, uncertainty and supporting references for: Time, approver, gate results and exceptions."
+      ],
+      "completionChecks": [
+        "Time, approver, gate results and exceptions"
+      ],
+      "evidenceKinds": [
+        "STRUCTURED_ASSESSMENT"
+      ],
+      "sourceMappings": [
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "2026-11-28-register",
+          "articleOrSection": null,
+          "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
+          "scope": "L07: Record closure decision",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        }
+      ],
+      "supersedes": []
+    }
+  ]
+}

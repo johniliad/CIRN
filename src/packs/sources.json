@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-11-28",
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final and https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "issuer": "National Institute of Standards and Technology",
+      "date": "April 2025",
+      "verificationDepth": "TEXT",
+      "intendedSections": "integrated response, analysis, evidence, recovery and improvement.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S02",
+      "url": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "issuer": "National Institute of Standards and Technology",
+      "date": "February 2024",
+      "verificationDepth": "REFERENCE",
+      "intendedSections": "six-function taxonomy and corroborating mappings only.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "PENDING"
+    },
+    {
+      "id": "S03",
+      "url": "https://csrc.nist.gov/pubs/sp/800/184/final",
+      "issuer": "National Institute of Standards and Technology",
+      "date": "December 2016",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "recovery planning, testing, restoration and improvement.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S04",
+      "url": "https://csrc.nist.gov/pubs/sp/800/150/final",
+      "issuer": "National Institute of Standards and Technology",
+      "date": "October 2016",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "information-sharing relationships, sensitivity and coordination.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S05",
+      "url": "https://csrc.nist.gov/pubs/ir/8374/r1/final",
+      "issuer": "National Institute of Standards and Technology",
+      "date": "June 2026",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "ransomware readiness and CSF-profile context.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S06",
+      "url": "https://www.iso.org/standard/78973.html",
+      "issuer": "ISO/IEC",
+      "date": "2023 catalogue edition",
+      "verificationDepth": "ABSTRACT",
+      "intendedSections": "incident management principles and process alignment only.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "PENDING"
+    },
+    {
+      "id": "S07",
+      "url": "https://www.iso.org/standard/78974.html",
+      "issuer": "ISO/IEC",
+      "date": "2023 catalogue edition",
+      "verificationDepth": "ABSTRACT",
+      "intendedSections": "preparation, planning and learning alignment only.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "PENDING"
+    },
+    {
+      "id": "S08",
+      "url": "https://www.iso.org/standard/74033.html",
+      "issuer": "ISO/IEC",
+      "date": "2020 catalogue edition",
+      "verificationDepth": "ABSTRACT",
+      "intendedSections": "ICT response operations alignment only.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "PENDING"
+    },
+    {
+      "id": "S09",
+      "url": "https://www.iso.org/standard/80973.html",
+      "issuer": "ISO/IEC",
+      "date": "2024 catalogue edition",
+      "verificationDepth": "ABSTRACT",
+      "intendedSections": "coordination between organizations alignment only.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "PENDING"
+    },
+    {
+      "id": "S10",
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+      "issuer": "European Union",
+      "date": "Directive (EU) 2022/2555",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "NIS2 applicability, risk measures and Article 23 reporting.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S11",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj",
+      "issuer": "European Commission",
+      "date": "Implementing Regulation (EU) 2024/2690",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "specified digital-sector requirements, significance rules and recurring incidents.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.enisa.europa.eu/publications/nis2-technical-implementation-guidance",
+      "issuer": "ENISA",
+      "date": "June 2025, version 1.0",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "technical implementation guidance, evidence expectations and mapping-table context.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S13",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "issuer": "European Union",
+      "date": "Regulation (EU) 2022/2554",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "DORA financial-entity context and incident governance.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S14",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj",
+      "issuer": "European Commission",
+      "date": "Delegated Regulation (EU) 2024/1772",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "DORA classification, materiality categories and recurring incidents.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S15",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj",
+      "issuer": "European Commission",
+      "date": "Delegated Regulation (EU) 2025/301",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "DORA reporting clocks, adjustments and exceptions.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S16",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj",
+      "issuer": "European Commission",
+      "date": "Implementing Regulation (EU) 2025/302",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "DORA forms, procedures and reporting instructions.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S17",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj",
+      "issuer": "European Commission",
+      "date": "Delegated Regulation (EU) 2024/1774",
+      "verificationDepth": "REFERENCE",
+      "intendedSections": "ICT risk-management provisions after applicable text is validated.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "PENDING"
+    },
+    {
+      "id": "S18",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "issuer": "European Union",
+      "date": "Regulation (EU) 2016/679",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "GDPR breach definition, security, documentation and notification.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S19",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "issuer": "European Union",
+      "date": "Regulation (EU) 2024/2847",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "CRA manufacturer/product reporting and application dates.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S20",
+      "url": "https://www.edpb.europa.eu/documents/guideline/guidelines-92022-on-personal-data-breach-notification-under-gdpr_en",
+      "issuer": "European Data Protection Board",
+      "date": "final version 2.0, 4 April 2023",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "GDPR breach-notification interpretation and awareness context.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S21",
+      "url": "https://www.edpb.europa.eu/documents/guideline/guidelines-012021-on-examples-regarding-personal-data-breach-notification_en",
+      "issuer": "European Data Protection Board",
+      "date": "Guidelines 01/2021",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "breach examples and contextual assessment; no universal notification shortcut.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S22",
+      "url": "https://cyber.gov.gr/kyvernoepitheseis/anafora-symvanton/",
+      "issuer": "Greek National Cybersecurity Authority",
+      "date": "page current as last checked",
+      "verificationDepth": "TEXT",
+      "intendedSections": "national reporting route and forms under Law 5160/2024 Article 16.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S23",
+      "url": "https://cyber.gov.gr/nomothesia/elliniki-nomothesia-gia-tin-kyvernoasfaleia/",
+      "issuer": "Greek National Cybersecurity Authority",
+      "date": "page current as last checked",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "Law 5160/2024 official gazette location, amendments and national context.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S24",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52023XC0918%2801%29",
+      "issuer": "European Commission",
+      "date": "Commission Guidelines on NIS2 Article 4",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "sector-specific equivalence including the DORA relationship.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S25",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+      "issuer": "Cybersecurity and Infrastructure Security Agency and partners",
+      "date": "current indexed edition",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "ransomware operational topic alignment.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S26",
+      "url": "https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Incident_Vulnerability_Response_Playbooks_508C_0.pdf",
+      "issuer": "Cybersecurity and Infrastructure Security Agency",
+      "date": "November 2021",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "adaptable operational checklist; United States federal duties are not EU duties.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S27",
+      "url": "https://www.first.org/tlp/",
+      "issuer": "FIRST",
+      "date": "TLP 2.0",
+      "verificationDepth": "TEXT",
+      "intendedSections": "sharing labels and restrictions.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S28",
+      "url": "https://attack.mitre.org/",
+      "issuer": "MITRE",
+      "date": "current public knowledge base",
+      "verificationDepth": "REFERENCE",
+      "intendedSections": "optional adversary-behavior tags, not a response lifecycle.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "PENDING"
+    },
+    {
+      "id": "S29",
+      "url": "https://www.cisecurity.org/controls",
+      "issuer": "Center for Internet Security",
+      "date": "current public catalogue",
+      "verificationDepth": "REFERENCE",
+      "intendedSections": "optional improvement mapping, not core legal logic.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "PENDING"
+    },
+    {
+      "id": "S30",
+      "url": "https://owasp.org/projects/ASVS",
+      "issuer": "OWASP",
+      "date": "stable 5.0.0 as identified in the specification",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "security verification checklist after selecting an assurance level.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S31",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+      "issuer": "MDN",
+      "date": "current documentation",
+      "verificationDepth": "TEXT",
+      "intendedSections": "service-worker lifecycle and offline technical constraints.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S32",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "issuer": "MDN",
+      "date": "current documentation",
+      "verificationDepth": "TEXT",
+      "intendedSections": "browser storage quotas, eviction and persistence limits.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S33",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "issuer": "National Institute of Standards and Technology",
+      "date": "September 2025",
+      "verificationDepth": "PARTIAL",
+      "intendedSections": "current media sanitization guidance and disposition caveats.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
+    }
+  ]
+}
