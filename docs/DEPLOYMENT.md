@@ -76,6 +76,16 @@ Organization-specific legal, evidence, retention, contact, browser and backup ch
 - Server access logs must not contain incident data or hashed personal identifiers treated as pseudonymous-safe by default.
 - The server cannot honestly attest to local event times before receipt; local and received times remain separate.
 
+## Optional server shared-hosting layout
+
+The optional API front controller is zero-dependency PHP and does not require Composer, Slim or a `vendor/` directory. For simple Apache/PHP shared hosting, copy these into the site document root:
+
+- `server-optional/public/index.php`
+- `server-optional/public/.htaccess`
+- the complete `server-optional/src/` directory
+
+The resulting document root should contain `index.php`, `.htaccess` and `src/`. Alternatively, keep `src/` outside the web root and set `CIRN_SERVER_ROOT` to the parent server-optional directory. Configure `CIRN_MYSQL_DSN`, `CIRN_MYSQL_USER`, `CIRN_MYSQL_PASSWORD`, optionally `CIRN_SERVICE_USER_ID`, and replace the `.htaccess` `XXXXX` origin-secret placeholder before use. Verify `/api/v1/health` before enabling sync.
+
 ## Production legal and organizational configuration
 
 - Validate entity/sector applicability, competent authorities, reporting channels and current forms before real use.

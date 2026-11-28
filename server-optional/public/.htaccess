@@ -5,3 +5,8 @@
 RewriteEngine On
 RewriteCond %{HTTP:X-Origin-Secret} !^XXXXX$
 RewriteRule ^ - [F,L]
+
+# Front-controller rewrite for the versioned API when multiviews/path-info are unavailable.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]

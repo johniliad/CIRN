@@ -32,8 +32,8 @@ Development-chain residual advisories affect `@vitest/mocker`, `tinypool`, `vite
 
 2. **Optional PHP/MySQL service is not runtime-verified**
    - Files/signatures: `server-optional/public/index.php` routes; `SyncController::createCase`, `::getChanges`, `::appendEvents`, `::recordAnchor`; `CaseEventRepository::append` and `::changes`; `CaseAuthorizer::assertCanRead` and `::assertCanAppend`.
-   - Tests: `tests/sync/conflict.test.ts` verifies client-side conflict/idempotency semantics; PHP files pass `php -l` syntax checks. There is no executing Slim/MySQL integration test.
-   - Exact reason: Composer and a MySQL 8 service are unavailable in the local environment. The server source is present but is not release-cleared.
+   - Tests: `tests/sync/conflict.test.ts` verifies client-side conflict/idempotency semantics; PHP files pass `php -l` syntax checks. There is no executing MySQL integration test. The zero-dependency PHP health and capabilities routes were smoke-tested through the PHP built-in server, including origin-secret acceptance and rejection.
+   - Exact reason: A MySQL 8 service is unavailable in the local environment. The server source is present but is not release-cleared.
 
 3. **Optional server uses an origin gate plus service identity, not per-user authentication**
    - Files: `server-optional/public/.htaccess`, `server-optional/public/index.php`.
