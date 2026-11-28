@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { FoundationApp } from '@/ui/FoundationApp';
+import { App } from '@/ui/App';
 import '@/ui/foundation.css';
 
 const rootElement = document.getElementById('root');
@@ -11,6 +11,6 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <FoundationApp />
+    <App />
   </StrictMode>
 );
