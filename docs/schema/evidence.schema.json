@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cirn:schema:1.0:evidence",
+  "title": "CIRN Evidence Record",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "createdAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "caseMode": {
+      "type": "string",
+      "enum": [
+        "LIVE",
+        "TRAINING"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "recordedByActorId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "attribution": {
+          "type": "string",
+          "enum": [
+            "SELF_ASSERTED",
+            "SERVER_AUTHENTICATED",
+            "IMPORTED",
+            "SYSTEM_DERIVED"
+          ]
+        },
+        "sourceSystem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "methodologyPackId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "methodologyPackVersion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "importedFromEventId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recordedByActorId",
+        "attribution",
+        "sourceSystem",
+        "methodologyPackId",
+        "methodologyPackVersion",
+        "importedFromEventId"
+      ],
+      "additionalProperties": false
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "classes": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "INCIDENT_MATERIAL",
+          "INVESTIGATIVE_MATERIAL",
+          "ACTION_PROOF",
+          "DECISION_BASIS",
+          "COMMUNICATION_RECORD",
+          "SUBMISSION_RECORD",
+          "REGULATORY_ASSESSMENT"
+        ]
+      }
+    },
+    "scopeId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "sourceSystemOwner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "originalOrWorkingCopy": {
+      "type": "string",
+      "enum": [
+        "ORIGINAL_REFERENCE",
+        "WORKING_COPY",
+        "DERIVATIVE",
+        "UNKNOWN"
+      ]
+    },
+    "collectorActorId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "collectionMethod": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "authorityPurpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "observedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "collectedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recordedAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "externalLocationReference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED",
+        "UNKNOWN"
+      ]
+    },
+    "accessRestrictions": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "custodyOwnerActorId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "preservationStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUESTED",
+        "REQUESTED",
+        "CONFIRMED_EXTERNALLY",
+        "INDEPENDENTLY_VERIFIED",
+        "FAILED",
+        "UNKNOWN"
+      ]
+    },
+    "sizeBytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mimeType": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hashAlgorithm": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hashDigest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hashStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_COMPUTED",
+        "COMPUTED",
+        "VERIFIED",
+        "MISMATCH",
+        "UNKNOWN"
+      ]
+    },
+    "volatileDataRisk": {
+      "type": "boolean"
+    },
+    "expectedExpiryAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "acquisitionLimitations": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000
+      }
+    },
+    "relatedActionIds": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "relatedDecisionIds": {
+      "maxItems": 512,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+      }
+    },
+    "parentEvidenceId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "schemaVersion",
+    "createdAt",
+    "updatedAt",
+    "caseMode",
+    "provenance",
+    "caseId",
+    "title",
+    "description",
+    "classes",
+    "scopeId",
+    "source",
+    "sourceSystemOwner",
+    "originalOrWorkingCopy",
+    "collectorActorId",
+    "collectionMethod",
+    "authorityPurpose",
+    "observedAt",
+    "collectedAt",
+    "recordedAt",
+    "timezone",
+    "externalLocationReference",
+    "sensitivity",
+    "accessRestrictions",
+    "custodyOwnerActorId",
+    "preservationStatus",
+    "sizeBytes",
+    "mimeType",
+    "hashAlgorithm",
+    "hashDigest",
+    "hashStatus",
+    "volatileDataRisk",
+    "expectedExpiryAt",
+    "acquisitionLimitations",
+    "relatedActionIds",
+    "relatedDecisionIds",
+    "parentEvidenceId"
+  ],
+  "additionalProperties": false
+}

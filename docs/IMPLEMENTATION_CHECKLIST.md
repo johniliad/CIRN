@@ -16,12 +16,12 @@ A checked item means implemented and verified in this repository; it does not me
 
 ## Checkpoint 2 — exact shared types, schemas, time, logic and case evolution
 
-- [ ] Domain enumerations and exact object types.
-- [ ] Zod runtime schemas and JSON Schema contracts.
-- [ ] Clock abstraction, timestamp facts and uncertainty handling.
-- [ ] Three-valued logic primitives and case journal reducers.
-- [ ] Sample snapshots, invariants and domain tests.
-- [ ] `docs/SCHEMA.md` and versioned schema traceability.
+- [x] Domain enumerations and exact object types.
+- [x] Zod runtime schemas and JSON Schema contracts.
+- [x] Clock abstraction, timestamp facts and uncertainty handling.
+- [x] Three-valued logic primitives and case journal reducers.
+- [x] Sample snapshots, invariants and domain tests.
+- [x] `docs/SCHEMA.md` and versioned schema traceability.
 
 ## Checkpoint 3 — deterministic recommendation core
 
@@ -73,6 +73,7 @@ A checked item means implemented and verified in this repository; it does not me
 ## Checkpoint 9 — final ordered verification
 
 - [ ] `npm ci`, typecheck, lint, unit tests, pack verification and production build.
+- [ ] Dependency vulnerability scan reviewed; exploitable issues remediated and any dev-only residual risk explicitly justified.
 - [ ] HTTPS-local offline end-to-end verification including reload and blocked backend.
 - [ ] Generated-file inspection for external runtime URLs and plaintext incident fixtures.
 - [ ] Source mapping coverage across actions, playbooks and legal clocks.

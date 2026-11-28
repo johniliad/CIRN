@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cirn:schema:1.0:service-track",
+  "title": "CIRN Service Track",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "createdAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "caseMode": {
+      "type": "string",
+      "enum": [
+        "LIVE",
+        "TRAINING"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "recordedByActorId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "attribution": {
+          "type": "string",
+          "enum": [
+            "SELF_ASSERTED",
+            "SERVER_AUTHENTICATED",
+            "IMPORTED",
+            "SYSTEM_DERIVED"
+          ]
+        },
+        "sourceSystem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "methodologyPackId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "methodologyPackVersion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "importedFromEventId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recordedByActorId",
+        "attribution",
+        "sourceSystem",
+        "methodologyPackId",
+        "methodologyPackVersion",
+        "importedFromEventId"
+      ],
+      "additionalProperties": false
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "serviceName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "serviceReference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "criticality": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "NORMAL",
+        "LOW",
+        "UNKNOWN"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "IDENTIFIED",
+        "CONTAINMENT_PLANNED",
+        "CONTAINED",
+        "ERADICATION_IN_PROGRESS",
+        "RECOVERY_IN_PROGRESS",
+        "MONITORING",
+        "ACCEPTED",
+        "HANDED_OVER",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "containmentPosition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "restorationBasis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "identityTrustAssessment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "functionalCheckResult": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "securityControlCheckResult": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "reconciliationResult": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "monitoringOwnerActorId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "technicalAcceptanceDecisionId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "businessAcceptanceDecisionId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "residualRisk": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "rollbackPlan": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+    },
+    "escalationTriggers": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000
+      }
+    }
+  },
+  "required": [
+    "id",
+    "schemaVersion",
+    "createdAt",
+    "updatedAt",
+    "caseMode",
+    "provenance",
+    "caseId",
+    "serviceName",
+    "serviceReference",
+    "criticality",
+    "state",
+    "containmentPosition",
+    "restorationBasis",
+    "identityTrustAssessment",
+    "functionalCheckResult",
+    "securityControlCheckResult",
+    "reconciliationResult",
+    "monitoringOwnerActorId",
+    "technicalAcceptanceDecisionId",
+    "businessAcceptanceDecisionId",
+    "residualRisk",
+    "rollbackPlan",
+    "escalationTriggers"
+  ],
+  "additionalProperties": false
+}

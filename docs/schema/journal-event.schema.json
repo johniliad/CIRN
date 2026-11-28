@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cirn:schema:1.0:journal-event",
+  "title": "CIRN Journal Event",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "createdAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "caseMode": {
+      "type": "string",
+      "enum": [
+        "LIVE",
+        "TRAINING"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "recordedByActorId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "attribution": {
+          "type": "string",
+          "enum": [
+            "SELF_ASSERTED",
+            "SERVER_AUTHENTICATED",
+            "IMPORTED",
+            "SYSTEM_DERIVED"
+          ]
+        },
+        "sourceSystem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "methodologyPackId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "methodologyPackVersion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "importedFromEventId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recordedByActorId",
+        "attribution",
+        "sourceSystem",
+        "methodologyPackId",
+        "methodologyPackVersion",
+        "importedFromEventId"
+      ],
+      "additionalProperties": false
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "previousEventId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "previousHash": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "hash": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "CASE_CREATED",
+        "ACTOR_UPSERTED",
+        "TIMESTAMP_FACT_RECORDED",
+        "TIMESTAMP_FACT_CORRECTED",
+        "FACT_RECORDED",
+        "FACT_CORRECTED",
+        "PHASE_STATE_CHANGED",
+        "CASE_STATUS_CHANGED",
+        "SERVICE_TRACK_UPSERTED",
+        "DECISION_RECORDED",
+        "EVIDENCE_REGISTERED",
+        "CUSTODY_EVENT_RECORDED",
+        "LEGAL_HOLD_RECORDED",
+        "COMMUNICATION_UPSERTED",
+        "CORRECTIVE_ACTION_UPSERTED",
+        "ACTION_INSTANCE_UPSERTED",
+        "ASSESSMENT_RECORDED",
+        "CLOSURE_RECORDED",
+        "REOPEN_RECORDED",
+        "IMPORTED_EVENT"
+      ]
+    },
+    "actorId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "occurredAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "recordedAt": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$"
+    },
+    "supersedesEventId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "id",
+    "schemaVersion",
+    "createdAt",
+    "updatedAt",
+    "caseMode",
+    "provenance",
+    "caseId",
+    "sequence",
+    "previousEventId",
+    "previousHash",
+    "hash",
+    "eventType",
+    "actorId",
+    "occurredAt",
+    "recordedAt",
+    "supersedesEventId",
+    "payload"
+  ],
+  "additionalProperties": false
+}
