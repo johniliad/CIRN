@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 use Cirn\Auth\CaseAuthorizer;
 use Cirn\CaseEventRepository;
+use Cirn\SyncController;
 
 // This front controller intentionally avoids Composer/Slim so the optional service
 // can run on ordinary PHP shared hosting. Copy the server-optional/src directory
@@ -67,17 +68,6 @@ function serviceUserId(): string
     return $userId;
 }
 
-function tenantForUser(PDO $pdo, string $userId): string
-{
-    $statement = $pdo->prepare('SELECT tenant_id FROM users WHERE id=?');
-    $statement->execute([$userId]);
-    $tenant = $statement->fetchColumn();
-    if (!is_string($tenant)) {
-        throw new RuntimeException('Unknown user tenant.', 403);
-    }
-    return $tenant;
-}
-
 try {
     $httpsRequired = getenv('CIRN_REQUIRE_TLS') !== 'no';
     $forwarded = strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
@@ -117,6 +107,7 @@ try {
     $pdo = pdoFromEnvironment();
     $repository = new CaseEventRepository($pdo);
     $authorizer = new CaseAuthorizer($pdo);
+    $controller = new SyncController($repository, $authorizer, $pdo);
     $userId = serviceUserId();
     $caseId = $matches[1] ?? '';
     $operation = $matches[3] ?? '';
@@ -127,8 +118,7 @@ try {
         if (!preg_match('/^[0-9a-fA-F-]{36}$/', $newCaseId)) {
             jsonResponse(['error' => 'invalid_case_id'], 400);
         }
-        $result = $repository->createCase(tenantForUser($pdo, $userId), $userId, $newCaseId, json_encode($body, JSON_THROW_ON_ERROR));
-        jsonResponse($result, 201);
+        jsonResponse($controller->createCase($userId, $body), 201);
     }
 
     if ($caseId === '') {
@@ -136,30 +126,15 @@ try {
     }
 
     if ($method === 'GET' && $operation === 'changes') {
-        $authorizer->assertCanRead($userId, $caseId);
-        $cursor = isset($_GET['cursor']) ? (string)$_GET['cursor'] : null;
-        $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 100;
-        jsonResponse($repository->changes($caseId, $cursor, $limit));
+        jsonResponse($controller->getChanges($userId, $caseId, $_GET));
     }
 
     if ($method === 'POST' && $operation === 'events') {
-        $authorizer->assertCanAppend($userId, $caseId);
-        $body = requestJson();
-        $event = $body['event'] ?? null;
-        if (!is_array($event)) {
-            jsonResponse(['error' => 'event_required'], 400);
-        }
-        $expectedRevision = (int)($body['expectedRevision'] ?? -1);
-        $idempotencyKey = (string)($body['idempotencyKey'] ?? '');
-        if ($idempotencyKey === '' || strlen($idempotencyKey) > 200) {
-            jsonResponse(['error' => 'idempotency_key_required'], 400);
-        }
-        jsonResponse($repository->append($caseId, $event, $expectedRevision, $idempotencyKey), 202);
+        jsonResponse($controller->appendEvents($userId, $caseId, requestJson()), 202);
     }
 
     if ($method === 'POST' && $operation === 'anchors') {
-        $authorizer->assertCanAppend($userId, $caseId);
-        jsonResponse($repository->recordAnchor($caseId, requestJson()), 201);
+        jsonResponse($controller->recordAnchor($userId, $caseId, requestJson()), 201);
     }
 
     jsonResponse(['error' => 'not_found'], 404);
