@@ -71,7 +71,7 @@ Organization-specific legal, evidence, retention, contact, browser and backup ch
 - Local creation, triage, recommendations, evidence metadata, clocks, reports and export must continue when the server is unavailable.
 - A local case is promoted to shared mode only by explicit user action; no silent upload occurs.
 - Server deployment requires TLS, an origin-secret gate, tenant/case authorization, secure cookies or token controls where user identity is added, rate limiting, backups and audit review.
-- `server-optional/public/.htaccess` denies requests unless `X-Origin-Secret` matches the configured secret. Replace the `XXXXX` placeholder with a long random value and send that value only from the trusted reverse proxy or client gateway. The origin secret is not per-user authentication.
+- `server-optional/public/.htaccess` denies API and PHP front-controller requests unless `X-Origin-Secret` matches the configured secret. Static client files remain publicly loadable when both are deployed in the same document root. Replace the `XXXXX` placeholder with a long random value and send that value only from the trusted reverse proxy or client gateway. The origin secret is not per-user authentication.
 - The current PHP service authorizes operations through the configured `CIRN_SERVICE_USER_ID` service identity. Do not expose the service as a multiuser product until real per-user authentication is added and verified.
 - Server access logs must not contain incident data or hashed personal identifiers treated as pseudonymous-safe by default.
 - The server cannot honestly attest to local event times before receipt; local and received times remain separate.
@@ -84,7 +84,7 @@ The optional API front controller is zero-dependency PHP and does not require Co
 - `server-optional/public/.htaccess`
 - the complete `server-optional/src/` directory
 
-The resulting document root should contain `index.php`, `.htaccess` and `src/`. Alternatively, keep `src/` outside the web root and set `CIRN_SERVER_ROOT` to the parent server-optional directory. Configure `CIRN_MYSQL_DSN`, `CIRN_MYSQL_USER`, `CIRN_MYSQL_PASSWORD`, optionally `CIRN_SERVICE_USER_ID`, and replace the `.htaccess` `XXXXX` origin-secret placeholder before use. Verify `/api/v1/health` before enabling sync.
+The resulting document root should contain `index.php`, `.htaccess` and `src/` alongside the static client files copied from `dist/` (`index.html`, `assets/`, `sw.js` and related files). `index.html` and `index.php` can coexist; Apache normally serves `index.html` for `/`, while `/api/` requests are rewritten to `index.php`. Alternatively, keep `src/` outside the web root and set `CIRN_SERVER_ROOT` to the parent server-optional directory. Configure `CIRN_MYSQL_DSN`, `CIRN_MYSQL_USER`, `CIRN_MYSQL_PASSWORD`, optionally `CIRN_SERVICE_USER_ID`, and replace the `.htaccess` `XXXXX` origin-secret placeholder before use. Verify `/api/v1/health` before enabling sync.
 
 ## Production legal and organizational configuration
 

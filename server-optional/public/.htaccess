@@ -4,9 +4,9 @@
 # This header is an origin gate, not per-user authentication.
 RewriteEngine On
 RewriteCond %{HTTP:X-Origin-Secret} !^XXXXX$
-RewriteRule ^ - [F,L]
+RewriteRule ^(?:api|index\.php) - [F,L]
 
 # Front-controller rewrite for the versioned API when multiviews/path-info are unavailable.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.php [L]
+RewriteRule ^api/ index.php [L]
