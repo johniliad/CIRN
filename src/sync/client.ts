@@ -17,21 +17,35 @@ async function request(path: string, init: RequestInit): Promise<Response> {
   const timer = setTimeout(() => controller.abort(), 3_000);
   try {
     return await fetch(path, { ...init, signal: controller.signal, credentials: 'include' });
+  } catch (error) {
+    throw new Error('Collaboration service unavailable; local incident remains intact.', { cause: error });
   } finally {
     clearTimeout(timer);
   }
 }
 
+export function markCasePromotedForSync(caseId: string): void {
+  localStorage.setItem(`cirn.promoted.${caseId}`, 'explicit');
+}
+
+function assertExplicitlyPromoted(caseId: string): void {
+  if (typeof localStorage !== 'undefined' && localStorage.getItem(`cirn.promoted.${caseId}`) !== 'explicit') {
+    throw new Error('Case must be explicitly promoted before collaboration sync.');
+  }
+}
+
 export async function pushEvents(caseId: string, events: readonly CaseJournalEvent[], expectedRevision: number): Promise<SyncResult> {
+  assertExplicitlyPromoted(caseId);
   const accepted: string[] = [];
   const conflicts: SyncConflict[] = [];
+  let revision = expectedRevision;
   for (const event of events) {
     const response = await request(`/api/v1/cases/${encodeURIComponent(caseId)}/events`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ event, expectedRevision, idempotencyKey: event.id })
+      body: JSON.stringify({ event, expectedRevision: revision, idempotencyKey: event.id })
     });
-    if (response.ok) accepted.push(event.id);
+    if (response.ok) { accepted.push(event.id); revision += 1; }
     else if (response.status === 409) conflicts.push({ eventId: event.id, reason: 'Revision or legal-time conflict requires human review.' });
     else throw new Error('Collaboration service unavailable; local incident remains intact.');
   }
