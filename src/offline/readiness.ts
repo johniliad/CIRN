@@ -34,4 +34,5 @@ export async function installOfflineBundle(manifest: OfflineManifest, onProgress
     done += 1;
     onProgress(done, manifest.assets.length);
   }
+  await cache.put('./offline-manifest.json', new Response(JSON.stringify(manifest), { headers: { 'content-type': 'application/json' } }));
 }

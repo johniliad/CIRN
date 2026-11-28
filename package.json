@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite-node scripts/generate-offline-manifest.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -18,7 +18,9 @@
     "verify:packs": "vite-node scripts/verify-packs.mts",
     "check": "npm run typecheck && npm run lint && npm run test && npm run verify:packs && npm run verify:schemas && npm run build",
     "generate:schemas": "vite-node scripts/generate-json-schemas.ts",
-    "verify:schemas": "vite-node scripts/generate-json-schemas.ts --check"
+    "verify:schemas": "vite-node scripts/generate-json-schemas.ts --check",
+    "verify:release": "npm run build && vite-node scripts/verify-release.ts",
+    "release:check": "npm run check && npm run test:e2e && npm run verify:release"
   },
   "dependencies": {
     "@js-temporal/polyfill": "0.5.1",

@@ -46,6 +46,9 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
+  test: {
+    exclude: ['tests/e2e/**', 'node_modules/**']
+  },
   build: {
     target: 'es2022',
     sourcemap: false,

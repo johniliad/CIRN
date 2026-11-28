@@ -4,7 +4,7 @@ import { newId } from '@/app/ids';
 import { APP_NAME, INCIDENT_MODE_LABELS } from '@/app/constants';
 import type { Actor, TimestampFact } from '@/domain/types';
 import { importCase } from '@/export/container';
-import { createLocalCase } from '@/storage/cases';
+import { createLocalCase, listLocalCaseIds } from '@/storage/cases';
 import { createVault, unlockVault } from '@/storage/vault';
 
 function actor(now: string): Actor {
@@ -21,6 +21,7 @@ export function StartPage(): React.JSX.Element {
   const [vaultId, setVaultId] = useState(localStorage.getItem('cirn.currentVault') ?? '');
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
+  const [caseIds, setCaseIds] = useState<string[]>([]);
   async function create(): Promise<void> {
     const vault = await createVault(passphrase);
     localStorage.setItem('cirn.currentVault', vault.vaultId);
@@ -30,9 +31,11 @@ export function StartPage(): React.JSX.Element {
     navigate(`/case/${snapshot.incident.id}`);
   }
   async function unlock(): Promise<void> {
-    await unlockVault(vaultId, passphrase);
+    const key = await unlockVault(vaultId, passphrase);
     localStorage.setItem('cirn.currentVault', vaultId);
-    setMessage('Vault unlocked. Open or create a case.');
+    const ids = await listLocalCaseIds(key);
+    setCaseIds(ids);
+    setMessage(ids.length ? 'Vault unlocked. Select an existing incident or create another case.' : 'Vault unlocked. No local incident found in this browser.');
   }
   return (
     <main className="cirn-main" aria-labelledby="start-title">
@@ -51,6 +54,7 @@ export function StartPage(): React.JSX.Element {
           <label>Vault identifier<input value={vaultId} onChange={(event) => setVaultId(event.target.value)} /></label>
           <label>Passphrase<input type="password" minLength={12} value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
           <button type="button" onClick={() => void unlock().catch(() => setMessage('The passphrase did not unlock this vault.'))}>Unlock</button>
+          {caseIds.map((caseId) => <button type="button" key={caseId} onClick={() => navigate(`/case/${caseId}`)}>Open saved incident</button>)}
           <p className="warning">{INCIDENT_MODE_LABELS.MEMORY_ONLY}: memory-only use is volatile and must be explicitly selected for each session.</p>
         </section>
       </div>
