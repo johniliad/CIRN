@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+  --color-ink: #142b3b;
+  --color-heading: #102a3a;
+  --color-muted: #526675;
+  --color-paper: #ffffff;
+  --color-canvas: #f3f7f8;
+  --color-border: #dce6e9;
+  --color-accent: #087e83;
+  --color-accent-strong: #075e65;
+  --color-accent-soft: #e7f4f2;
+  --color-focus: #8a4b00;
+  --content-width: 70rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  line-height: 1.7;
+}
+a { color: var(--color-accent-strong); text-underline-offset: .18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.cirn-shell { min-height: 100vh; background: var(--color-canvas); }
+.cirn-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-paper);
+}
+.cirn-header-inner, .cirn-main {
+  width: min(var(--content-width), calc(100% - 3rem));
+  margin-inline: auto;
+}
+.cirn-header-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cirn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.cirn-mark {
+  display: grid;
+  width: 42px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: .25rem;
+  color: var(--color-paper);
+  background: var(--color-accent-strong);
+  font-size: .78rem;
+  letter-spacing: .04em;
+}
+.cirn-brand small {
+  display: block;
+  color: var(--color-muted);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .07em;
+}
+.cirn-status {
+  border: 1px solid var(--color-border);
+  border-radius: .25rem;
+  padding: .35rem .55rem;
+  color: var(--color-accent-strong);
+  background: var(--color-accent-soft);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.cirn-main { padding-block: 4rem; }
+.cirn-eyebrow {
+  margin: 0 0 .8rem;
+  color: var(--color-accent-strong);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.cirn-main h1 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--color-heading);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+.cirn-lead {
+  max-width: 48rem;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+}
+.cirn-panel {
+  max-width: 48rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: .25rem;
+  background: var(--color-paper);
+}
+.cirn-panel h2 { margin-top: 0; color: var(--color-heading); font-size: 1.35rem; }
+.cirn-panel li { margin-block: .35rem; }

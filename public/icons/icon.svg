@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">CIRN</title>
+  <rect width="512" height="512" rx="72" fill="#075e65"/>
+  <path d="M130 159h252v42H130zM130 235h252v42H130zM130 311h152v42H130z" fill="#fff"/>
+  <circle cx="371" cy="332" r="35" fill="#e7f4f2"/>
+  <path d="M356 332l11 11 23-26" fill="none" stroke="#075e65" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

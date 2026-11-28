@@ -1,0 +1,19 @@
+# CIRN agent notes
+
+## Environment
+
+- The workspace is exposed as UNC path `\192.168.6.30\jiliad\Work\LLM Apps\CIRN`, but Windows `cmd.exe` and several Node tools cannot run correctly from that path.
+- Use the existing mapped drive workspace `Z:\Work\LLM Apps\CIRN` for npm, build, test and lint commands.
+- The project runtime is Node 22 LTS (`>=22 <23` in `package.json`); the host default may be Node 24. Use `npx -y node@22 ...` when exact Node 22 verification is needed.
+- Do not approve or bypass npm install-script security prompts without explicit user approval. The current esbuild postinstall warning is non-blocking because the platform binary package is used.
+
+## Verification
+
+- Full gate: `npm run check`
+- Exact Node 22 spot gate used in checkpoint 1:
+  `npx -y node@22 node_modules/typescript/bin/tsc --noEmit && npx -y node@22 node_modules/eslint/bin/eslint.js . && npx -y node@22 node_modules/vitest/vitest.mjs run && npx -y node@22 scripts/verify-packs.mjs && npx -y node@22 node_modules/vite/bin/vite.js build`
+- `npm run dev` may fail on the network filesystem because of file watching; use `npx vite preview --host 127.0.0.1 --port 4173` after a build for visual review.
+
+## Approval workflow
+
+Implement the ten checkpoints in `docs/IMPLEMENTATION_CHECKLIST.md` one at a time. Stop after each checkpoint for explicit user approval before starting the next.
