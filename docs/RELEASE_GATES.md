@@ -43,17 +43,10 @@ Development-chain residual advisories affect `@vitest/mocker`, `tinypool`, `vite
    - Files/signatures: `src/offline/update.ts` exports `stageUpdate`, `activateStagedUpdate` and `rollbackIncompleteUpdate`.
    - Exact reason: staging validates manifest shape/digests and requires user acknowledgement, but it does not implement a separate last-complete cache namespace with full asset payload rehearsal and atomic rollback. Initial incomplete installation is covered by e2e; update rollback is not.
 
-5. **Legal workflow UI is thinner than the domain engine**
-   - File: `src/ui/pages/LegalPage.tsx`.
-   - Exact reason: the page displays assessment warnings and calculated clocks, but it does not yet provide complete operator forms for applicability worksheet answers, deadline-anchor correction/versioning, sent/receipt versions, disputed-anchor handling or submission-record correction. Those capabilities exist only partially in lower-level legal modules and tests.
-
-6. **Decision, communications and corrective-action workflows are not complete in the UI**
-   - Files: `src/ui/components/DecisionForm.tsx`, `src/ui/pages/IncidentPage.tsx`, `src/ui/pages/ReviewPage.tsx`.
-   - Exact reason: `DecisionForm` exists but is not wired as a validated case-journal workflow; communications and corrective owner/effectiveness records are domain types but have no complete operational UI.
-
-7. **Service recovery acceptance workflow is partial**
-   - File: `src/ui/pages/IncidentPage.tsx`.
-   - Exact reason: operators can add service tracks and see closure blockers, but there is no complete state transition workflow for technical acceptance, business acceptance, rollback verification and residual-risk approval.
+5. **Legal, decision, communications, corrective-action and service-acceptance workflows: implemented with remaining depth limits**
+   - Files: `src/ui/pages/LegalPage.tsx`, `src/ui/components/DecisionForm.tsx`, `src/ui/pages/ReviewPage.tsx`, `src/ui/pages/IncidentPage.tsx`.
+   - Implemented: assessor-owned applicability/profile recording, deadline-anchor timestamps, submission version/receipt metadata, accountable decisions including emergency deviation, corrective action creation/state/effectiveness transitions, communication drafts and service recovery acceptance state updates.
+   - Exact remaining reason: these are single-actor local workflows; multi-option decision comparison, communication approval/sending status transitions, evidence-picker integration, rollback-specific decision linkage and rich legal anchor correction/version comparison remain future depth work.
 
 8. **Import is verified but not persisted through merge review**
    - Files/signatures: `src/export/container.ts` exports `inspectImport` and `importCase`; `src/ui/pages/StartPage.tsx` verifies a selected package.

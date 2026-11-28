@@ -11,7 +11,9 @@ import { unlockedKey } from '@/storage/vault';
 import { SystemClock } from '@/time/clock';
 import { exerciseClock } from '@/training/session';
 import type { EvaluationResult } from '@/rules/engine';
+import { appendEntity } from '@/ui/journal';
 import { DeadlineList } from '@/ui/components/DeadlineList';
+import { DecisionForm } from '@/ui/components/DecisionForm';
 import { ExportDialog } from '@/ui/components/ExportDialog';
 import { PhaseBoard } from '@/ui/components/PhaseBoard';
 import { RecommendationCard } from '@/ui/components/RecommendationCard';
@@ -53,6 +55,9 @@ export function IncidentPage(): React.JSX.Element {
   const [message, setMessage] = useState('');
   const [report, setReport] = useState('');
   const [serviceName, setServiceName] = useState('');
+  const [trackId, setTrackId] = useState('');
+  const [trackState, setTrackState] = useState('RECOVERY_IN_PROGRESS');
+  const [acceptanceNote, setAcceptanceNote] = useState('');
   const key = unlockedKey(localStorage.getItem('cirn.currentVault') ?? '');
 
   async function refresh(caseId: string, cryptoKey: CryptoKey): Promise<void> {
@@ -113,6 +118,15 @@ export function IncidentPage(): React.JSX.Element {
     setServiceName('');
   }
 
+  async function updateServiceAcceptance(): Promise<void> {
+    if (!key || !snapshot || !trackId) return;
+    const track = snapshot.serviceTracks.find((candidate) => candidate.id === trackId);
+    if (!track) return;
+    const nextTrack: ServiceTrack = { ...track, state: trackState as ServiceTrack['state'], functionalCheckResult: acceptanceNote || track.functionalCheckResult, securityControlCheckResult: acceptanceNote || track.securityControlCheckResult, reconciliationResult: acceptanceNote || track.reconciliationResult, updatedAt: new Date().toISOString() };
+    const next = await appendEntity(snapshot, key, { eventType: 'SERVICE_TRACK_UPSERTED', key: 'serviceTrack', entity: nextTrack });
+    setSnapshot(next); await refresh(next.incident.id, key); setMessage(`Service ${track.serviceName} updated to ${trackState}.`);
+  }
+
   const states = useMemo(() => Object.fromEntries((snapshot?.incident.phases ?? []).map((phase) => [phase.phase, phase.state])), [snapshot]);
   const closureGaps = snapshot ? [
     ...(!snapshot.decisions.some((decision) => decision.kind === 'CLOSURE') ? ['Accountable closure decision is not recorded.'] : []),
@@ -142,7 +156,12 @@ export function IncidentPage(): React.JSX.Element {
         {!evaluation?.topRecommendations.length ? <p>No deterministic action is currently eligible. Record confirmed facts or answer critical questions.</p> : null}
       </section>
       <section aria-labelledby="clocks-title"><h2 id="clocks-title">Reporting and evidence clocks</h2><DeadlineList clocks={evaluation?.clocks ?? []} zone="UTC" /></section>
-      <section className="card" aria-labelledby="recovery-title"><h2 id="recovery-title">Partial service recovery</h2><p>{snapshot.serviceTracks.length ? `${snapshot.serviceTracks.length} service tracks recorded.` : 'No service tracks yet. Recovery can proceed service by service without requiring whole-case closure.'}</p><label>Service name<input value={serviceName} onChange={(event) => setServiceName(event.target.value)} /></label><button type="button" disabled={!serviceName.trim()} onClick={() => void recordServiceTrack().catch((error: Error) => setMessage(error.message))}>Add service track</button><ul>{snapshot.serviceTracks.map((track) => <li key={track.id}>{track.serviceName}: {track.state}</li>)}</ul></section>
+      <section className="card" aria-labelledby="recovery-title"><h2 id="recovery-title">Partial service recovery</h2><p>{snapshot.serviceTracks.length ? `${snapshot.serviceTracks.length} service tracks recorded.` : 'No service tracks yet. Recovery can proceed service by service without requiring whole-case closure.'}</p><label>Service name<input value={serviceName} onChange={(event) => setServiceName(event.target.value)} /></label><button type="button" disabled={!serviceName.trim()} onClick={() => void recordServiceTrack().catch((error: Error) => setMessage(error.message))}>Add service track</button><ul>{snapshot.serviceTracks.map((track) => <li key={track.id}>{track.serviceName}: {track.state}</li>)}</ul>
+        <label>Service<select data-testid="service-select" value={trackId} onChange={(event) => setTrackId(event.target.value)}><option value="">Select service</option>{snapshot.serviceTracks.map((track) => <option key={track.id} value={track.id}>{track.serviceName}</option>)}</select></label>
+        <label>Acceptance state<select value={trackState} onChange={(event) => setTrackState(event.target.value)}><option value="RECOVERY_IN_PROGRESS">Recovery in progress</option><option value="MONITORING">Monitoring</option><option value="ACCEPTED">Accepted</option><option value="HANDED_OVER">Handed over</option><option value="CONTAINED">Contained</option></select></label>
+        <label>Functional/security/reconciliation evidence note<input value={acceptanceNote} onChange={(event) => setAcceptanceNote(event.target.value)} /></label>
+        <button type="button" disabled={!trackId} onClick={() => void updateServiceAcceptance().catch((error: Error) => setMessage(error.message))}>Record recovery acceptance</button></section>
+      <DecisionForm snapshot={snapshot} vaultKey={key} onSaved={(next) => { setSnapshot(next); void refresh(next.incident.id, key); }} />
       <section className="card" aria-labelledby="closure-title">
         <h2 id="closure-title">Closure gate</h2>
         {closureGaps.length ? <ul>{closureGaps.map((gap) => <li key={gap}>{gap}</li>)}</ul> : <p>Closure prerequisites are satisfied for reviewer decision.</p>}

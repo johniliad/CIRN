@@ -60,7 +60,7 @@ A checked item means implemented and verified in this repository; it does not me
 - [ ] Verified offline manifest, first-download gate, update staging and rollback.
 - [x] Case service, backend health probe and nonblocking local mode.
 - [x] Hash-routed operational screens for start, preparation, incident, phases, evidence, legal, review and settings.
-- [ ] Accessible recommendation, phase, deadline, decision and export components.
+- [x] Accessible recommendation, phase, deadline, decision and export components.
 - [x] ILIADIS visual system, responsive layout and offline/security end-to-end journeys.
 
 ## Checkpoint 8 — optional PHP/MySQL shared service
