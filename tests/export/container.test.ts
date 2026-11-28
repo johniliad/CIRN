@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { zipSync } from 'fflate';
 import { exportCase, importCase, inspectImport } from '@/export/container';
 import { MAX_IMPORT_BYTES } from '@/app/constants';
 import { makeSnapshot } from '../domain/fixtures';
@@ -26,4 +27,10 @@ describe('encrypted export container', () => {
     await expect(inspectImport(tampered)).rejects.toMatchObject({ code: 'IMPORT_INVALID' });
     await expect(inspectImport(new Uint8Array(MAX_IMPORT_BYTES + 1))).rejects.toMatchObject({ code: 'IMPORT_TOO_LARGE' });
   }, 20_000);
+  it('rejects entry-count, uncompressed-size and path traversal abuse before extraction', async () => {
+    const huge = zipSync({ 'payload.bin': [new Uint8Array(MAX_IMPORT_BYTES + 1), { level: 9 }] });
+    await expect(inspectImport(huge)).rejects.toMatchObject({ code: 'IMPORT_TOO_LARGE' });
+    const traversal = zipSync({ '../evil.txt': new Uint8Array([1]) });
+    await expect(inspectImport(traversal)).rejects.toMatchObject({ code: 'IMPORT_INVALID' });
+  });
 });

@@ -9,6 +9,7 @@ import { makeCaseService } from '@/services/caseService';
 import { loadLocalJournalEvents } from '@/storage/cases';
 import { unlockedKey } from '@/storage/vault';
 import { SystemClock } from '@/time/clock';
+import { exerciseClock } from '@/training/session';
 import type { EvaluationResult } from '@/rules/engine';
 import { DeadlineList } from '@/ui/components/DeadlineList';
 import { ExportDialog } from '@/ui/components/ExportDialog';
@@ -56,7 +57,9 @@ export function IncidentPage(): React.JSX.Element {
 
   async function refresh(caseId: string, cryptoKey: CryptoKey): Promise<void> {
     const service = makeCaseService(cryptoKey, loadBundledPack());
-    const [loaded, evaluated] = await Promise.all([service.load(caseId), service.evaluate(caseId, new SystemClock())]);
+    const loaded = await service.load(caseId);
+    const clock = loaded.incident.caseMode === 'TRAINING' ? exerciseClock : new SystemClock();
+    const evaluated = await service.evaluate(caseId, clock);
     setSnapshot(loaded);
     setEvaluation(evaluated);
   }
@@ -120,6 +123,7 @@ export function IncidentPage(): React.JSX.Element {
   if (!snapshot) return <main className="cirn-main"><h1>Loading incident</h1><p role="status">{message}</p></main>;
   return (
     <main className="cirn-main">
+      {snapshot.incident.caseMode === 'TRAINING' ? <p className="training-banner">TRAINING — SYNTHETIC DATA</p> : null}
       <p className="cirn-eyebrow">{snapshot.incident.status} · revision {snapshot.incident.revision}</p>
       <h1>{snapshot.incident.title}</h1>
       <p className="cirn-lead">{snapshot.incident.shortObservation}</p>

@@ -4,6 +4,7 @@ import { newId } from '@/app/ids';
 import { APP_NAME, INCIDENT_MODE_LABELS } from '@/app/constants';
 import type { Actor, TimestampFact } from '@/domain/types';
 import { importCase } from '@/export/container';
+import { memorySession } from '@/services/memorySession';
 import { createLocalCase, listLocalCaseIds } from '@/storage/cases';
 import { createVault, unlockVault } from '@/storage/vault';
 
@@ -30,6 +31,14 @@ export function StartPage(): React.JSX.Element {
     const snapshot = await createLocalCase({ title, shortObservation: 'Initial observation entered at case creation.', reporterActor: reporter, observedTimestampFact: timestamp(reporter.id, now), nowUtc: now }, vault.key);
     navigate(`/case/${snapshot.incident.id}`);
   }
+
+  async function createMemoryOnly(): Promise<void> {
+    const now = new Date().toISOString();
+    const reporter = actor(now);
+    const snapshot = memorySession.create({ title: title || 'Memory-only emergency incident', shortObservation: 'Volatile emergency observation entered by operator.', reporterActor: reporter, observedTimestampFact: timestamp(reporter.id, now), nowUtc: now });
+    navigate(`/memory/${snapshot.incident.id}`);
+  }
+
   async function unlock(): Promise<void> {
     const key = await unlockVault(vaultId, passphrase);
     localStorage.setItem('cirn.currentVault', vaultId);
@@ -55,11 +64,13 @@ export function StartPage(): React.JSX.Element {
           <label>Passphrase<input type="password" minLength={12} value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
           <button type="button" onClick={() => void unlock().catch(() => setMessage('The passphrase did not unlock this vault.'))}>Unlock</button>
           {caseIds.map((caseId) => <button type="button" key={caseId} onClick={() => navigate(`/case/${caseId}`)}>Open saved incident</button>)}
+          <button type="button" onClick={createMemoryOnly}>Start memory-only emergency case</button>
           <p className="warning">{INCIDENT_MODE_LABELS.MEMORY_ONLY}: memory-only use is volatile and must be explicitly selected for each session.</p>
         </section>
       </div>
       <section className="card">
         <h2>Import encrypted incident package</h2>
+        <p><a href="#/training">Open isolated training mode</a> — synthetic data only.</p>
         <label>Package passphrase<input type="password" minLength={12} value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
         <input type="file" accept=".cirn" onChange={(event) => void event.target.files?.[0]?.arrayBuffer().then(async (buffer) => {
           const snapshot = await importCase(new Uint8Array(buffer), passphrase, 'NEW_COPY');

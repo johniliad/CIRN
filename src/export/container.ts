@@ -27,6 +27,12 @@ type ContainerMetadata = Omit<ImportPreview, 'entryCount' | 'sizeBytes' | 'exten
   readonly format: 'CIRN_PACKAGE';
   readonly wrappedKey: WrappedVaultKey;
   readonly iv: string;
+  readonly mode: string;
+  readonly caseId: string;
+  readonly organizationId: string | null;
+  readonly packId: string;
+  readonly packVersion: string;
+  readonly exportedAt: string;
 };
 
 function assertImportBounds(bytes: Uint8Array): void {
@@ -36,13 +42,23 @@ function assertImportBounds(bytes: Uint8Array): void {
 function readContainer(bytes: Uint8Array): { files: Record<string, Uint8Array>; metadata: ContainerMetadata; payload: Uint8Array } {
   assertImportBounds(bytes);
   let files: Record<string, Uint8Array>;
+  let entryCount = 0;
+  let uncompressedBytes = 0;
   try {
-    files = unzipSync(bytes);
+    files = unzipSync(bytes, {
+      filter(file) {
+        entryCount += 1;
+        uncompressedBytes += file.originalSize;
+        if (entryCount > MAX_IMPORT_ENTRIES || uncompressedBytes > MAX_IMPORT_BYTES) throw new CirnError('IMPORT_TOO_LARGE');
+        if (![0, 8].includes(file.compression)) throw new CirnError('IMPORT_INVALID');
+        if (file.name.includes('..') || file.name.startsWith('/') || /^[A-Za-z]:/u.test(file.name)) throw new CirnError('IMPORT_INVALID');
+        return true;
+      }
+    });
   } catch (error) {
+    if (error instanceof CirnError) throw error;
     throw new CirnError('IMPORT_INVALID', undefined, { cause: error });
   }
-  const names = Object.keys(files);
-  if (names.length > MAX_IMPORT_ENTRIES) throw new CirnError('IMPORT_TOO_LARGE');
   if (!files['metadata.json'] || !files['payload.bin']) throw new CirnError('IMPORT_INVALID');
   let metadata: ContainerMetadata;
   try {
@@ -69,7 +85,13 @@ export async function exportCase(snapshot: CaseSnapshot, options: ExportOptions)
       profile: options.profile,
       payloadSha256: await sha256(ciphertext),
       wrappedKey,
-      iv: hex(iv)
+      iv: hex(iv),
+      mode: snapshot.incident.caseMode,
+      caseId: snapshot.incident.id,
+      organizationId: snapshot.incident.organizationId,
+      packId: snapshot.incident.packId,
+      packVersion: snapshot.incident.packVersion,
+      exportedAt: new Date().toISOString()
     };
     const files = { 'metadata.json': strToU8(JSON.stringify(metadata, null, 2)), 'payload.bin': ciphertext };
     const zipped = zipSync(files, { level: 0 });

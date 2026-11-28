@@ -15,16 +15,20 @@ async function nonextractableCopy(key: CryptoKey): Promise<CryptoKey> {
   }
 }
 
-export async function createVault(passphrase: string): Promise<{ vaultId: string; key: CryptoKey }> {
+export async function createVault(passphrase: string, namespace: 'LIVE' | 'TRAINING' = 'LIVE'): Promise<{ vaultId: string; key: CryptoKey }> {
   const vaultId = newId();
   const generated = await generateVaultKey();
   const wrapped = await wrapVaultKey(generated, passphrase, DEFAULT_ITERATIONS);
   const now = new Date().toISOString();
   const db = await openCirnDb();
-  await db.vaults.add({ id: vaultId, wrappedKey: wrapped, createdAt: now, updatedAt: now });
+  await db.vaults.add({ id: vaultId, namespace, wrappedKey: wrapped, createdAt: now, updatedAt: now });
   const key = await nonextractableCopy(generated);
   activeKeys.set(vaultId, key);
   return { vaultId, key };
+}
+
+export async function createTrainingVault(passphrase: string): Promise<{ vaultId: string; key: CryptoKey }> {
+  return createVault(passphrase, 'TRAINING');
 }
 
 export async function unlockVault(vaultId: string, passphrase: string): Promise<CryptoKey> {

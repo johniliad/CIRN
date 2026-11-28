@@ -5,12 +5,14 @@ import type { OfflineManifest } from '@/offline/manifest';
 import { checkOfflineReadiness, installOfflineBundle, type OfflineReadiness } from '@/offline/readiness';
 import { EvidencePage } from '@/ui/pages/EvidencePage';
 import { IncidentPage } from '@/ui/pages/IncidentPage';
+import { MemoryIncidentPage } from '@/ui/pages/MemoryIncidentPage';
 import { LegalPage } from '@/ui/pages/LegalPage';
 import { PhasePage } from '@/ui/pages/PhasePage';
 import { PreparationPage } from '@/ui/pages/PreparationPage';
 import { ReviewPage } from '@/ui/pages/ReviewPage';
 import { SettingsPage } from '@/ui/pages/SettingsPage';
 import { StartPage } from '@/ui/pages/StartPage';
+import { TrainingPage } from '@/ui/pages/TrainingPage';
 
 function useOfflineState(): OfflineReadiness {
   const [state, setState] = useState<OfflineReadiness>('NOT_INSTALLED');
@@ -55,6 +57,7 @@ export function App(): React.JSX.Element {
             </Link>
             <nav aria-label="Primary">
               <Link to="/prepare">Prepare</Link>
+              <Link to="/training">Training</Link>
               <Link to="/settings">Settings</Link>
               <span className="cirn-status" data-testid="offline-status">{OFFLINE_STATUS_LABELS[offlineState]}</span>
             </nav>
@@ -64,7 +67,9 @@ export function App(): React.JSX.Element {
           <Route path="/" element={<StartPage />} />
           <Route path="/start" element={<StartPage />} />
           <Route path="/prepare" element={<PreparationPage />} />
+          <Route path="/training" element={<TrainingPage />} />
           <Route path="/case/:id" element={<IncidentPage />} />
+          <Route path="/memory/:id" element={<MemoryIncidentPage />} />
           <Route path="/case/:id/phase/:phase" element={<PhasePage />} />
           <Route path="/case/:id/evidence" element={<EvidencePage />} />
           <Route path="/case/:id/legal" element={<LegalPage />} />

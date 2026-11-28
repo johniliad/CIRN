@@ -4,6 +4,7 @@ import type { WrappedVaultKey } from '@/crypto/keys';
 
 export interface StoredVault {
   readonly id: string;
+  readonly namespace: 'LIVE' | 'TRAINING';
   readonly wrappedKey: WrappedVaultKey;
   readonly createdAt: string;
   readonly updatedAt: string;
@@ -28,6 +29,15 @@ export class CirnDB extends Dexie {
       vaults: 'id',
       records: 'id,vaultId',
       outbox: 'id,caseId,createdAt,promoted',
+    });
+    this.version(2).stores({
+      vaults: 'id,namespace',
+      records: 'id,vaultId',
+      outbox: 'id,caseId,createdAt,promoted',
+    }).upgrade(async (transaction) => {
+      await transaction.table('vaults').toCollection().modify((vault: { namespace?: string }) => {
+        vault.namespace ??= 'LIVE';
+      });
     });
   }
 }
