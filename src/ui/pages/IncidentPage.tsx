@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { newId } from '@/app/ids';
 import { hashJournalEvent } from '@/crypto/hash';
 import type { CaseJournalEvent, CaseSnapshot, Fact, ServiceTrack } from '@/domain/types';
@@ -127,6 +127,7 @@ export function IncidentPage(): React.JSX.Element {
       <p className="cirn-eyebrow">{snapshot.incident.status} · revision {snapshot.incident.revision}</p>
       <h1>{snapshot.incident.title}</h1>
       <p className="cirn-lead">{snapshot.incident.shortObservation}</p>
+      <nav className="case-nav" aria-label="Case operations"><Link to={`/case/${id}/evidence`}>Evidence</Link><Link to={`/case/${id}/legal`}>Legal</Link><Link to={`/case/${id}/review`}>Review</Link></nav>
       <PhaseBoard states={states as never} onSelect={(phase) => navigate(`/case/${id}/phase/${phase}`)} />
       <section className="card" aria-labelledby="facts-title">
         <h2 id="facts-title">Record confirmed incident fact</h2>

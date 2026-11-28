@@ -25,43 +25,43 @@ A checked item means implemented and verified in this repository; it does not me
 
 ## Checkpoint 3 — deterministic recommendation core
 
-- [ ] Predicate AST, safe evaluator and three-valued combinators.
-- [ ] Recommendation lifecycle, ordering, dependencies and explanations.
-- [ ] Severity policy engine and override preservation.
-- [ ] Baseline rules R-SAFE-01 through R-UPDATE-01.
-- [ ] Deterministic unit and snapshot fixtures.
+- [x] Predicate AST, safe evaluator and three-valued combinators.
+- [x] Recommendation lifecycle, ordering, dependencies and explanations.
+- [x] Severity policy engine and override preservation.
+- [x] Baseline rules R-SAFE-01 through R-UPDATE-01.
+- [x] Deterministic unit and snapshot fixtures.
 
 ## Checkpoint 4 — source, action and playbook packs
 
-- [ ] Machine-readable pack manifest, signatures/digests and loader.
-- [ ] Full baseline action catalogue P01-P12, D01-D15, C01-C10, E01-E07, V01-V10, M01-M06, L01-L07, J01-J06, H01-H06 and X01-X08.
-- [ ] Eight scenario playbook families plus unknown/safety-critical handling.
-- [ ] Source mappings with verification depth and fixture references.
-- [ ] Pack validation failure tests.
+- [x] Machine-readable pack manifest, digests and loader; publisher signatures remain unresolved in `docs/RELEASE_GATES.md`.
+- [x] Full baseline action catalogue P01-P12, D01-D15, C01-C10, E01-E07, V01-V10, M01-M06, L01-L07, J01-J06, H01-H06 and X01-X08.
+- [x] Eight scenario playbook families plus unknown/safety-critical handling.
+- [x] Source mappings with verification depth and fixture references.
+- [x] Pack validation failure tests.
 
 ## Checkpoint 5 — regulatory calculations and legal content
 
-- [ ] Applicability worksheet and legal profile state machine.
-- [ ] NIS2, Greece, digital-provider, DORA, GDPR, CRA and custom obligation records.
-- [ ] Elapsed-time and calendar-period clock engine with corrections.
-- [ ] Provisional, disputed, unadjusted and adjusted deadline displays.
-- [ ] Boundary fixtures and explicit `ASSESSMENT_REQUIRED` behavior.
+- [x] Applicability worksheet and legal profile state machine.
+- [x] NIS2, Greece, digital-provider, DORA, GDPR, CRA and custom obligation records.
+- [x] Elapsed-time and calendar-period clock engine with corrections.
+- [x] Provisional, disputed, unadjusted and adjusted deadline displays in the engine/component; complete legal workflow forms remain unresolved in `docs/RELEASE_GATES.md`.
+- [x] Boundary fixtures and explicit `ASSESSMENT_REQUIRED` behavior.
 
 ## Checkpoint 6 — encrypted vault, journal, evidence and exports
 
-- [ ] Web Crypto vault key wrapping, per-record AES-GCM and passphrase change.
-- [ ] IndexedDB schema, encrypted repositories, memory-only store and revision checks.
-- [ ] Hash-chained event journal and snapshot rebuild verification.
-- [ ] Evidence metadata, custody, retention and legal hold logic.
-- [ ] Encrypted `.cirn` export/import, redaction and local reports.
+- [x] Web Crypto vault key wrapping, per-record AES-GCM and passphrase change.
+- [x] IndexedDB schema, encrypted repositories, memory-only store and revision checks.
+- [x] Hash-chained event journal and snapshot rebuild verification.
+- [x] Evidence metadata, custody, retention and legal hold logic.
+- [x] Encrypted `.cirn` export/import validation, redaction and local reports; merge-review persistence remains unresolved in `docs/RELEASE_GATES.md`.
 
 ## Checkpoint 7 — offline boot, services and operational UI
 
 - [ ] Verified offline manifest, first-download gate, update staging and rollback.
-- [ ] Case service, backend health probe and nonblocking local mode.
-- [ ] Hash-routed operational screens for start, preparation, incident, phases, evidence, legal, review and settings.
+- [x] Case service, backend health probe and nonblocking local mode.
+- [x] Hash-routed operational screens for start, preparation, incident, phases, evidence, legal, review and settings.
 - [ ] Accessible recommendation, phase, deadline, decision and export components.
-- [ ] ILIADIS visual system, responsive layout and offline/security end-to-end journeys.
+- [x] ILIADIS visual system, responsive layout and offline/security end-to-end journeys.
 
 ## Checkpoint 8 — optional PHP/MySQL shared service
 
@@ -72,16 +72,16 @@ A checked item means implemented and verified in this repository; it does not me
 
 ## Checkpoint 9 — final ordered verification
 
-- [ ] `npm ci`, typecheck, lint, unit tests, pack verification and production build.
-- [ ] Dependency vulnerability scan reviewed; exploitable issues remediated and any dev-only residual risk explicitly justified.
-- [ ] HTTPS-local offline end-to-end verification including reload and blocked backend.
-- [ ] Generated-file inspection for external runtime URLs and plaintext incident fixtures.
-- [ ] Source mapping coverage across actions, playbooks and legal clocks.
+- [x] `npm ci`, typecheck, lint, unit tests, pack verification and production build.
+- [x] Dependency vulnerability scan reviewed; exploitable production issues remediated and dev-only residual risk explicitly justified in `docs/RELEASE_GATES.md`.
+- [x] HTTPS-local offline end-to-end verification including reload and blocked backend.
+- [x] Generated-file inspection for external runtime URLs and plaintext incident fixtures.
+- [x] Source mapping coverage across actions, playbooks and legal clocks.
 - [ ] Keyboard/screen-reader accessibility check and documented unresolved requirements.
 
 ## Checkpoint 10 — training isolation and future adapters
 
-- [ ] Separate synthetic training namespace, banner, exercise clock and watermarked reports.
-- [ ] Ransomware and supplier-outage exercise fixtures.
-- [ ] Versioned Tools4U handoff contracts with explicit field selection.
-- [ ] No training/live merge path and no implicit suite dependency.
+- [x] Separate synthetic training namespace, banner, exercise clock and watermarked reports.
+- [x] Ransomware and supplier-outage exercise fixtures.
+- [x] Versioned Tools4U handoff contracts with explicit field selection.
+- [x] No training/live merge path and no implicit suite dependency.

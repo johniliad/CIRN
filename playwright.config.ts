@@ -8,14 +8,17 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'https://localhost:4173',
+    ignoreHTTPSErrors: true,
     trace: 'retain-on-failure',
-    channel: 'chrome'
+    channel: 'chrome',
+    launchOptions: { args: ['--allow-insecure-localhost', '--ignore-certificate-errors'] }
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chrome' } }],
   webServer: {
-    command: 'npm run build && npx vite preview --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173',
+    command: 'npm run build && npx vite-node scripts/e2e-https-server.ts',
+    url: 'https://localhost:4173',
+    ignoreHTTPSErrors: true,
     reuseExistingServer: false,
     timeout: 120_000
   }

@@ -34,5 +34,22 @@ test.describe('incident operation workflow', () => {
     await expect(page.getByText('Preserve short-lived observations').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Closure gate' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Request operational closure' })).toBeDisabled();
+    await expect(page.getByRole('heading', { name: 'Encrypted export' })).toBeVisible();
+    await expect(page.getByLabel('Export passphrase')).toBeVisible();
+
+    await page.getByRole('link', { name: 'Evidence' }).click();
+    await expect(page.getByRole('heading', { name: 'Evidence and preservation' })).toBeVisible();
+    await expect(page.getByLabel('Title')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.locator(':focus')).toBeVisible();
+
+    await page.goBack();
+    await page.getByRole('link', { name: 'Legal' }).click();
+    await expect(page.getByRole('heading', { name: 'Regulatory applicability and clocks' })).toBeVisible();
+    await expect(page.getByText('not automated legal conclusions')).toBeVisible();
+
+    await page.goBack();
+    await page.getByRole('link', { name: 'Review' }).click();
+    await expect(page.getByRole('heading', { name: 'Lessons and corrective actions' })).toBeVisible();
   });
 });

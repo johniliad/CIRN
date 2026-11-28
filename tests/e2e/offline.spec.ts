@@ -15,6 +15,24 @@ test.describe('offline local incident operation', () => {
     await expect(page.getByTestId('offline-status')).toHaveText(/Offline-ready|Downloading offline bundle|Offline download incomplete/, { timeout: 30_000 });
     await expect(page.getByTestId('offline-status')).toHaveText('Offline-ready', { timeout: 30_000 });
 
+    await page.evaluate(async () => {
+      const cache = await caches.open('cirn-offline-v1');
+      const asset = (await cache.keys()).find((request) => request.url.includes('/assets/'));
+      if (asset) await cache.delete(asset);
+    });
+    let blockOfflineAsset = true;
+    await context.route('**/assets/*.js', async (route) => {
+      if (blockOfflineAsset) await route.abort();
+      else await route.continue();
+    });
+    await page.reload();
+    await expect(page.getByTestId('offline-status')).toHaveText(/Offline setup failed|Offline download incomplete/, { timeout: 30_000 });
+    await expect(page.getByTestId('offline-status')).not.toHaveText('Offline-ready');
+    blockOfflineAsset = false;
+    await context.unroute('**/assets/*.js');
+    await page.reload();
+    await expect(page.getByTestId('offline-status')).toHaveText('Offline-ready', { timeout: 30_000 });
+
     const createPanel = page.locator('section').filter({ hasText: 'Create encrypted vault and incident' });
     await createPanel.getByLabel('Incident title').fill('Offline ransomware exercise');
     await createPanel.getByLabel('Vault passphrase').fill(passphrase);
