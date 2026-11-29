@@ -5,6 +5,7 @@ import { hashJournalEvent } from '@/crypto/hash';
 import { applyCaseEvent } from '@/domain/journal';
 import type { Actor, CaseJournalEvent, CaseSnapshot, IncidentCase, TimestampFact } from '@/domain/types';
 import { PHASES } from '@/domain/enums';
+import type { Severity } from '@/domain/enums';
 
 export interface NewCaseInput {
   readonly title: string;
@@ -13,6 +14,7 @@ export interface NewCaseInput {
   readonly observedTimestampFact: TimestampFact;
   readonly nowUtc: string;
   readonly organizationId?: string | null;
+  readonly severityAccepted?: Severity | null;
   readonly packId?: string;
   readonly packVersion?: string;
 }
@@ -76,7 +78,7 @@ export function buildInitialCase(input: NewCaseInput, caseId = newId()): CaseSna
     primaryFocus: 'DETECTION',
     phases: PHASES.map((phase) => ({ phase, state: phase === 'DETECTION' ? 'ACTIVE' : 'NOT_STARTED', reason: 'Case created.', updatedAt: input.nowUtc, completionInvalidatedByEventId: null })),
     severityRecommendation: null,
-    severityAccepted: null,
+    severityAccepted: input.severityAccepted ?? null,
     severityOverrideReason: null,
     severityOverrideDecisionId: null,
     workingTypes: ['UNKNOWN'],

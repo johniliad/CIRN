@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('offline session-only incident operation', () => {
-  test('installs offline bundle, creates/edits/reports and reloads with backend blocked', async ({ page, context }) => {
+  test('installs offline bundle, uses navigator/report and reloads with backend blocked', async ({ page, context }) => {
     const apiRequests: string[] = [];
     await context.route('**/api/**', async (route) => {
       apiRequests.push(route.request().url());
@@ -23,7 +23,7 @@ test.describe('offline session-only incident operation', () => {
       else await route.continue();
     });
     await page.reload();
-    await expect(page.getByTestId('offline-status')).toHaveText(/Offline setup failed|Offline download incomplete/, { timeout: 30_000 });
+    await expect(page.getByTestId('offline-status')).toHaveText(/Offline setup needs attention|Offline download incomplete/, { timeout: 30_000 });
     await expect(page.getByTestId('offline-status')).not.toHaveText('Offline-ready');
     blockOfflineAsset = false;
     await context.unroute('**/assets/*.css');
@@ -35,15 +35,11 @@ test.describe('offline session-only incident operation', () => {
     await page.getByRole('button', { name: 'Start guided response' }).click();
     await expect(page).toHaveURL(/#\/case\//);
     await expect(page.getByRole('heading', { name: 'Offline ransomware exercise' })).toBeVisible();
+    await expect(page.getByText('YOU ARE HERE')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Next best action' })).toBeVisible();
 
-    await page.getByTestId('fact-key').selectOption('leadAssigned');
-    await page.getByTestId('fact-value').selectOption('true');
-    await page.getByRole('button', { name: 'Record answer' }).click();
-    await expect(page.getByText('Assessment answer recorded.')).toBeVisible();
-    await expect(page.getByText(/revision/)).toBeVisible();
-
-    await page.getByRole('button', { name: 'Learn' }).click();
-    await page.getByRole('button', { name: 'Render markdown report' }).click();
+    await page.getByRole('button', { name: 'Status Report', exact: true }).click();
+    await page.getByRole('button', { name: 'Generate status report' }).click();
     await expect(page.getByTestId('markdown-report')).toContainText('Offline ransomware exercise');
 
     await context.setOffline(true);
