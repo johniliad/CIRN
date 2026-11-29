@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const basePath = process.env.CIRN_BASE_PATH || '/';
+const basePath = process.env.CIRN_BASE_PATH || './';
 
 export default defineConfig({
   base: basePath,
@@ -35,7 +35,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,json}'],
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/\/api\//],
         runtimeCaching: [],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
       }

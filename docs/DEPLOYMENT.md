@@ -17,7 +17,9 @@ CIRN now uses a **session-only** live-case store:
 ## HTTPS origin and hosting
 
 - Serve CIRN from a dedicated HTTPS origin controlled by the deploying organization or trusted suite operator.
-- Use a subpath only through an explicit `CIRN_BASE_PATH` build setting; hash routing avoids mandatory rewrite rules.
+- The default build uses relative asset URLs so the same static output can be served from a domain root or a subdirectory. Set `CIRN_BASE_PATH` only when a fixed absolute base path is required.
+- Before troubleshooting the browser cache, verify that the intended host serves the application directly: `curl -I https://HOST/index.html` must return `200`, not a redirect to another host. A redirect prevents the old service worker and application assets from updating correctly.
+- Hash routing avoids mandatory rewrite rules.
 - Set a strict Content Security Policy with no inline scripts, no third-party runtime origins and restrictive object/base/frame directives.
 - Use restrictive Permissions-Policy, frame protection, content-type and referrer controls appropriate to the hosting platform.
 - Do not place incident titles, sensitive identifiers, tokens or case content in URLs, page titles, access logs or analytics.
@@ -80,6 +82,7 @@ The application entry route is:
 - A first visit interrupted before completion must not display an offline-ready claim.
 - Where possible, disable CDN HTML rewriting/optimization for the CIRN origin to reduce integrity and availability risk.
 - Verify offline operation after deployment by reloading in browser offline mode.
+- If an obsolete interface remains after a corrected deployment, unregister the old CIRN service worker or clear site data for the CIRN origin once, then reload. The new session-only model means this does not delete an encrypted vault, but any active session case must first be exported if it needs retention.
 
 ## Exports and retention
 

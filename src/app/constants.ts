@@ -17,7 +17,7 @@ export const OFFLINE_STATUS_LABELS = {
   DOWNLOADING: 'Downloading offline bundle',
   VERIFYING: 'Verifying offline bundle',
   READY: 'Offline-ready',
-  FAILED: 'Offline setup failed'
+  FAILED: 'Offline setup needs attention'
 } as const;
 export const INCIDENT_MODE_LABELS = {
   LIVE: 'LIVE INCIDENT',
