@@ -3,16 +3,20 @@ import { HashRouter, Link, Route, Routes } from 'react-router';
 import { APP_NAME, OFFLINE_STATUS_LABELS } from '@/app/constants';
 import type { OfflineManifest } from '@/offline/manifest';
 import { checkOfflineReadiness, installOfflineBundle, type OfflineReadiness } from '@/offline/readiness';
-import { EvidencePage } from '@/ui/pages/EvidencePage';
 import { IncidentPage } from '@/ui/pages/IncidentPage';
-import { MemoryIncidentPage } from '@/ui/pages/MemoryIncidentPage';
 import { LegalPage } from '@/ui/pages/LegalPage';
-import { PhasePage } from '@/ui/pages/PhasePage';
 import { PreparationPage } from '@/ui/pages/PreparationPage';
-import { ReviewPage } from '@/ui/pages/ReviewPage';
 import { SettingsPage } from '@/ui/pages/SettingsPage';
 import { StartPage } from '@/ui/pages/StartPage';
 import { TrainingPage } from '@/ui/pages/TrainingPage';
+
+const OFFLINE_STATUS_HELP: Record<OfflineReadiness, string> = {
+  NOT_INSTALLED: 'The offline bundle has not been completely downloaded and verified yet.',
+  DOWNLOADING: 'CIRN is downloading controlled offline assets.',
+  VERIFYING: 'CIRN is verifying offline asset integrity.',
+  READY: 'The application shell and controlled offline assets are available for offline reload.',
+  FAILED: 'Offline setup could not verify controlled assets. Check hosting/CDN modification, missing static files and browser cache support.'
+};
 
 function useOfflineState(): OfflineReadiness {
   const [state, setState] = useState<OfflineReadiness>('NOT_INSTALLED');
@@ -59,7 +63,7 @@ export function App(): React.JSX.Element {
               <Link to="/prepare">Prepare</Link>
               <Link to="/training">Training</Link>
               <Link to="/settings">Settings</Link>
-              <span className="cirn-status" data-testid="offline-status">{OFFLINE_STATUS_LABELS[offlineState]}</span>
+              <span className="cirn-status" data-testid="offline-status" title={OFFLINE_STATUS_HELP[offlineState]}>{OFFLINE_STATUS_LABELS[offlineState]}</span>
             </nav>
           </div>
         </header>
@@ -69,11 +73,7 @@ export function App(): React.JSX.Element {
           <Route path="/prepare" element={<PreparationPage />} />
           <Route path="/training" element={<TrainingPage />} />
           <Route path="/case/:id" element={<IncidentPage />} />
-          <Route path="/memory/:id" element={<MemoryIncidentPage />} />
-          <Route path="/case/:id/phase/:phase" element={<PhasePage />} />
-          <Route path="/case/:id/evidence" element={<EvidencePage />} />
           <Route path="/case/:id/legal" element={<LegalPage />} />
-          <Route path="/case/:id/review" element={<ReviewPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>
       </div>

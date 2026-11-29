@@ -1,85 +1,81 @@
-# CIRN checkpoint 9 release-gate report
+# CIRN release-gate report
 
 Date: 2026-11-28
-Scope: local operational/client baseline, optional collaboration service source, and isolated training mode. This report is a verification record, not legal advice and not a production legal review.
+Scope: session-only guided incident-response client, optional collaboration service source and isolated training mode. This report is a verification record, not legal advice and not a production legal review.
+
+## Current product-storage decision
+
+The original encrypted persistent-vault design has been deliberately superseded. Live case data is plaintext browser-session state in the current tab. It is not encrypted at rest, is not stored in IndexedDB and is not silently synchronized. It normally survives a reload in the same tab and is discarded when the browser tab session ends. Encrypted `.cirn` exports remain available as explicit user-managed files. The optional PHP/MySQL API is a separate persistent-data system and must not be used where strict session-only retention is required.
 
 ## Gate results
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| GATE-01 ordered local gate | PASS | `npm ci` exited 0; `npm run check` exited 0 with typecheck, lint, 133/133 unit tests in 25 files, pack verification, schema freshness and production build. |
-| Node 22 runtime repetition | PASS | The typecheck/lint/test/pack/schema/build/offline-manifest/release-inspection sequence was repeated through `npx -y node@22 ...` and exited 0. The host default Node 24 produces an `EBADENGINE` warning during `npm ci`, so Node 22 remains the required runtime. |
-| GATE-02 HTTPS offline e2e | PASS | `npm run test:e2e` exited 0 against `https://localhost:4173`: 2/2 Chromium tests. Coverage includes initial incomplete offline download not becoming ready, recovery to ready, case creation/edit/report/export, reload while offline, blocked `/api/`, overlapping phases, unknown facts, deterministic recommendations, closure gate, keyboard focus, evidence/legal/review pages and export controls. The test certificate is self-signed and the browser is explicitly configured to accept the local test certificate; production still requires a properly trusted HTTPS origin. |
-| GATE-03 generated static inspection | PASS | `npx vite-node scripts/verify-release.ts` exited 0: 10 static files inspected, offline-manifest digests verified, service worker and hashed application asset present, no external runtime URL in `index.html`, no analytics marker and no plaintext incident-fixture marker. |
-| GATE-04 source/matrix coverage | PASS for machine-verifiable coverage | `npm run verify:packs` exited 0: 157 actions, 18 baseline rules, 8 scenario playbooks, 6 legal packs and manifest digest verified. The verifier requires source mappings and completion outputs for every action, expected baseline/scenario IDs, acyclic dependencies, duplicate-ID absence and explicit unresolved legal mappings. `ASSESSMENT_REQUIRED`/provisional handling is used where article-level verification is incomplete; unresolved mappings are not presented as binding law. |
-| Dependency vulnerability scan | PARTIAL / DOCUMENTED | `npm audit --omit=dev` reports zero production dependency vulnerabilities. Full audit reports 7 development-chain advisories (5 moderate, 2 critical) through Vitest 3 and vite-plugin-pwa/workbox-build. See the dependency section below. |
-| GATE-05 accessibility | PARTIAL | Automated semantic/keyboard checks pass in Playwright on start, incident dashboard/action area, export controls, evidence, legal and review routes. A manual screen-reader pass was not performed because this CLI environment has no screen-reader user session. |
-| GATE-06 unresolved requirements documented | PASS | Material residuals are documented below with file, signature/test and reason. No placeholder TODO is counted as implemented. |
-| GATE-07 release decision | NOT PRODUCTION-RELEASE-CLEARED | Automated local gates pass, but the manual screen-reader check, PHP/MySQL runtime verification and several operational workflow depth items remain unresolved. The optional server must remain separately gated and must not be exposed to users until its residuals are closed. |
+| Ordered local gate | PASS | `npm run typecheck` and `npm run lint` pass; `npm test` passes 131/131 unit tests in 24 files; pack verification passes 157 actions, 18 baseline rules, 8 scenario playbooks and 6 legal packs; production build succeeds. |
+| HTTPS offline e2e | PASS | `npm run test:e2e` passes 3/3 Chromium tests against the locally built HTTPS service. Coverage includes offline-ready installation, incomplete-cache detection and recovery, guided case creation, fact/decision/evidence/communication/containment/recovery/improvement recording, report rendering, encrypted export, reload persistence in the same tab, reload while offline and blocked `/api/` traffic. |
+| Generated static inspection | PASS | `npx vite-node scripts/verify-release.ts` passes: 10 static files inspected, controlled offline-manifest digests verified, service worker and hashed application asset present, no external runtime URL in `index.html`, no analytics marker and no plaintext incident-fixture marker. |
+| Source/matrix coverage | PASS for machine-verifiable coverage | `npm run verify:packs` passes with digest verification, source mappings, completion outputs, expected baseline/scenario coverage and acyclic dependencies. Unverified legal mappings remain assessment inputs rather than binding conclusions. |
+| Dependency vulnerability scan | PARTIAL / DOCUMENTED | Production dependencies were reduced during vault removal and `npm audit --omit=dev` currently reports zero vulnerabilities. Full development-chain advisories through Vitest/vite-plugin-pwa transitive dependencies remain subject to the dependency-age policy. Re-run audit before release. |
+| Accessibility | PARTIAL | Playwright verifies semantic headings, labels, step navigation and keyboard focus. A real screen-reader pass has not been performed. |
+| Release decision | NOT PRODUCTION-RELEASE-CLEARED | Automated local gates pass, but manual assistive-technology validation, optional-server MySQL runtime verification, organizational browser/session policy review and qualified legal review remain unresolved. |
 
-## Dependency scan disposition
+## Offline-setup defect diagnosis and correction
 
-Production dependency audit result: zero vulnerabilities.
+The deployed `Offline setup failed` state was consistent with byte-level verification of `index.html` failing after Cloudflare/hosting-layer HTML modification. Cloudflare injected an additional script reference into the HTML response, so the bytes no longer matched the locally generated SHA-256 manifest entry.
 
-Development-chain residual advisories affect `@vitest/mocker`, `tinypool`, `vitest`, `glob`, `minimatch`, `vite-plugin-pwa` and `workbox-build`. npm's proposed Vitest remediation is a major upgrade to `vitest@5.1.2`; at the time of this gate that release was less than seven days old, which conflicts with the repository dependency-age rule. npm's proposed `vite-plugin-pwa` remediation reports version `1.1.0`, which is a downgrade-like resolution and was not applied blindly. These packages are development/test/build-chain code rather than shipped runtime dependencies, and the production dependency tree is clean. Residual risk is therefore accepted only for local development tooling until a vetted, age-compliant compatible upgrade is available. Re-run the scan before any release decision.
+Correction implemented:
+
+- `index.html` is no longer included in the custom byte-verified offline asset manifest.
+- The HTML entrypoint is handled by the service worker's normal precache/navigation behavior.
+- Controlled JavaScript, CSS, icon, web-manifest, registration and service-worker assets remain digest-verified in `offline-manifest.json`.
+- Deployment guidance now instructs operators to disable CDN HTML rewriting/optimization where possible because hostile or unexpected HTML transformation can still affect execution before service-worker control.
 
 ## Material unresolved or partially resolved requirements
 
 1. **Manual screen-reader validation**
-   - Files/routes: `src/ui/pages/StartPage.tsx`, `src/ui/pages/IncidentPage.tsx`, `src/ui/pages/EvidencePage.tsx`, `src/ui/pages/LegalPage.tsx`, `src/ui/components/ExportDialog.tsx`.
-   - Test: `tests/e2e/incident.spec.ts` verifies roles, labels and keyboard focus, but cannot substitute for a real screen reader.
-   - Exact reason: no interactive screen-reader environment is available to this CLI agent.
+   - Automated keyboard/semantic checks pass, but they cannot substitute for a real screen-reader review.
 
 2. **Optional PHP/MySQL service is not runtime-verified**
-   - Files/signatures: `server-optional/public/index.php` routes; `SyncController::createCase`, `::getChanges`, `::appendEvents`, `::recordAnchor`; `CaseEventRepository::append` and `::changes`; `CaseAuthorizer::assertCanRead` and `::assertCanAppend`.
-   - Tests: `tests/sync/conflict.test.ts` verifies client-side conflict/idempotency semantics; PHP files pass `php -l` syntax checks. There is no executing MySQL integration test. The zero-dependency PHP health and capabilities routes were smoke-tested through the PHP built-in server, including origin-secret acceptance and rejection.
-   - Exact reason: A MySQL 8 service is unavailable in the local environment. The server source is present but is not release-cleared.
+   - PHP syntax checks pass and zero-dependency health/capability behavior was smoke-tested earlier.
+   - MySQL migration, tenant isolation, idempotency, authorization and conflict behavior still require a real PHP/MySQL deployment test.
 
 3. **Optional server uses an origin gate plus service identity, not per-user authentication**
-   - Files: `server-optional/public/.htaccess`, `server-optional/public/index.php`.
-   - Current behavior: Apache denies requests without the configured `X-Origin-Secret`; PHP can optionally enforce the same secret through `CIRN_ORIGIN_SECRET`; case authorization uses the configured `CIRN_SERVICE_USER_ID` service identity.
-   - Exact reason: `X-Origin-Secret` is an origin gate, not authentication of individual users. No organization identity provider or reverse proxy is available here, so per-user authentication, rate limiting and production infrastructure controls remain unverified.
+   - `X-Origin-Secret` is only an origin gate. Production use requires an authenticated TLS reverse proxy/identity-aware gateway, rate limiting, secret management, backups and audit review.
 
-4. **Offline update staging is simplified**
-   - Files/signatures: `src/offline/update.ts` exports `stageUpdate`, `activateStagedUpdate` and `rollbackIncompleteUpdate`.
-   - Exact reason: staging validates manifest shape/digests and requires user acknowledgement, but it does not implement a separate last-complete cache namespace with full asset payload rehearsal and atomic rollback. Initial incomplete installation is covered by e2e; update rollback is not.
+4. **Offline update staging remains simplified**
+   - Initial offline installation and incomplete-cache recovery are tested.
+   - A separate last-known-good cache with atomic update rollback is not implemented.
 
-5. **Legal, decision, communications, corrective-action and service-acceptance workflows: implemented with remaining depth limits**
-   - Files: `src/ui/pages/LegalPage.tsx`, `src/ui/components/DecisionForm.tsx`, `src/ui/pages/ReviewPage.tsx`, `src/ui/pages/IncidentPage.tsx`.
-   - Implemented: assessor-owned applicability/profile recording, deadline-anchor timestamps, submission version/receipt metadata, accountable decisions including emergency deviation, corrective action creation/state/effectiveness transitions, communication drafts and service recovery acceptance state updates.
-   - Exact remaining reason: these are single-actor local workflows; multi-option decision comparison, communication approval/sending status transitions, evidence-picker integration, rollback-specific decision linkage and rich legal anchor correction/version comparison remain future depth work.
+5. **Operational workflow depth remains single-user and local**
+   - The guided workflow now covers detection, analysis, coordination, containment, eradication, recovery and learning/closure.
+   - Multi-user approval, communication sending integration, rich legal anchor correction comparison, evidence-picker integration and rollback-specific decision linkage remain future work.
 
-8. **Import is verified but not persisted through merge review**
-   - Files/signatures: `src/export/container.ts` exports `inspectImport` and `importCase`; `src/ui/pages/StartPage.tsx` verifies a selected package.
-   - Exact reason: import decrypts and validates a snapshot, but the UI intentionally stops before persistence because merge-review persistence and journal reconstruction are not complete. This is safer than silently storing an unreviewed package, but it is not the complete specified workflow.
+6. **Import is verified but not persisted through merge review**
+   - `.cirn` packages can be inspected/decrypted/validated.
+   - Importing into a new session or merge-review persistence is intentionally not represented as complete.
 
-9. **Methodology-pack publisher signatures are absent**
-   - Files: `src/packs/manifest.json`, `scripts/verify-packs.mts`.
-   - Exact reason: SHA-256 digest verification and executable-key scanning are implemented, but no trusted publisher signing key or signature distribution process exists. External pack updates must therefore remain disabled or be treated as untrusted until a signing process is defined.
+7. **Methodology-pack publisher signatures are absent**
+   - SHA-256 digest verification and executable-key scanning exist.
+   - Trusted publisher signing, key rotation and controlled external pack update distribution do not.
 
-10. **Exercise injects are visible but not automatically applied**
-    - Files: `src/training/exercise.ts`, `src/ui/pages/TrainingPage.tsx`.
-    - Exact reason: ransomware and supplier-outage fixtures, isolated training namespace, banner, watermarked reports and controllable exercise clock exist; timed injects are displayed for the facilitator but are not automatically inserted into the case journal.
-
-11. **Operational line-budget conformance is not independently proven for every file**
-    - Files: multiple UI and service files.
-    - Exact reason: implementation files were kept compact and oversized files were split, but no automated nonblank-line budget checker was added. This is a verification-tooling gap rather than a license to add filler.
+8. **Exercise injects are visible but not automatically inserted**
+   - Synthetic fixtures, isolated training mode, banner, watermarked reports and exercise clock controls exist.
+   - Timed injects are facilitator-visible but not automatically appended to the case journal.
 
 ## Positive security/release observations
 
-- Production dependency audit is clean.
+- No Dexie, IndexedDB or `fake-indexeddb` runtime/test dependency remains.
+- Live case records are not silently written to persistent browser storage or `/api/`.
+- Session-only/plaintext limitations are visible in the start page, case workspace, settings, threat model and deployment guide.
 - Exported `.cirn` packages are encrypted and bounded; tests cover wrong passphrase, tampering, entry-count/uncompressed-size/path traversal abuse and export/restore behavior.
-- Vault keys use PBKDF2-SHA-256 at 260,000 iterations and AES-GCM records with authenticated associated data.
-- IndexedDB indexes do not expose plaintext case names.
-- Training records use a separate database namespace field, explicit synthetic banner and watermarked reports.
 - The generated application has no analytics and no external runtime URL in the inspected HTML entrypoint.
 - `/api/` traffic was blocked and observed to remain unused during the offline e2e journey.
 
 ## Required actions before production release
 
-1. Perform a real keyboard plus screen-reader pass with the organization's supported assistive technology and record browser/reader versions.
-2. Install Composer dependencies and run the optional server against PHP 8.3/MySQL 8 in a throwaway environment with migration, tenant isolation, idempotency, conflict and authorization tests.
-3. Put the optional server behind a correctly configured authenticated TLS reverse proxy; add and verify rate limiting and deployment-specific secret management.
-4. Re-run dependency audit when a vetted Vitest/vite-plugin-pwa remediation is old enough under the dependency-age policy.
-5. Complete or consciously de-scope the workflow-depth items listed above; do not describe partial forms as complete operational capability.
-6. Obtain qualified legal review of the source register, applicability matrix, legal packs, reporting routes and disclaimer text for the intended jurisdictions and entity types.
+1. Perform a real keyboard plus screen-reader pass with supported assistive technology and record browser/reader versions.
+2. Confirm organizational acceptance of plaintext browser-session state, tab lifetime, crash/session-restore behavior and endpoint-compromise residual risk.
+3. Decide whether the optional persistent PHP/MySQL API is prohibited, disabled or separately approved; if approved, run full PHP 8.3/MySQL 8 migration, tenant isolation, idempotency, conflict and authorization tests.
+4. Put any optional server behind a correctly configured authenticated TLS reverse proxy; add and verify rate limiting and deployment-specific secret management.
+5. Re-run dependency audit and static release verification immediately before publication.
+6. Obtain qualified legal review of source content, applicability logic, reporting routes and disclaimer text for intended jurisdictions and entity types.

@@ -1,8 +1,6 @@
 export type CirnErrorCode =
   | 'CONFIG_INVALID'
   | 'STORAGE_UNAVAILABLE'
-  | 'VAULT_LOCKED'
-  | 'VAULT_NOT_FOUND'
   | 'PASSPHRASE_INVALID'
   | 'IMPORT_INVALID'
   | 'IMPORT_TOO_LARGE'
@@ -19,9 +17,7 @@ export type CirnErrorCode =
 const SAFE_MESSAGES: Record<CirnErrorCode, string> = {
   CONFIG_INVALID: 'The application configuration is invalid.',
   STORAGE_UNAVAILABLE: 'Browser storage is unavailable or does not have enough capacity.',
-  VAULT_LOCKED: 'The local vault is locked. Unlock it to continue.',
-  VAULT_NOT_FOUND: 'The requested local vault was not found.',
-  PASSPHRASE_INVALID: 'The passphrase did not unlock this vault or package.',
+  PASSPHRASE_INVALID: 'The passphrase did not unlock this export package.',
   IMPORT_INVALID: 'The selected incident package is invalid or unsupported.',
   IMPORT_TOO_LARGE: 'The selected incident package exceeds the supported size or entry limit.',
   EXPORT_FAILED: 'The encrypted export could not be created.',

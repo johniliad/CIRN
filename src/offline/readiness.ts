@@ -1,14 +1,12 @@
 import type { OfflineManifest } from '@/offline/manifest';
 import { validateOfflineManifest } from '@/offline/manifest';
-import { detectStorageCapability } from '@/storage/db';
 import { sha256 } from '@/crypto/hash';
 
 export type OfflineReadiness = 'NOT_INSTALLED' | 'DOWNLOADING' | 'VERIFYING' | 'READY' | 'FAILED';
 const CACHE_NAME = 'cirn-offline-v1';
 
 export async function checkOfflineReadiness(manifest: OfflineManifest): Promise<{ state: OfflineReadiness; missing: string[]; storageAvailable: boolean }> {
-  const storage = await detectStorageCapability();
-  if (!storage.indexedDb || typeof caches === 'undefined') return { state: 'NOT_INSTALLED', missing: manifest.assets.map((asset) => asset.url), storageAvailable: false };
+  if (typeof caches === 'undefined') return { state: 'NOT_INSTALLED', missing: manifest.assets.map((asset) => asset.url), storageAvailable: false };
   if (!await validateOfflineManifest(manifest)) return { state: 'FAILED', missing: [], storageAvailable: true };
   const cache = await caches.open(CACHE_NAME);
   const missing: string[] = [];

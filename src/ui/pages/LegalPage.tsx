@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import { loadBundledPack } from '@/packs';
 import { makeCaseService } from '@/services/caseService';
-import { unlockedKey } from '@/storage/vault';
 import { SystemClock } from '@/time/clock';
 import type { EvaluationResult } from '@/rules/engine';
 import { DeadlineList } from '@/ui/components/DeadlineList';
@@ -31,18 +30,17 @@ export function LegalPage(): React.JSX.Element {
   const [version, setVersion] = useState('1');
   const [submittedAt, setSubmittedAt] = useState('');
   const [receipt, setReceipt] = useState('');
-  const key = unlockedKey(localStorage.getItem('cirn.currentVault') ?? '');
   const obligations = loadObligationDefinitions();
 
-  async function refresh(caseId: string, cryptoKey: CryptoKey): Promise<void> {
-    const loaded = await loadLocalCase(caseId, cryptoKey);
-    const evaluated = await makeCaseService(cryptoKey, loadBundledPack()).evaluate(caseId, new SystemClock());
+  async function refresh(caseId: string): Promise<void> {
+    const loaded = await loadLocalCase(caseId);
+    const evaluated = await makeCaseService(loadBundledPack()).evaluate(caseId, new SystemClock());
     setSnapshot(loaded); setEvaluation(evaluated);
   }
-  useEffect(() => { if (key && id) void refresh(id, key).catch((error: Error) => setMessage(error.message)); }, [id, key]);
+  useEffect(() => { if (id) void refresh(id).catch((error: Error) => setMessage(error.message)); }, [id]);
 
   async function assessProfile(): Promise<void> {
-    if (!key || !snapshot) return;
+    if (!snapshot) return;
     const pack = legalPackByKey(profileKey);
     if (!pack) throw new Error('Unknown legal profile.');
     const base = entityBase(snapshot);
@@ -53,19 +51,19 @@ export function LegalPage(): React.JSX.Element {
       services: [], regulatedRoles: [], sizeClass: 'UNKNOWN', exemptionsClaimed: [], supervisoryRelationships: [], contracts: [],
       assessorActorId: base.actor.id, assessedAt: base.createdAt, sources: pack.sourceIds, notes: 'Operator-entered applicability worksheet; review required.'
     };
-    const next = await appendEntity(snapshot, key, { eventType: 'ENTITY_CONTEXT_UPSERTED', key: 'entityContext', entity: context });
+    const next = await appendEntity(snapshot, { eventType: 'ENTITY_CONTEXT_UPSERTED', key: 'entityContext', entity: context });
     const profileBase = entityBase(next);
     const profile = profileFromEvaluation(pack, context, {
       id: profileBase.id, schemaVersion: 1, createdAt: profileBase.createdAt, updatedAt: profileBase.updatedAt, caseMode: profileBase.caseMode, provenance: profileBase.provenance,
       assessorActorId: base.actor.id, assessedAt: base.createdAt, reviewAt: null
     });
     const reviewed = { ...profile, incidentTriggerStatus: trigger };
-    const withProfile = await appendEntity(next, key, { eventType: 'LEGAL_PROFILE_UPSERTED', key: 'legalProfile', entity: reviewed });
-    await refresh(withProfile.incident.id, key); setMessage(`${pack.name} assessment recorded as ${reviewed.status}; unresolved questions remain reviewer-owned.`);
+    const withProfile = await appendEntity(next, { eventType: 'LEGAL_PROFILE_UPSERTED', key: 'legalProfile', entity: reviewed });
+    await refresh(withProfile.incident.id); setMessage(`${pack.name} assessment recorded as ${reviewed.status}; unresolved questions remain reviewer-owned.`);
   }
 
   async function recordAnchor(): Promise<void> {
-    if (!key || !snapshot) return;
+    if (!snapshot) return;
     const base = entityBase(snapshot);
     const instant = new Date(anchorAt).toISOString();
     const fact: TimestampFact = {
@@ -73,12 +71,12 @@ export function LegalPage(): React.JSX.Element {
       caseId: snapshot.incident.id, kind: 'OTHER', utcInstant: instant, originalInput: anchorAt, zone: 'UTC', precision: 'MINUTE', confidence: 'MEDIUM',
       rangeStartUtc: null, rangeEndUtc: null, actorId: base.actor.id, rationale: `${anchorSemantic}: ${anchorRationale}`, revision: 1
     };
-    const next = await appendEntity(snapshot, key, { eventType: 'TIMESTAMP_FACT_RECORDED', key: 'timestampFact', entity: fact });
-    await refresh(next.incident.id, key); setMessage('Deadline anchor timestamp recorded; clock derivation remains provisional until reviewer confirmation.');
+    const next = await appendEntity(snapshot, { eventType: 'TIMESTAMP_FACT_RECORDED', key: 'timestampFact', entity: fact });
+    await refresh(next.incident.id); setMessage('Deadline anchor timestamp recorded; clock derivation remains provisional until reviewer confirmation.');
   }
 
   async function recordSubmission(): Promise<void> {
-    if (!key || !snapshot) return;
+    if (!snapshot) return;
     const base = entityBase(snapshot);
     const submission: SubmissionRecord = {
       id: base.id, schemaVersion: 1, createdAt: base.createdAt, updatedAt: base.updatedAt, caseMode: base.caseMode, provenance: base.provenance,
@@ -87,11 +85,10 @@ export function LegalPage(): React.JSX.Element {
       receiptReceivedAt: receipt ? new Date(receipt).toISOString() : null, receiptReference: receipt || null,
       acknowledgementMeaning: receipt ? 'RECEIPT_ONLY' : 'NOT_RECEIVED', followUpRequired: !receipt, notes: 'Operator-recorded submission metadata; content itself remains externally preserved.'
     };
-    const next = await appendEntity(snapshot, key, { eventType: 'SUBMISSION_UPSERTED', key: 'submission', entity: submission });
-    await refresh(next.incident.id, key); setMessage('Submission version and receipt metadata recorded.');
+    const next = await appendEntity(snapshot, { eventType: 'SUBMISSION_UPSERTED', key: 'submission', entity: submission });
+    await refresh(next.incident.id); setMessage('Submission version and receipt metadata recorded.');
   }
 
-  if (!key) return <main className="cirn-main"><h1>Vault locked</h1></main>;
   if (!snapshot) return <main className="cirn-main"><h1>Loading legal assessment</h1><p role="status">{message}</p></main>;
   return <main className="cirn-main">
     <p className="cirn-eyebrow">Explicit legal assessment</p><h1>Regulatory applicability and clocks</h1>
@@ -114,7 +111,7 @@ export function LegalPage(): React.JSX.Element {
     </form>
     <form className="card" onSubmit={(event) => { event.preventDefault(); void recordSubmission().catch((error: Error) => setMessage(error.message)); }}>
       <h2>Sent version and receipt</h2>
-      <label>Obligation<select value={obligationId} onChange={(e) => setObligationId(e.target.value)} required><option value="">Select obligation</option>{obligations.map((obligation) => <option key={obligation.id} value={obligation.id}>{obligation.id} — {obligation.name}</option>)}</select></label>
+      <label>Obligation<select value={obligationId} onChange={(e) => setObligationId(e.target.value)} required><option value="">Select obligation</option>{obligations.map((obligation) => <option key={obligation.id} value={obligation.id}>{obligation.id} â€” {obligation.name}</option>)}</select></label>
       <label>Content version<input value={version} onChange={(e) => setVersion(e.target.value)} required /></label>
       <label>Submitted at<input type="datetime-local" value={submittedAt} onChange={(e) => setSubmittedAt(e.target.value)} /></label>
       <label>Receipt time or reference<input type="text" value={receipt} onChange={(e) => setReceipt(e.target.value)} /></label>

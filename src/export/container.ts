@@ -3,7 +3,7 @@ import { EXPORT_FORMAT_VERSION, IMPORT_FILE_EXTENSION, MAX_IMPORT_BYTES, MAX_IMP
 import { CirnError } from '@/app/errors';
 import { fromHex, hex, utf8, utf8Decode } from '@/crypto/bytes';
 import { canonicalJson, sha256 } from '@/crypto/hash';
-import { generateVaultKey, unwrapVaultKey, wrapVaultKey, type WrappedVaultKey } from '@/crypto/keys';
+import { generatePackageKey, unwrapPackageKey, wrapPackageKey, type WrappedPackageKey } from '@/crypto/keys';
 import type { CaseSnapshot } from '@/domain/types';
 import { redactCase } from '@/export/redaction';
 
@@ -25,7 +25,7 @@ export interface ImportPreview {
 
 type ContainerMetadata = Omit<ImportPreview, 'entryCount' | 'sizeBytes' | 'extension' | 'encrypted'> & {
   readonly format: 'CIRN_PACKAGE';
-  readonly wrappedKey: WrappedVaultKey;
+  readonly wrappedKey: WrappedPackageKey;
   readonly iv: string;
   readonly mode: string;
   readonly caseId: string;
@@ -72,8 +72,8 @@ function readContainer(bytes: Uint8Array): { files: Record<string, Uint8Array>; 
 
 export async function exportCase(snapshot: CaseSnapshot, options: ExportOptions): Promise<Blob> {
   try {
-    const exportKey = await generateVaultKey();
-    const wrappedKey = await wrapVaultKey(exportKey, options.passphrase, 260_000);
+    const exportKey = await generatePackageKey();
+    const wrappedKey = await wrapPackageKey(exportKey, options.passphrase, 260_000);
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const plaintext = utf8(canonicalJson(redactCase(snapshot, options.profile)));
     const ciphertext = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv.buffer as ArrayBuffer }, exportKey, plaintext.buffer as ArrayBuffer));
@@ -128,7 +128,7 @@ export async function importCase(bytes: Uint8Array, passphrase: string, mode: 'N
   const { metadata, payload } = readContainer(bytes);
   if (await sha256(payload) !== metadata.payloadSha256) throw new CirnError('IMPORT_INVALID');
   try {
-    const key = await unwrapVaultKey(metadata.wrappedKey, passphrase);
+    const key = await unwrapPackageKey(metadata.wrappedKey, passphrase);
     const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromHex(metadata.iv).buffer as ArrayBuffer }, key, payload.buffer as ArrayBuffer);
     return validateSnapshot(JSON.parse(utf8Decode(new Uint8Array(plaintext))));
   } catch (error) {

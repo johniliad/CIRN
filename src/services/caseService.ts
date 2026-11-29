@@ -10,19 +10,19 @@ export interface CaseService {
   evaluate(id: string, clock: Clock): Promise<EvaluationResult>;
 }
 
-export function makeCaseService(key: CryptoKey, pack: MethodologyPack): CaseService {
+export function makeCaseService(pack: MethodologyPack): CaseService {
   return {
     create(input) {
-      return createLocalCase({ ...input, packId: pack.id, packVersion: pack.version }, key);
+      return createLocalCase({ ...input, packId: pack.id, packVersion: pack.version });
     },
     load(id) {
-      return loadLocalCase(id, key);
+      return loadLocalCase(id);
     },
     append(id, event, revision) {
-      return appendLocalEvent(id, event, revision, key);
+      return appendLocalEvent(id, event, revision);
     },
     async evaluate(id, clock) {
-      const snapshot = await loadLocalCase(id, key);
+      const snapshot = await loadLocalCase(id);
       return evaluateCase(snapshot, pack, undefined, clock);
     }
   };

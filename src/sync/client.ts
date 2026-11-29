@@ -25,11 +25,11 @@ async function request(path: string, init: RequestInit): Promise<Response> {
 }
 
 export function markCasePromotedForSync(caseId: string): void {
-  localStorage.setItem(`cirn.promoted.${caseId}`, 'explicit');
+  if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(`cirn.promoted.${caseId}`, 'explicit');
 }
 
 function assertExplicitlyPromoted(caseId: string): void {
-  if (typeof localStorage !== 'undefined' && localStorage.getItem(`cirn.promoted.${caseId}`) !== 'explicit') {
+  if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(`cirn.promoted.${caseId}`) !== 'explicit') {
     throw new Error('Case must be explicitly promoted before collaboration sync.');
   }
 }

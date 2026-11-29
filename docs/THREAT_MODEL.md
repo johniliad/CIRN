@@ -1,118 +1,102 @@
 # CIRN threat model
 
-Assurance posture: client-first operational software with encrypted local records and optional collaboration.
-The model distinguishes controls implemented in CIRN from organizational device, identity, evidence-repository and legal controls.
-No control below is represented as proving court admissibility, immutable audit or compromise-resistant operation in an unlocked hostile browser.
-Verification tests are acceptance obligations, not claims that the tests have already passed in this checkpoint.
-Residual risks must be shown to deployers rather than hidden behind compliance badges.
+Assurance posture: client-first guided incident-response software using session-only browser case storage. CIRN is not a long-term incident records system. Live case data entered in the browser is plaintext in the current tab's session state, is not encrypted at rest, survives a reload only within that same tab session, and is discarded when the browser tab session ends. Operators must use encrypted export or an approved external records system before ending the session if retention is required.
 
-## Scope and assets
+Scope: browser application shell, session case state, methodology and legal packs, service-worker cache, encrypted `.cirn` export packages, optional collaboration API source, external evidence repositories and authority portals.
 
-- Assets: incident facts, decisions, deadlines, evidence metadata, custody records, passphrases/keys, methodology integrity and responder trust.
-- Boundaries: browser rendering, IndexedDB, service-worker cache, portable package, optional API, server database, external evidence repository and authority portals.
-- Adversaries: lost-device finder, malicious same-origin script, hostile import author, poisoned pack publisher, account thief, cross-tenant user and honest but hurried responder.
-- Safety principle: stopping severe ongoing harm may take precedence over preservation, but the deviation must be recorded and reviewed.
+Assets: incident facts, decisions, deadlines, evidence metadata, custody references, export passphrases, methodology integrity, responder trust and service availability.
 
-## T01 encrypted local storage at rest
+## T01 browser-session disclosure
 
-Attacker: lost or shared device user.
-Asset: live incident records and local vault metadata.
-Boundary: browser profile, device storage and exported backups.
-Abuse path: attacker obtains device or copied browser profile and reads IndexedDB bytes.
-Control: random vault key, passphrase wrapping, per-record AES-GCM, minimized cleartext indexes and autolock.
-Residual risk: passphrase compromise, unlocked browser use and device forensic access beyond product control.
-Verification test: wrong-passphrase test, ciphertext inspection and tamper-detection unit tests.
+Attacker: local device user, malware, malicious extension or person accessing the unlocked browser.
+Asset: live incident records and metadata.
+Boundary: browser rendering and `sessionStorage`/equivalent tab session state.
+Abuse path: attacker reads rendered data or browser session state while the tab session exists.
+Control: no persistent case database, no cross-tab case availability, explicit session-only warnings and user-controlled erasure.
+Residual risk: plaintext session state is not protected from endpoint compromise, screenshots, memory inspection, extensions or a person controlling the browser. Browser crash/session-restore features may extend session lifetime outside application control.
+Verification: session storage boundary tests, no IndexedDB/Dexie dependency and session-warning UI review.
 
-## T02 unlocked compromised browser
+## T02 accidental retention beyond the session
 
-Attacker: malicious extension, injected script or local attacker.
-Asset: decrypted case views, memory keys and user interactions.
-Boundary: same-origin execution context and browser process boundary.
-Abuse path: attacker executes script while vault is unlocked or observes rendered sensitive content.
-Control: strict CSP, no third-party runtime, escaped rendering, autolock and deployment device policy.
-Residual risk: browser compromise cannot be fully mitigated by a web application.
-Verification test: CSP static inspection, XSS payload rendering tests and security-header deployment check.
+Attacker: operator or future implementation mistake.
+Asset: confidentiality and data-minimization expectations.
+Boundary: browser storage APIs, export files and optional server integration.
+Abuse path: implementation silently writes case data to persistent local storage or remote service.
+Control: session-scoped case repository, no silent synchronization, explicit encrypted export as a separate user-managed artifact and e2e blocking of `/api/` traffic during local operation.
+Residual risk: exported files and the optional PHP/MySQL service inherently retain data after the session and must be governed separately.
+Verification: offline e2e test, source inspection and release static checks.
 
-## T03 malicious incident text and markdown
+## T03 malicious script or dependency execution
 
-Attacker: untrusted reporter, imported case or copied operational notes.
-Asset: UI integrity, responder attention and exported reports.
-Boundary: text input crossing into HTML, CSV, print and portable package renderers.
-Abuse path: attacker embeds markup, links, formula cells or deceptive text to execute or mislead.
-Control: plain-text rendering, sanitized Markdown, escaped HTML, CSV formula escaping and no user-authored script execution.
-Residual risk: content can still be socially misleading even when technically safe.
-Verification test: unit fixtures for script-like input, CSV formulas and rendered HTML escaping.
+Attacker: compromised dependency, injected content or malicious pack data.
+Asset: browser execution integrity and incident confidentiality.
+Boundary: application bundle, generated HTML, methodology data and hosting/CDN layer.
+Abuse path: executable content enters packs or a third-party script gains access to session data.
+Control: data-defined packs, schema validation, executable-key scanning, no analytics/runtime third-party origin in generated entrypoint, strict CSP deployment guidance and digest-verified bundled packs.
+Residual risk: supply-chain compromise before build, browser zero-days and hosting-layer script injection cannot be ruled out.
+Verification: pack verifier, generated static scan, production dependency audit and CSP deployment review.
 
-## T04 poisoned methodology pack
+## T04 offline cache or hosting-layer modification
 
-Attacker: untrusted update publisher or compromised distribution channel.
-Asset: recommendation integrity, legal clock content and source mappings.
-Boundary: pack supply chain before local validation and activation.
-Abuse path: attacker adds executable keys, invented law, malicious links or semantically false rules.
-Control: schema validation, forbidden executable keys, source IDs, digest/signature policy and human-reviewed activation.
-Residual risk: if signing infrastructure is unavailable, external pack updates remain disabled.
-Verification test: pack verification tests reject executable keys, missing sources, invalid dates and unsupported schema.
+Attacker: network intermediary, misconfigured CDN or hostile hosting layer.
+Asset: application integrity and availability.
+Boundary: HTTPS response transformation, service-worker installation and cache population.
+Abuse path: injected HTML/scripts or changed assets alter offline behavior or prevent offline readiness.
+Control: TLS, digest verification for controlled offline assets, service-worker install semantics and failure/incomplete states rather than false readiness claims. The HTML entrypoint is handled by the service worker because hosting platforms such as Cloudflare may inject HTML content; it is not represented as a byte-verified custom offline asset.
+Residual risk: hostile HTML transformation can still alter what is executed before or during service-worker installation. Disable HTML optimization/injection for the CIRN origin where possible.
+Verification: offline e2e incomplete-cache recovery and generated offline-manifest digest verification.
 
-## T05 hostile import package
+## T05 evidence or report misrepresentation
 
-Attacker: attacker who convinces a responder to import a crafted `.cirn` file.
-Asset: parser memory, vault integrity, provenance and incident history.
-Boundary: file input, decompression/parsing and staging transaction boundary.
-Abuse path: zip bomb, path traversal, oversized entries, malformed JSON, unknown future schema or provenance spoofing.
-Control: byte/entry limits before parsing, staging validation, encrypted container checks, atomic commit and merge review.
-Residual risk: user may still choose to import misleading content after warnings.
-Verification test: import bounds, malformed JSON, unsupported schema, tamper and merge-review tests.
+Attacker: responder relying on metadata beyond its meaning.
+Asset: investigation decisions and legal/evidential claims.
+Boundary: metadata-only references, reports and exported packages.
+Abuse path: user treats a reference as preservation, a hash as proof of lawful collection or a draft report as a regulator-ready submission.
+Control: explicit preservation states, chain-of-custody references, uncertainty fields, report provenance and warnings that legal mappings are assessment inputs.
+Residual risk: product cannot guarantee admissibility, repository retention or external artifact integrity.
+Verification: domain tests, custody invariants and UI copy review.
 
-## T06 browser storage eviction or private-mode loss
+## T06 export package compromise
 
-Attacker: browser storage manager, user action or device policy.
-Asset: local encrypted incident availability.
-Boundary: IndexedDB persistence and operating-system storage pressure.
-Abuse path: records are evicted, site data is cleared or private browsing discards state despite user expectation.
-Control: durable-storage request, quota display, explicit warnings and encrypted export reminders after material changes.
-Residual risk: browser storage is never represented as guaranteed backup.
-Verification test: storage capability test, eviction warning copy review and restore rehearsal journey.
+Attacker: offline attacker or recipient of a copied `.cirn` package.
+Asset: exported incident data.
+Boundary: user-managed file storage and passphrase sharing.
+Abuse path: weak passphrase, phishing, endpoint malware or uncontrolled package distribution exposes incident data.
+Control: PBKDF2-SHA-256 key wrapping, AES-GCM encryption, bounded parsing, redaction profiles and wrong-passphrase/tamper tests.
+Residual risk: endpoint compromise or passphrase disclosure defeats package encryption. CIRN cannot control where users store exported files.
+Verification: export container tests for wrong passphrase, tampering, path traversal, size and entry-count abuse.
 
-## T07 stolen export package
+## T07 incorrect regulatory or methodology output
 
-Attacker: person who obtains an exported incident package.
-Asset: confidentiality of the portable case copy.
-Boundary: export file after it leaves browser storage.
-Abuse path: attacker attempts offline passphrase guessing or uses a weak/shared passphrase.
-Control: separate export passphrase or high-entropy one-time key, versioned KDF parameters and encrypted package.
-Residual risk: endpoint malware or passphrase disclosure can defeat package encryption.
-Verification test: wrong-passphrase failure, KDF parameter test and no vault-passphrase reuse assertion.
-## T08 optional server cross-tenant access
+Attacker: misuse, stale pack, incorrect fact entry or overreliance on generated guidance.
+Asset: response decisions and regulatory compliance.
+Boundary: deterministic rules, assessor-owned applicability answers and legal pack versioning.
+Abuse path: incomplete facts or unverified legal mappings are treated as binding conclusions.
+Control: three-valued facts, provenance, unresolved mappings, explicit uncertainty, source mapping and human-review wording.
+Residual risk: qualified legal and organizational review remains mandatory.
+Verification: rules/legal engine fixtures, pack coverage verification and unresolved mapping checks.
 
-Attacker: authenticated user or compromised tenant account in shared mode.
-Asset: shared case confidentiality, integrity and authorization.
-Boundary: server API, database tenant boundary and object permissions.
-Abuse path: user manipulates case ID, tenant context or sync cursor to read or append outside scope.
-Control: server-side authentication, per-tenant/case authorization, parameterized SQL and audit logging.
-Residual risk: server administrators and database backups require organizational controls outside the browser app.
-Verification test: authorization denial, prepared-query and cross-tenant integration tests.
+## T08 optional collaboration service abuse
 
-## T09 optional account takeover
+Attacker: unauthorized network client, confused deputy or tenant outsider.
+Asset: shared case events and server database.
+Boundary: Apache origin gate, PHP API, MySQL records and future identity integration.
+Abuse path: direct origin access, secret disclosure, replay, revision conflict or unauthorized case access.
+Control: `X-Origin-Secret` gate on API/PHP paths, optional PHP-side secret enforcement, UUID validation, parameterized queries, tenant/case authorization tables, idempotency and revision checks.
+Residual risk: origin secret is not per-user authentication. The service uses a configured service identity until an identity provider/reverse proxy is verified. The service is not runtime-release-cleared.
+Verification: PHP syntax checks and zero-dependency health smoke tests; MySQL integration remains a release-blocking residual.
 
-Attacker: credential thief or session hijacker in shared mode.
-Asset: shared workspace actions and case metadata.
-Boundary: authentication/session boundary and server account recovery.
-Abuse path: attacker uses stolen credentials or cookies to append events or inspect accessible cases.
-Control: secure cookies/TLS, rate limiting, server-side permissions, audit events and organizational MFA policy.
-Residual risk: CIRN baseline does not implement local accounts; shared identity strength is deployment-specific.
-Verification test: session configuration review, rate-limit tests and unauthorized-append fixtures.
+## T09 destructive operation or session loss confusion
 
-## T10 sync conflict and rollback
+Attacker: hurried responder or unauthorized local user.
+Asset: availability and integrity of incident records.
+Boundary: tab closure, browser cleanup, explicit erasure, export overwrite and device power loss.
+Abuse path: user assumes browser-session data is durable or mistakes export/report files for live synchronized records.
+Control: prominent session-only notice, session erase action, export prompts and report wording.
+Residual risk: browser or operating-system failure can destroy the only session copy before export.
+Verification: start/case copy review and reload persistence e2e within the same tab.
 
-Attacker: offline users, malicious client or failing network.
-Asset: revision integrity, awareness times, legal outcomes and custody history.
-Boundary: client outbox, server revision boundary and merge review workflow.
-Abuse path: last-write-wins overwrites awareness, legal, custody or approval facts; duplicate retry creates false events.
-Control: event IDs, expected revisions, idempotency keys, conflict detection and explicit client resolution.
-Residual risk: server cannot attest to pre-receipt local event time; local and received times remain separate.
-Verification test: duplicate idempotency, simultaneous edit, offline retry and legal-time conflict tests.
-
-## T11 incorrect device or imported clock
+## T10 incorrect device or imported time
 
 Attacker: misconfigured device, attacker or honest user entering wrong time.
 Asset: legal deadlines, incident chronology and evidence timing.
@@ -120,34 +104,14 @@ Boundary: wall clock, timezone parsing, import provenance and calculation engine
 Abuse path: wrong zone, reversed chronology, DST/month arithmetic error or backward clock changes deadlines.
 Control: UTC instant storage, original input/zone retention, revisioned anchors, drift warning and conservative uncertainty display.
 Residual risk: offline time is not independently certified and legal calendars require review.
-Verification test: DST, month-end, leap-year, reversed timestamp, ranged awareness and drift fixtures.
+Verification: DST, month-end, leap-year, reversed timestamp, ranged awareness and drift fixtures.
 
-## T12 destructive local operation confusion
-
-Attacker: hurried responder or unauthorized local user.
-Asset: availability and integrity of local incident records.
-Boundary: browser UI for deletion, archive, export overwrite or vault reset.
-Abuse path: user mistakes archive/delete/export actions or misunderstands memory-only volatility.
-Control: explicit mode labels, destructive confirmation, archive-not-delete semantics and recovery/export prompts.
-Residual risk: a person controlling the browser can still deliberately destroy local data.
-Verification test: keyboard-accessible confirmation tests and copy review for irreversible actions.
-
-## T13 misleading evidence assurance
-
-Attacker: responder relying on metadata or hash fields beyond their meaning.
-Asset: investigation decisions and legal/evidential claims.
-Boundary: metadata-only reference boundary and local hash-chain interpretation.
-Abuse path: user treats a URL as preservation, a hash as truth/lawful collection or a local chain as immutable proof.
-Control: explicit preservation states, integrity limitation text, custody provenance and external verification fields.
-Residual risk: product cannot guarantee admissibility, repository retention or external artifact integrity.
-Verification test: UI copy test, NOT_COMPUTED digest invariant and custody register fixture.
-
-## T14 accidental sensitive exposure in shell or telemetry
+## T11 sensitive exposure through shell or telemetry
 
 Attacker: implementer, browser feature or future integration.
 Asset: incident confidentiality and privacy.
 Boundary: page title, URL, notifications, analytics, logs and suite handoffs.
 Abuse path: sensitive incident title/content leaks into navigation metadata, query strings or telemetry endpoints.
 Control: no analytics, generic page title, hash routing without incident content, minimized logs and explicit handoff fields.
-Residual risk: user-controlled screenshots, clipboard and browser sync remain outside application control.
-Verification test: generated-file scan, route/title inspection and no-external-runtime-URL gate.
+Residual risk: user-controlled screenshots, clipboard, operating-system backups and browser sync remain outside application control.
+Verification: generated-file scan, route/title inspection and no-external-runtime-URL gate.

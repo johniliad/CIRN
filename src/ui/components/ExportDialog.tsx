@@ -2,17 +2,13 @@ import { useState } from 'react';
 import { exportCase, inspectImport } from '@/export/container';
 import { summarizeExportFields } from '@/export/redaction';
 import { loadLocalCase } from '@/storage/cases';
-import { unlockedKey } from '@/storage/vault';
 
 export function ExportDialog({ caseId }: { caseId: string }): React.JSX.Element {
   const [passphrase, setPassphrase] = useState('');
   const [profile, setProfile] = useState<'FULL' | 'EXECUTIVE' | 'REDACTED'>('REDACTED');
   const [message, setMessage] = useState('');
   async function download(): Promise<void> {
-    const vaultId = localStorage.getItem('cirn.currentVault') ?? '';
-    const key = unlockedKey(vaultId);
-    if (!key) { setMessage('Vault locked. Unlock before export.'); return; }
-    const snapshot = await loadLocalCase(caseId, key);
+    const snapshot = await loadLocalCase(caseId);
     const blob = await exportCase(snapshot, { profile, passphrase });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

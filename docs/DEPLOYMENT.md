@@ -1,121 +1,125 @@
 # CIRN deployment guide
 
-This guide is the deployment-control baseline for reviewing CIRN before operational use.
-It is not a claim that the current milestone is production-ready.
-Organization-specific legal, evidence, retention, contact, browser and backup choices remain mandatory deployment decisions.
+This guide is the deployment-control baseline for reviewing CIRN before operational use. It is not legal advice and not a claim that every release gate is closed.
+
+## Current data-retention model
+
+CIRN now uses a **session-only** live-case store:
+
+- Case data is plaintext browser-session state, not an encrypted local vault.
+- Data is not stored in IndexedDB or sent to the optional server by the client.
+- Data normally survives a page reload in the same browser tab.
+- Closing the tab/browser ends access to the data; browser session-restore behavior is outside CIRN control.
+- New tabs cannot open an existing session incident because browser session state is tab-scoped.
+- Operators must create an encrypted `.cirn` export or copy records to an approved system before ending the session if retention is required.
+- The optional PHP/MySQL service inherently retains data beyond a browser session. Do not enable or use it where the session-only requirement is strict; treat it as a separate controlled integration requiring its own approval.
 
 ## HTTPS origin and hosting
 
 - Serve CIRN from a dedicated HTTPS origin controlled by the deploying organization or trusted suite operator.
 - Use a subpath only through an explicit `CIRN_BASE_PATH` build setting; hash routing avoids mandatory rewrite rules.
-- Do not host live incident use on a shared demonstration origin without a sensitivity and device-policy review.
 - Set a strict Content Security Policy with no inline scripts, no third-party runtime origins and restrictive object/base/frame directives.
 - Use restrictive Permissions-Policy, frame protection, content-type and referrer controls appropriate to the hosting platform.
 - Do not place incident titles, sensitive identifiers, tokens or case content in URLs, page titles, access logs or analytics.
-- Disable analytics and external fonts, charts, geolocation, license checks and remote rule fetches in the critical path.
+- Disable analytics, external fonts, HTML optimization/injection and third-party runtime resources for the CIRN origin. Cloudflare-style HTML rewriting can alter the entrypoint before service-worker installation.
 
 ## Browser support and device policy
 
-- Use a current browser with Web Crypto, IndexedDB, service workers, secure random UUIDs and modern JavaScript support.
-- The organization must approve device patching, browser extensions, screen locking, backup handling and incident-response access.
-- Private browsing, kiosk deletion policies or aggressive cleanup tools may erase local records and must be identified before use.
-- Encryption at rest does not protect data while the vault is unlocked in a compromised browser.
-- Browser sync, screenshots, clipboard content and operating-system backups are outside CIRN control and require policy decisions.
-- A public demonstration must default to synthetic data and must not reuse live incident passphrases or exports.
+- Use a current browser with Web Crypto, `sessionStorage`, service workers, Cache Storage, secure random UUIDs and modern JavaScript support.
+- The organization must approve device patching, browser extensions, screen locking, screenshots, clipboard use, backup handling and incident-response access.
+- Private browsing, kiosk deletion policies, browser crash behavior or aggressive cleanup tools may erase session records and must be identified before use.
+- Plaintext session state is not protected against a compromised browser or device.
+- A public demonstration must use synthetic/training data only.
 
-## First offline download
+## Build
 
-- First use requires connectivity long enough to download and validate the application shell and bundled methodology packs.
-- The offline-ready state appears only after manifest validation, service-worker activation/control, synthetic offline lookup and storage capability checks.
-- A first visit interrupted before that gate remains incomplete and must retry; it must not display an offline-ready claim.
-- Subsequent startup uses the last complete compatible cache while updates are downloaded into a separate staging cache.
-- A user-visible update preview or safe restart activates a validated update; incompatible schema migration is not activated mid-incident.
-- The previous complete release remains available until the new release has passed validation.
+Use Node 22 and npm 10+:
 
-## Lost passphrase and access expectations
+```bash
+npm ci
+npm run build
+```
 
-- CIRN does not promise recovery of a forgotten local vault passphrase.
-- The passphrase unlocks a local vault; it is not an authenticated corporate identity or multiuser authorization model.
-- Organizations must plan custodianship, responder continuity and export restore ownership before relying on local-only operation.
-- Memory-only emergency workspaces are volatile and must be visibly labeled until an encrypted export is created.
-- Autolock reduces casual access but does not stop a determined attacker controlling the unlocked browser.
+The static output is written to `dist/`. Upload the **contents** of `dist/`, not the `dist` directory itself.
 
-## Exports, backups and restore rehearsal
+For a stronger verification pass:
 
-- Live incident exports are encrypted by default using a separate package passphrase or one-time high-entropy key.
-- An exported human-readable report is not a restore-capable incident backup.
+```bash
+npm run release:check
+```
+
+## Static hosting layout
+
+The web root should contain at least:
+
+```text
+index.html
+splash.html
+assets/
+icons/
+manifest.webmanifest
+offline-manifest.json
+registerSW.js
+sw.js
+workbox-*.js
+```
+
+The application entry route is:
+
+```text
+/index.html#/start
+```
+
+`#/start` is a client-side hash route, not a physical server directory.
+
+## Offline behavior
+
+- First use requires connectivity long enough to install the service worker and download controlled offline assets.
+- The offline-ready state appears only after manifest validation and cache verification.
+- Controlled asset digests are verified. The HTML entrypoint is intentionally handled by the service worker rather than the custom byte-verified asset list because hosting/CDN platforms may inject content into HTML responses.
+- A first visit interrupted before completion must not display an offline-ready claim.
+- Where possible, disable CDN HTML rewriting/optimization for the CIRN origin to reduce integrity and availability risk.
+- Verify offline operation after deployment by reloading in browser offline mode.
+
+## Exports and retention
+
+- `.cirn` exports are encrypted packages protected by an operator-selected export passphrase.
+- An exported report is not a restore-capable incident backup.
 - The organization chooses storage location, access control, retention and restore-test cadence for `.cirn` packages.
-- Restore testing must validate package structure and decryption in a staging path without overwriting the live vault.
-- Material incident changes should trigger an encrypted checkpoint export according to the organization procedure.
+- Exported files persist beyond the browser session and are outside CIRN's session-only storage boundary.
 - Redacted exports preserve provenance and must be previewed before distribution.
 
-## Browser storage eviction and quota
+## Optional PHP/MySQL API
 
-- CIRN requests durable storage where supported but displays denial or unsupported status honestly.
-- Browser quota pressure, site-data deletion, device cleanup and private browsing can destroy local records.
-- Storage status must be visible in settings with a clear warning that local browser storage is not a guaranteed backup.
-- Evidence originals belong in approved repositories; CIRN metadata references are not preservation by themselves.
-- Evidence repository permissions, retention, legal holds and backup controls remain outside the baseline application.
+The static client does not require the optional API. If it is deployed, it must be treated as a separate persistent-data system.
 
-## Source and methodology updates
+Upload additionally:
 
-- Application binaries, operational content, legal packs and organization policy are independently versioned.
-- If signing infrastructure is unavailable, external pack updates are disabled and packs ship only through reviewed application releases.
-- Pack activation requires schema validation, digest/signature verification where enabled, source mapping validation and human review.
-- Existing cases retain their original methodology version until a reviewed upgrade shows changed recommendations and clock effects.
-- Superseded legal profiles produce warnings; they never silently rewrite prior deadlines or decisions.
+```text
+server-optional/public/index.php  -> web root index.php
+server-optional/public/.htaccess  -> web root .htaccess
+server-optional/src/              -> web root src/
+```
 
-## Optional server opt-in
+Before enabling it:
 
-- The PHP/MySQL collaboration service is independent and is enabled only after all local release gates pass.
-- Local creation, triage, recommendations, evidence metadata, clocks, reports and export must continue when the server is unavailable.
-- A local case is promoted to shared mode only by explicit user action; no silent upload occurs.
-- Server deployment requires TLS, an origin-secret gate, tenant/case authorization, secure cookies or token controls where user identity is added, rate limiting, backups and audit review.
-- `server-optional/public/.htaccess` denies API and PHP front-controller requests unless `X-Origin-Secret` matches the configured secret. Static client files remain publicly loadable when both are deployed in the same document root. Replace the `XXXXX` placeholder with a long random value and send that value only from the trusted reverse proxy or client gateway. The origin secret is not per-user authentication.
-- The current PHP service authorizes operations through the configured `CIRN_SERVICE_USER_ID` service identity. Do not expose the service as a multiuser product until real per-user authentication is added and verified.
-- Server access logs must not contain incident data or hashed personal identifiers treated as pseudonymous-safe by default.
-- The server cannot honestly attest to local event times before receipt; local and received times remain separate.
+1. Replace the `XXXXX` origin-secret placeholder in `.htaccess` with a long random secret after upload; do not commit real secrets.
+2. Configure `CIRN_MYSQL_DSN`, `CIRN_MYSQL_USER` and `CIRN_MYSQL_PASSWORD` as real environment values where hosting supports them. Do not paste passwords into PHP source.
+3. Import `server-optional/migrations/001_initial.sql` into MySQL.
+4. Confirm a request without the secret returns 403.
+5. Confirm health with the secret:
 
-## Optional server shared-hosting layout
+```bash
+curl -H "X-Origin-Secret: YOUR_LONG_RANDOM_SECRET" https://HOST/api/v1/health
+```
 
-The optional API front controller is zero-dependency PHP and does not require Composer, Slim or a `vendor/` directory. For simple Apache/PHP shared hosting, copy these into the site document root:
+The origin secret is an origin gate, not per-user authentication. Production use still requires a correctly configured authenticated TLS reverse proxy or identity-aware gateway, rate limiting, backups, audit review and MySQL runtime verification.
 
-- `server-optional/public/index.php`
-- `server-optional/public/.htaccess`
-- the complete `server-optional/src/` directory
+## Required pre-release checks
 
-The resulting document root should contain `index.php`, `.htaccess` and `src/` alongside the static client files copied from `dist/` (`index.html`, `assets/`, `sw.js` and related files). `index.html` and `index.php` can coexist; Apache normally serves `index.html` for `/`, while `/api/` requests are rewritten to `index.php`. Alternatively, keep `src/` outside the web root and set `CIRN_SERVER_ROOT` to the parent server-optional directory. Configure `CIRN_MYSQL_DSN`, `CIRN_MYSQL_USER`, `CIRN_MYSQL_PASSWORD`, optionally `CIRN_SERVICE_USER_ID`, and replace the `.htaccess` `XXXXX` origin-secret placeholder before use. Verify `/api/v1/health` before enabling sync.
-
-## Production legal and organizational configuration
-
-- Validate entity/sector applicability, competent authorities, reporting channels and current forms before real use.
-- Configure severity policy, authority limits, evidence repositories, retention schedules, holiday calendars and official contacts.
-- Review licensed standards mappings before enabling any clause-level ISO claim.
-- Incomplete legal mappings remain visible as assessment worksheets rather than definitive compliance results.
-- Document unresolved requirements by exact specification section before any operational release.
-
-## Deployment verification checklist
-
-- Confirm the exact release digest, dependency lockfile and methodology pack digests before publication.
-- Inspect generated static files for external runtime URLs and embedded plaintext incident fixtures.
-- Verify HTTPS, CSP, permissions policy, frame controls, content-type protection and referrer behavior using deployment tests.
-- Complete a first-download offline rehearsal, close network access, reload, create synthetic records and export them.
-- Verify that blocked `/api/` traffic does not prevent local case work after the offline-ready gate.
-- Test browser storage denial and quota-warning paths using supported browser tooling.
-- Test forgotten-passphrase behavior and confirm that no recovery backdoor is implied.
-- Run an import restore test in a staging vault and record the reviewer, date and result.
-- Exercise keyboard-only and screen-reader journeys for start, dashboard, actions, legal, evidence and export.
-- Record all exceptions, affected users and rollback instructions in the release approval.
-
-## Operational continuity expectations
-
-- Maintain an offline printable contact sheet with minimum necessary personal data.
-- Keep trusted out-of-band coordination routes independent of potentially compromised email or chat.
-- Define who can authorize emergency deviations, evidence tradeoffs, service reconnection and closure exceptions.
-- Preserve original awareness and submission evidence even when later assessments correct earlier assumptions.
-- Treat browser reminders as local conveniences, not guaranteed closed-browser notifications.
-- Rehearse handover, export restore, offline startup and evidence-repository access before dependence during a crisis.
-
-## Release-control statement
-
-A deployment may proceed only when the accountable reviewer accepts the residual risks in `THREAT_MODEL.md`, validates the organization choices in this guide and confirms that unverified legal content remains labeled `ASSESSMENT_REQUIRED`.
+- Run the complete release gate and inspect `docs/RELEASE_GATES.md`.
+- Perform manual keyboard and screen-reader validation.
+- Rehearse session loss, reload, export and offline operation.
+- Verify browser session-restore/private-window behavior against organizational expectations.
+- Review legal packs and reporting workflows with qualified legal counsel.
+- Decide explicitly whether the optional persistent API is prohibited, disabled, or separately approved.

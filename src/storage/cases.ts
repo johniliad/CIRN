@@ -1,14 +1,10 @@
 import { SCHEMA_VERSION } from '@/app/constants';
 import { CirnError } from '@/app/errors';
 import { newId } from '@/app/ids';
-import { canonicalJson, hashJournalEvent } from '@/crypto/hash';
-import { utf8, utf8Decode } from '@/crypto/bytes';
-import { decryptRecord, encryptRecord } from '@/crypto/records';
+import { hashJournalEvent } from '@/crypto/hash';
 import { applyCaseEvent } from '@/domain/journal';
 import type { Actor, CaseJournalEvent, CaseSnapshot, IncidentCase, TimestampFact } from '@/domain/types';
 import { PHASES } from '@/domain/enums';
-import { openCirnDb } from '@/storage/db';
-import { vaultIdForKey } from '@/storage/vault';
 
 export interface NewCaseInput {
   readonly title: string;
@@ -19,6 +15,53 @@ export interface NewCaseInput {
   readonly organizationId?: string | null;
   readonly packId?: string;
   readonly packVersion?: string;
+}
+
+interface StoredSessionCase {
+  readonly snapshot: CaseSnapshot;
+  readonly events: readonly CaseJournalEvent[];
+}
+
+type SessionCaseStore = Record<string, StoredSessionCase>;
+
+const STORAGE_KEY = 'cirn.sessionCases.v1';
+const fallbackStore = new Map<string, StoredSessionCase>();
+
+function clone<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
+function browserStore(): Storage | null {
+  try {
+    return typeof sessionStorage === 'undefined' ? null : sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+function readStore(): SessionCaseStore {
+  const storage = browserStore();
+  if (!storage) return Object.fromEntries(fallbackStore);
+  try {
+    const value = JSON.parse(storage.getItem(STORAGE_KEY) ?? '{}') as SessionCaseStore;
+    return value && typeof value === 'object' ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeStore(store: SessionCaseStore): void {
+  const storage = browserStore();
+  if (!storage) {
+    fallbackStore.clear();
+    for (const [caseId, record] of Object.entries(store)) fallbackStore.set(caseId, record);
+    return;
+  }
+  try {
+    storage.setItem(STORAGE_KEY, JSON.stringify(store));
+  } catch (error) {
+    throw new CirnError('STORAGE_UNAVAILABLE', undefined, { cause: error });
+  }
 }
 
 export function buildInitialCase(input: NewCaseInput, caseId = newId()): CaseSnapshot {
@@ -53,16 +96,14 @@ export function buildInitialCase(input: NewCaseInput, caseId = newId()): CaseSna
   return { schemaVersion: SCHEMA_VERSION, incident, actors: [actor], timestampFacts: [{ ...input.observedTimestampFact, caseId }], facts: [], serviceTracks: [], decisions: [], evidence: [], custodyEvents: [], legalHolds: [], communications: [], correctiveActions: [], actionInstances: [], assessments: [], entityContexts: [], legalProfiles: [], submissions: [] };
 }
 
-async function encodeAndEncrypt(key: CryptoKey, caseId: string, kind: string, snapshot: CaseSnapshot) {
-  const vaultId = vaultIdForKey(key);
-  if (!vaultId) throw new CirnError('VAULT_LOCKED');
-  return encryptRecord(key, vaultId, `case:${caseId}:${kind}`, SCHEMA_VERSION, utf8(canonicalJson(snapshot)));
-}
-
 async function creationEvent(snapshot: CaseSnapshot): Promise<CaseJournalEvent> {
   const provisional: CaseJournalEvent = {
-    ...snapshot.incident,
     id: newId(),
+    schemaVersion: snapshot.incident.schemaVersion,
+    createdAt: snapshot.incident.createdAt,
+    updatedAt: snapshot.incident.updatedAt,
+    caseMode: snapshot.incident.caseMode,
+    provenance: snapshot.incident.provenance,
     caseId: snapshot.incident.id,
     sequence: 0,
     previousEventId: null,
@@ -78,66 +119,54 @@ async function creationEvent(snapshot: CaseSnapshot): Promise<CaseJournalEvent> 
   return { ...provisional, hash: await hashJournalEvent(provisional.previousHash, provisional) };
 }
 
-export async function createLocalCase(input: NewCaseInput, key: CryptoKey): Promise<CaseSnapshot> {
+function storedCase(caseId: string): StoredSessionCase {
+  const record = readStore()[caseId];
+  if (!record) throw new CirnError('CASE_NOT_FOUND');
+  return clone(record);
+}
+
+export async function createLocalCase(input: NewCaseInput): Promise<CaseSnapshot> {
   const snapshot = buildInitialCase(input);
   const event = await creationEvent(snapshot);
-  const db = await openCirnDb();
-  const record = await encodeAndEncrypt(key, snapshot.incident.id, 'snapshot', snapshot);
-  const eventRecord = await encodeAndEncrypt(key, snapshot.incident.id, `event:${event.sequence}`, event as unknown as CaseSnapshot);
-  await db.transaction('rw', db.records, async () => {
-    await db.records.add(record);
-    await db.records.add(eventRecord);
-  });
-  return snapshot;
+  const store = readStore();
+  store[snapshot.incident.id] = { snapshot, events: [event] };
+  writeStore(store);
+  return clone(snapshot);
 }
 
-async function readRecord(db: Awaited<ReturnType<typeof openCirnDb>>, key: CryptoKey, id: string): Promise<unknown> {
-  const record = await db.records.get(id);
-  if (!record) throw new CirnError('CASE_NOT_FOUND');
-  return JSON.parse(utf8Decode(await decryptRecord(key, record))) as unknown;
-}
-
-export async function appendLocalEvent(caseId: string, event: CaseJournalEvent, expectedRevision: number, key: CryptoKey): Promise<CaseSnapshot> {
-  const db = await openCirnDb();
-  const current = await readRecord(db, key, `case:${caseId}:snapshot`) as CaseSnapshot;
+export async function appendLocalEvent(caseId: string, event: CaseJournalEvent, expectedRevision: number): Promise<CaseSnapshot> {
+  const record = storedCase(caseId);
+  const current = record.snapshot;
+  const events = [...record.events];
   if (current.incident.revision !== expectedRevision) throw new CirnError('REVISION_CONFLICT');
-  const recordIds: string[] = [];
-  const prefix = `case:${caseId}:event:`;
-  await db.records.where('id').startsWith(prefix).each((record) => recordIds.push(record.id));
-  const sequences = recordIds.map((id) => Number(id.slice(prefix.length))).sort((a, b) => a - b);
-  if (event.sequence !== sequences.length) throw new CirnError('REVISION_CONFLICT');
-  const last = sequences.length ? await readRecord(db, key, `${prefix}${sequences.at(-1)}`) as CaseJournalEvent : null;
+  if (event.sequence !== events.length) throw new CirnError('REVISION_CONFLICT');
+  const last = events.at(-1) ?? null;
   if (event.previousEventId !== (last?.id ?? null) || event.previousHash !== (last?.hash ?? 'GENESIS')) throw new CirnError('REVISION_CONFLICT');
   if (await hashJournalEvent(event.previousHash, event) !== event.hash) throw new CirnError('VALIDATION_FAILED');
   const next = applyCaseEvent(current, event);
-  const snapshotRecord = await encodeAndEncrypt(key, caseId, 'snapshot', next);
-  const eventRecord = await encodeAndEncrypt(key, caseId, `event:${event.sequence}`, event as unknown as CaseSnapshot);
-  await db.transaction('rw', db.records, async () => {
-    await db.records.put(snapshotRecord);
-    await db.records.add(eventRecord);
-  });
-  return next;
+  const store = readStore();
+  store[caseId] = { snapshot: next, events: [...events, event] };
+  writeStore(store);
+  return clone(next);
 }
 
-export async function loadLocalCase(caseId: string, key: CryptoKey): Promise<CaseSnapshot> {
-  return readRecord(await openCirnDb(), key, `case:${caseId}:snapshot`) as Promise<CaseSnapshot>;
+export async function loadLocalCase(caseId: string): Promise<CaseSnapshot> {
+  return clone(storedCase(caseId).snapshot);
 }
 
-export async function loadLocalJournalEvents(caseId: string, key: CryptoKey): Promise<CaseJournalEvent[]> {
-  const db = await openCirnDb();
-  const prefix = `case:${caseId}:event:`;
-  const ids: string[] = [];
-  await db.records.where('id').startsWith(prefix).each((record) => ids.push(record.id));
-  const events = await Promise.all(ids.sort((a, b) => Number(a.slice(prefix.length)) - Number(b.slice(prefix.length))).map(async (id) => await readRecord(db, key, id) as CaseJournalEvent));
-  return events;
+export async function loadLocalJournalEvents(caseId: string): Promise<CaseJournalEvent[]> {
+  return clone(storedCase(caseId).events) as CaseJournalEvent[];
 }
 
-export async function listLocalCaseIds(key: CryptoKey): Promise<string[]> {
-  void key;
-  const db = await openCirnDb();
-  const ids: string[] = [];
-  await db.records.where('id').startsWith('case:').each((record) => {
-    if (record.id.endsWith(':snapshot')) ids.push(record.id.slice(5, -9));
-  });
-  return ids;
+export async function listLocalCaseIds(): Promise<string[]> {
+  return Object.keys(readStore()).sort();
+}
+
+export function clearSessionCases(): void {
+  fallbackStore.clear();
+  browserStore()?.removeItem(STORAGE_KEY);
+}
+
+export function sessionCaseCount(): number {
+  return Object.keys(readStore()).length;
 }

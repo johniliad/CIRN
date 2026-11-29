@@ -573,11 +573,11 @@
       ],
       "steps": [
         "Confirm scope, authority, dependencies and evidence constraints for: Prepare CIRN offline access and exports.",
-        "Perform the vendor-neutral response work needed to produce: Offline-ready check, vault unlock and backup-import rehearsal.",
-        "Record the result, actor, time, uncertainty and supporting references for: Offline-ready check, vault unlock and backup-import rehearsal."
+        "Perform the vendor-neutral response work needed to produce: Offline-ready check and encrypted backup-import rehearsal.",
+        "Record the result, actor, time, uncertainty and supporting references for: Offline-ready check and encrypted backup-import rehearsal."
       ],
       "completionChecks": [
-        "Offline-ready check, vault unlock and backup-import rehearsal"
+        "Offline-ready check and encrypted backup-import rehearsal"
       ],
       "evidenceKinds": [
         "STRUCTURED_ASSESSMENT"

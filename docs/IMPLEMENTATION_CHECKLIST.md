@@ -4,6 +4,8 @@ This checklist is the milestone contract derived from `requirements/CIRN_Coding_
 Each checkpoint requires user approval before the next checkpoint starts.
 A checked item means implemented and verified in this repository; it does not mean production legal review has occurred.
 
+Current product decision: the encrypted persistent-vault requirement from the original checkpoint 6 has been superseded by the user-approved session-only storage model. Case data is plaintext browser-session state and is not retained by CIRN beyond the tab session; encrypted export packages remain available as explicit user-managed files.
+
 ## Checkpoint 1 — repository, quality and content contracts
 
 - [x] Package manifest, exact dependency pins, lockfile generation and ordered `check` script.
@@ -47,10 +49,10 @@ A checked item means implemented and verified in this repository; it does not me
 - [x] Provisional, disputed, unadjusted and adjusted deadline displays in the engine/component; complete legal workflow forms remain unresolved in `docs/RELEASE_GATES.md`.
 - [x] Boundary fixtures and explicit `ASSESSMENT_REQUIRED` behavior.
 
-## Checkpoint 6 — encrypted vault, journal, evidence and exports
+## Checkpoint 6 — session storage, journal, evidence and exports
 
-- [x] Web Crypto vault key wrapping, per-record AES-GCM and passphrase change.
-- [x] IndexedDB schema, encrypted repositories, memory-only store and revision checks.
+- [x] Session-scoped browser case storage with reload-in-same-tab behavior, user-visible plaintext-session warning and explicit erase control.
+- [x] Export package key wrapping, package encryption and passphrase validation; persistent vault/IndexedDB storage removed.
 - [x] Hash-chained event journal and snapshot rebuild verification.
 - [x] Evidence metadata, custody, retention and legal hold logic.
 - [x] Encrypted `.cirn` export/import validation, redaction and local reports; merge-review persistence remains unresolved in `docs/RELEASE_GATES.md`.
@@ -59,7 +61,7 @@ A checked item means implemented and verified in this repository; it does not me
 
 - [ ] Verified offline manifest, first-download gate, update staging and rollback.
 - [x] Case service, backend health probe and nonblocking local mode.
-- [x] Hash-routed operational screens for start, preparation, incident, phases, evidence, legal, review and settings.
+- [x] Hash-routed operational screens for start, preparation, guided incident workflow, detailed legal worksheet and settings.
 - [x] Accessible recommendation, phase, deadline, decision and export components.
 - [x] ILIADIS visual system, responsive layout and offline/security end-to-end journeys.
 

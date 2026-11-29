@@ -3,10 +3,10 @@ import { CirnError, toSafeError } from '@/app/errors';
 
 describe('toSafeError', () => {
   it('preserves safe CIRN error details', () => {
-    const error = new CirnError('VAULT_LOCKED');
+    const error = new CirnError('CASE_NOT_FOUND');
     expect(toSafeError(error)).toEqual({
-      code: 'VAULT_LOCKED',
-      userMessage: 'The local vault is locked. Unlock it to continue.'
+      code: 'CASE_NOT_FOUND',
+      userMessage: 'The requested incident case was not found.'
     });
   });
 

@@ -32,6 +32,7 @@ if (!existsSync(manifestPath)) {
 } else {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { assets: Array<{ url: string; sha256: string }> };
   if (!manifest.assets.length) failures.push('offline manifest contains no assets');
+  if (manifest.assets.some((asset) => asset.url === './index.html')) failures.push('offline manifest must not byte-verify index.html because hosting providers may transform HTML; the service worker manages the application shell');
   for (const asset of manifest.assets) {
     const name = asset.url.replace(/^\.\//u, '');
     const path = join(dist, name);

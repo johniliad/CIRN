@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router';
 import { newId } from '@/app/ids';
 import type { Actor, TimestampFact } from '@/domain/types';
 import { createLocalCase } from '@/storage/cases';
-import { createTrainingVault } from '@/storage/vault';
 import { TRAINING_FIXTURES } from '@/training/exercise';
 import { exerciseClock } from '@/training/session';
 
@@ -19,7 +18,6 @@ function trainingTimestamp(actorId: string, now: string): TimestampFact {
 export function TrainingPage(): React.JSX.Element {
   const navigate = useNavigate();
   const [fixtureId, setFixtureId] = useState(TRAINING_FIXTURES[0]?.id ?? 'RANSOMWARE_EXERCISE');
-  const [passphrase, setPassphrase] = useState('');
   const [message, setMessage] = useState('');
   const [, setClockVersion] = useState(0);
   const refreshClock = (): void => setClockVersion((version) => version + 1);
@@ -27,11 +25,9 @@ export function TrainingPage(): React.JSX.Element {
 
   async function createExercise(): Promise<void> {
     if (!fixture) return;
-    const vault = await createTrainingVault(passphrase);
-    localStorage.setItem('cirn.currentVault', vault.vaultId);
     const now = new Date().toISOString();
     const actor = trainingActor(now);
-    const snapshot = await createLocalCase({ title: fixture.title, shortObservation: fixture.initialObservation, reporterActor: actor, observedTimestampFact: trainingTimestamp(actor.id, now), nowUtc: now }, vault.key);
+    const snapshot = await createLocalCase({ title: fixture.title, shortObservation: fixture.initialObservation, reporterActor: actor, observedTimestampFact: trainingTimestamp(actor.id, now), nowUtc: now });
     navigate(`/case/${snapshot.incident.id}`);
   }
 
@@ -39,12 +35,11 @@ export function TrainingPage(): React.JSX.Element {
     <main className="cirn-main">
       <p className="training-banner">TRAINING — SYNTHETIC DATA</p>
       <h1>Offline incident exercises</h1>
-      <p className="cirn-lead">Training uses a separate vault namespace and synthetic fixtures. Training records cannot be treated as live incidents or actual regulator submissions.</p>
+      <p className="cirn-lead">Training uses synthetic fixtures in the same session-only workspace. Training records cannot be treated as live incidents or actual regulator submissions.</p>
       <section className="card">
         <h2>Create synthetic exercise</h2>
         <label>Fixture<select value={fixtureId} onChange={(event) => setFixtureId(event.target.value as typeof fixtureId)}>{TRAINING_FIXTURES.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
-        <label>Training vault passphrase<input type="password" minLength={12} value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
-        <button type="button" disabled={passphrase.length < 12} onClick={() => void createExercise().catch((error: Error) => setMessage(error.message))}>Create training case</button>
+        <button type="button" onClick={() => void createExercise().catch((error: Error) => setMessage(error.message))}>Create training case</button>
         <p role="status">{message}</p>
       </section>
       <section className="card">

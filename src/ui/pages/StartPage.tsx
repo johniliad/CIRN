@@ -1,15 +1,13 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { newId } from '@/app/ids';
-import { APP_NAME, INCIDENT_MODE_LABELS } from '@/app/constants';
+import { APP_NAME } from '@/app/constants';
 import type { Actor, TimestampFact } from '@/domain/types';
-import { importCase } from '@/export/container';
-import { memorySession } from '@/services/memorySession';
-import { createLocalCase, listLocalCaseIds } from '@/storage/cases';
-import { createVault, unlockVault } from '@/storage/vault';
+import { clearSessionCases, createLocalCase, listLocalCaseIds } from '@/storage/cases';
 
 function actor(now: string): Actor {
-  return { id: newId(), schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'LIVE', provenance: { recordedByActorId: newId(), attribution: 'SELF_ASSERTED', sourceSystem: 'CIRN_LOCAL', methodologyPackId: null, methodologyPackVersion: null, importedFromEventId: null }, displayName: 'Local incident commander', roles: ['INCIDENT_COMMANDER'], organizationId: null, contactReference: null, active: true };
+  const id = newId();
+  return { id, schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'LIVE', provenance: { recordedByActorId: id, attribution: 'SELF_ASSERTED', sourceSystem: 'CIRN_LOCAL', methodologyPackId: null, methodologyPackVersion: null, importedFromEventId: null }, displayName: 'Local incident commander', roles: ['INCIDENT_COMMANDER'], organizationId: null, contactReference: null, active: true };
 }
 
 function timestamp(actorId: string, now: string): TimestampFact {
@@ -18,65 +16,49 @@ function timestamp(actorId: string, now: string): TimestampFact {
 
 export function StartPage(): React.JSX.Element {
   const navigate = useNavigate();
-  const [passphrase, setPassphrase] = useState('');
-  const [vaultId, setVaultId] = useState(localStorage.getItem('cirn.currentVault') ?? '');
   const [title, setTitle] = useState('');
+  const [observation, setObservation] = useState('');
   const [message, setMessage] = useState('');
   const [caseIds, setCaseIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    void listLocalCaseIds().then(setCaseIds).catch(() => setCaseIds([]));
+  }, []);
+
   async function create(): Promise<void> {
-    const vault = await createVault(passphrase);
-    localStorage.setItem('cirn.currentVault', vault.vaultId);
     const now = new Date().toISOString();
     const reporter = actor(now);
-    const snapshot = await createLocalCase({ title, shortObservation: 'Initial observation entered at case creation.', reporterActor: reporter, observedTimestampFact: timestamp(reporter.id, now), nowUtc: now }, vault.key);
+    const snapshot = await createLocalCase({ title, shortObservation: observation, reporterActor: reporter, observedTimestampFact: timestamp(reporter.id, now), nowUtc: now });
     navigate(`/case/${snapshot.incident.id}`);
   }
 
-  async function createMemoryOnly(): Promise<void> {
-    const now = new Date().toISOString();
-    const reporter = actor(now);
-    const snapshot = memorySession.create({ title: title || 'Memory-only emergency incident', shortObservation: 'Volatile emergency observation entered by operator.', reporterActor: reporter, observedTimestampFact: timestamp(reporter.id, now), nowUtc: now });
-    navigate(`/memory/${snapshot.incident.id}`);
+  function endSession(): void {
+    clearSessionCases();
+    setCaseIds([]);
+    setMessage('Session incident data erased from this browser tab.');
   }
 
-  async function unlock(): Promise<void> {
-    const key = await unlockVault(vaultId, passphrase);
-    localStorage.setItem('cirn.currentVault', vaultId);
-    const ids = await listLocalCaseIds(key);
-    setCaseIds(ids);
-    setMessage(ids.length ? 'Vault unlocked. Select an existing incident or create another case.' : 'Vault unlocked. No local incident found in this browser.');
-  }
   return (
     <main className="cirn-main" aria-labelledby="start-title">
-      <p className="cirn-eyebrow">Local-first incident response</p>
+      <p className="cirn-eyebrow">Session-only incident response</p>
       <h1 id="start-title">{APP_NAME}</h1>
-      <p className="cirn-lead">Offline-capable deterministic incident navigation. Shared services are optional and never required to start a local incident.</p>
+      <p className="cirn-lead">A guided, local incident-response workspace based on NIST SP 800-61r3 and established incident-management practice. Case data is kept only in this browser tab session.</p>
       <div className="two-column">
         <section className="card">
-          <h2>Create encrypted vault and incident</h2>
-          <label>Incident title<input value={title} onChange={(event) => setTitle(event.target.value)} required /></label>
-          <label>Vault passphrase<input type="password" minLength={12} value={passphrase} onChange={(event) => setPassphrase(event.target.value)} required /></label>
-          <button type="button" disabled={!title || passphrase.length < 12} onClick={() => void create().catch((error: Error) => setMessage(error.message))}>Create local case</button>
+          <h2>Start an incident</h2>
+          <label>Incident title<input data-testid="incident-title" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Example: ransomware on finance workstation" required /></label>
+          <label>What was observed?<textarea data-testid="incident-observation" value={observation} onChange={(event) => setObservation(event.target.value)} placeholder="What happened, when it was noticed, and what is currently known" required /></label>
+          <button type="button" disabled={!title.trim() || !observation.trim()} onClick={() => void create().catch((error: Error) => setMessage(error.message))}>Start guided response</button>
         </section>
         <section className="card">
-          <h2>Unlock existing vault</h2>
-          <label>Vault identifier<input value={vaultId} onChange={(event) => setVaultId(event.target.value)} /></label>
-          <label>Passphrase<input type="password" minLength={12} value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
-          <button type="button" onClick={() => void unlock().catch(() => setMessage('The passphrase did not unlock this vault.'))}>Unlock</button>
-          {caseIds.map((caseId) => <button type="button" key={caseId} onClick={() => navigate(`/case/${caseId}`)}>Open saved incident</button>)}
-          <button type="button" onClick={createMemoryOnly}>Start memory-only emergency case</button>
-          <p className="warning">{INCIDENT_MODE_LABELS.MEMORY_ONLY}: memory-only use is volatile and must be explicitly selected for each session.</p>
+          <h2>This session</h2>
+          <p><strong>Session-only:</strong> incident data remains available as plaintext browser-session state while this browser tab session is active. Closing the tab or browser discards it. Do not use this workspace as long-term incident records storage.</p>
+          {caseIds.length ? <p>{caseIds.length} incident{caseIds.length === 1 ? '' : 's'} currently in this session.</p> : <p>No incident is currently stored in this session.</p>}
+          {caseIds.map((caseId) => <button type="button" key={caseId} onClick={() => navigate(`/case/${caseId}`)}>Resume session incident</button>)}
+          {caseIds.length ? <button type="button" onClick={endSession}>Erase session data now</button> : null}
+          <p><Link to="/training">Open isolated training mode</Link> — synthetic data only.</p>
         </section>
       </div>
-      <section className="card">
-        <h2>Import encrypted incident package</h2>
-        <p><a href="#/training">Open isolated training mode</a> — synthetic data only.</p>
-        <label>Package passphrase<input type="password" minLength={12} value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
-        <input type="file" accept=".cirn" onChange={(event) => void event.target.files?.[0]?.arrayBuffer().then(async (buffer) => {
-          const snapshot = await importCase(new Uint8Array(buffer), passphrase, 'NEW_COPY');
-          setMessage(`Package verified for incident ${snapshot.incident.title}. Import merge review is required before persistence.`);
-        }).catch(() => setMessage('The selected incident package is invalid or unsupported.'))} />
-      </section>
       <p role="status">{message}</p>
     </main>
   );

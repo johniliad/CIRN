@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import manifest from '../src/packs/manifest.json' with { type: 'json' };
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
-const include = new Set(['index.html', 'manifest.webmanifest', 'registerSW.js', 'sw.js', 'icons/icon.svg']);
+const include = new Set(['manifest.webmanifest', 'registerSW.js', 'sw.js', 'icons/icon.svg']);
 
 function walk(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {

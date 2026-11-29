@@ -1,7 +1,5 @@
-import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { renderMarkdownReport } from '@/reports/render';
-import { createTrainingVault, listVaults } from '@/storage/vault';
 import { assertNoLiveTrainingMerge, ExerciseClock, TRAINING_FIXTURES, watermarkTrainingReport } from '@/training/exercise';
 import { makeSnapshot } from '../domain/fixtures';
 
@@ -33,9 +31,4 @@ describe('training isolation and exercise clock', () => {
     expect(Date.parse(clock.now())).toBeGreaterThanOrEqual(Date.parse('2026-01-01T00:30:00.000Z'));
   });
 
-  it('creates vaults in the separate training namespace', async () => {
-    const { vaultId } = await createTrainingVault('correct horse battery staple');
-    const vault = (await listVaults()).find((candidate) => candidate.id === vaultId);
-    expect(vault?.namespace).toBe('TRAINING');
-  }, 20_000);
 });
