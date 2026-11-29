@@ -82,7 +82,7 @@ const BASELINE: readonly [string, string][] = [
   ['R-CLOSE-01', 'facts.closureRequested'],
   ['R-PIR-01', 'facts.operationalClosureRecorded'],
   ['R-HOLD-01', 'facts.activeHoldIntersectsEvidenceScope'],
-  ['R-OFF-01', 'facts.apiUnreachable'],
+  ['R-OFF-01', 'facts.sessionLossRisk'],
   ['R-CLOCK-01', 'facts.deadlineAnchorMissingOrDisputed'],
   ['R-UPDATE-01', 'facts.newMethodologyAvailable'],
 ];

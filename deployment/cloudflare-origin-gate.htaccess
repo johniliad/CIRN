@@ -1,0 +1,10 @@
+# CIRN static-site Cloudflare origin gate.
+# Copy this file to the CIRN document root as `.htaccess`.
+# Replace XXXXX after upload with the exact long random secret configured in
+# Cloudflare. Cloudflare must overwrite/set this header on every CIRN request,
+# including static assets and service-worker requests. This is an origin gate,
+# not per-user authentication.
+DirectoryIndex index.html
+RewriteEngine On
+RewriteCond %{HTTP:X-Origin-Secret} !^XXXXX$
+RewriteRule ^ - [F,L]

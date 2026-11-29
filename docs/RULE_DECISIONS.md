@@ -112,9 +112,9 @@ Sources and verification depth: CIRN_DESIGN, S33 topic. Fixture ID: `FX-R-HOLD-0
 
 ## R-OFF-01
 
-Predicate: `optional API health unavailable`.
-Action IDs / outputs: local-mode banner, preserve local writes, no login redirect.
-Unknown behavior: UNKNOWN: use functional local checks rather than navigator.onLine alone.
+Predicate: `session-loss risk requires an explicit export checkpoint`.
+Action IDs / outputs: prompt an encrypted export checkpoint before ending the browser session; no login redirect or automatic server write.
+Unknown behavior: UNKNOWN: ask the operator whether session continuity/evidence retention is at risk rather than inferring durability from network state.
 Sources and verification depth: S31/S32, CIRN_DESIGN. Fixture ID: `FX-R-OFF-01`.
 
 ## R-CLOCK-01

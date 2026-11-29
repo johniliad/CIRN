@@ -2,7 +2,7 @@
 
 Assurance posture: client-first guided incident-response software using session-only browser case storage. CIRN is not a long-term incident records system. Live case data entered in the browser is plaintext in the current tab's session state, is not encrypted at rest, survives a reload only within that same tab session, and is discarded when the browser tab session ends. Operators must use encrypted export or an approved external records system before ending the session if retention is required.
 
-Scope: browser application shell, session case state, methodology and legal packs, service-worker cache, encrypted `.cirn` export packages, optional collaboration API source, external evidence repositories and authority portals.
+Scope: browser application shell, session case state, methodology and legal packs, service-worker cache, encrypted `.cirn` export packages, static hosting/CDN layer, external evidence repositories and authority portals.
 
 Assets: incident facts, decisions, deadlines, evidence metadata, custody references, export passphrases, methodology integrity, responder trust and service availability.
 
@@ -20,10 +20,10 @@ Verification: session storage boundary tests, no IndexedDB/Dexie dependency and 
 
 Attacker: operator or future implementation mistake.
 Asset: confidentiality and data-minimization expectations.
-Boundary: browser storage APIs, export files and optional server integration.
-Abuse path: implementation silently writes case data to persistent local storage or remote service.
-Control: session-scoped case repository, no silent synchronization, explicit encrypted export as a separate user-managed artifact and e2e blocking of `/api/` traffic during local operation.
-Residual risk: exported files and the optional PHP/MySQL service inherently retain data after the session and must be governed separately.
+Boundary: browser storage APIs and export files.
+Abuse path: implementation silently writes case data to persistent local storage or a remote service.
+Control: session-scoped case repository, no server-synchronization implementation, explicit encrypted export as a separate user-managed artifact and e2e blocking of `/api/` traffic during local operation.
+Residual risk: exported files inherently retain data after the session and must be governed separately.
 Verification: offline e2e test, source inspection and release static checks.
 
 ## T03 malicious script or dependency execution
@@ -76,22 +76,22 @@ Control: three-valued facts, provenance, unresolved mappings, explicit uncertain
 Residual risk: qualified legal and organizational review remains mandatory.
 Verification: rules/legal engine fixtures, pack coverage verification and unresolved mapping checks.
 
-## T08 optional collaboration service abuse
+## T08 hosting origin exposure
 
-Attacker: unauthorized network client, confused deputy or tenant outsider.
-Asset: shared case events and server database.
-Boundary: Apache origin gate, PHP API, MySQL records and future identity integration.
-Abuse path: direct origin access, secret disclosure, replay, revision conflict or unauthorized case access.
-Control: `X-Origin-Secret` gate on API/PHP paths, optional PHP-side secret enforcement, UUID validation, parameterized queries, tenant/case authorization tables, idempotency and revision checks.
-Residual risk: origin secret is not per-user authentication. The service uses a configured service identity until an identity provider/reverse proxy is verified. The service is not runtime-release-cleared.
-Verification: PHP syntax checks and zero-dependency health smoke tests; MySQL integration remains a release-blocking residual.
+Attacker: unauthorized network client or scanner bypassing the Cloudflare/WAF route.
+Asset: static application availability, hosting attack surface and operational secrecy.
+Boundary: Apache document root, Cloudflare/WAF forwarding and origin-secret deployment control.
+Abuse path: direct origin access bypasses Cloudflare controls, or a disclosed/misconfigured `X-Origin-Secret` allows unintended access.
+Control: no server-side incident database or synchronization endpoint exists; optional static-site `.htaccess` origin gate, exact secret matching, Cloudflare header overwrite guidance and direct-access verification.
+Residual risk: the origin secret is not per-user authentication and does not protect data already present in a user's browser. Static application files remain intentionally available to anyone permitted through the Cloudflare/WAF route unless separate access control is deployed.
+Verification: direct request without the secret returns 403; request with the correct secret reaches static files; Cloudflare/WAF host does not redirect to the main website.
 
 ## T09 destructive operation or session loss confusion
 
 Attacker: hurried responder or unauthorized local user.
 Asset: availability and integrity of incident records.
 Boundary: tab closure, browser cleanup, explicit erasure, export overwrite and device power loss.
-Abuse path: user assumes browser-session data is durable or mistakes export/report files for live synchronized records.
+Abuse path: user assumes browser-session data is durable or mistakes export/report files for automatically backed-up live records.
 Control: prominent session-only notice, session erase action, export prompts and report wording.
 Residual risk: browser or operating-system failure can destroy the only session copy before export.
 Verification: start/case copy review and reload persistence e2e within the same tab.

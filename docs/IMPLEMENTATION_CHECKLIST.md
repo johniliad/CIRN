@@ -4,7 +4,7 @@ This checklist is the milestone contract derived from `requirements/CIRN_Coding_
 Each checkpoint requires user approval before the next checkpoint starts.
 A checked item means implemented and verified in this repository; it does not mean production legal review has occurred.
 
-Current product decision: the encrypted persistent-vault requirement from the original checkpoint 6 has been superseded by the user-approved session-only storage model. Case data is plaintext browser-session state and is not retained by CIRN beyond the tab session; encrypted export packages remain available as explicit user-managed files.
+Current product decision: the encrypted persistent-vault requirement from the original checkpoint 6 and the optional PHP/MySQL collaboration requirement from checkpoint 8 have been superseded by the user-approved session-only storage model. Case data is plaintext browser-session state and is not retained by CIRN beyond the tab session; encrypted export packages remain available as explicit user-managed files. No server synchronization implementation is included.
 
 ## Checkpoint 1 — repository, quality and content contracts
 
@@ -60,17 +60,17 @@ Current product decision: the encrypted persistent-vault requirement from the or
 ## Checkpoint 7 — offline boot, services and operational UI
 
 - [ ] Verified offline manifest, first-download gate, update staging and rollback.
-- [x] Case service, backend health probe and nonblocking local mode.
+- [x] Case service and nonblocking local mode without a backend dependency.
 - [x] Hash-routed operational screens for start, preparation, guided incident workflow, detailed legal worksheet and settings.
 - [x] Accessible recommendation, phase, deadline, decision and export components.
 - [x] ILIADIS visual system, responsive layout and offline/security end-to-end journeys.
 
-## Checkpoint 8 — optional PHP/MySQL shared service
+## Checkpoint 8 — persistent collaboration service removed
 
-- [ ] Independent PHP 8.3/MySQL module after local gates pass.
-- [ ] Versioned API, authentication, tenant/case authorization and audit anchors.
-- [ ] Idempotent event sync, conflict detection and explicit case promotion.
-- [ ] Migration, server-side tests and no silent legal-time overwrite.
+- [x] Original optional PHP/MySQL service requirement superseded by the session-only product decision.
+- [x] PHP API, SQL migrations, server authorization and sync controller removed.
+- [x] Client synchronization implementation and sync conflict tests removed.
+- [x] Static Cloudflare origin-gate template retained as deployment protection; it does not store incident data.
 
 ## Checkpoint 9 — final ordered verification
 

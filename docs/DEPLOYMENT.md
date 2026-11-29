@@ -7,12 +7,12 @@ This guide is the deployment-control baseline for reviewing CIRN before operatio
 CIRN now uses a **session-only** live-case store:
 
 - Case data is plaintext browser-session state, not an encrypted local vault.
-- Data is not stored in IndexedDB or sent to the optional server by the client.
+- Data is not stored in IndexedDB, and the client contains no server-synchronization implementation.
 - Data normally survives a page reload in the same browser tab.
 - Closing the tab/browser ends access to the data; browser session-restore behavior is outside CIRN control.
 - New tabs cannot open an existing session incident because browser session state is tab-scoped.
 - Operators must create an encrypted `.cirn` export or copy records to an approved system before ending the session if retention is required.
-- The optional PHP/MySQL service inherently retains data beyond a browser session. Do not enable or use it where the session-only requirement is strict; treat it as a separate controlled integration requiring its own approval.
+- No PHP/MySQL collaboration service or client synchronization implementation is included in this product configuration.
 
 ## HTTPS origin and hosting
 
@@ -44,10 +44,10 @@ RewriteCond %{HTTP_HOST} ^cirn\.iliadis\.net$ [NC]
 RewriteRule ^cirn\.iliadis\.net(?:/|$) - [L]
 ```
 
-In `/home/iliadis/public_html/cirn.iliadis.net/.htaccess`, keep the static client as the directory index before any optional PHP file:
+In `/home/iliadis/public_html/cirn.iliadis.net/.htaccess`, keep the static client as the directory index:
 
 ```apache
-DirectoryIndex index.html index.php
+DirectoryIndex index.html
 ```
 
 If the blanket `X-Origin-Secret` gate is also present in the CIRN directory, it still applies after this internal rewrite. Cloudflare/WAF must therefore send the correct header on every CIRN request. Direct requests to `www.iliadis.net/cirn.iliadis.net/` remain blocked by that gate, as intended.
@@ -121,38 +121,34 @@ The application entry route is:
 - Exported files persist beyond the browser session and are outside CIRN's session-only storage boundary.
 - Redacted exports preserve provenance and must be previewed before distribution.
 
-## Optional PHP/MySQL API and Cloudflare origin gate
+## Cloudflare origin gate for static hosting
 
-The static client does not require the optional API. If the API is deployed, it must be treated as a separate persistent-data system.
+CIRN is now distributed only as a static, session-only client. There is no PHP/MySQL API or client synchronization implementation to deploy.
 
-Install the optional server files in the **CIRN document root**, not in the parent `public_html` directory unless you intend to protect the entire main website. In the current hosting layout that is:
+If direct access to the origin web server must be restricted so that only Cloudflare/WAF traffic can reach the static files, use the template:
 
 ```text
-server-optional/public/index.php  -> /home/iliadis/public_html/cirn.iliadis.net/index.php
-server-optional/public/.htaccess  -> /home/iliadis/public_html/cirn.iliadis.net/.htaccess
-server-optional/src/              -> /home/iliadis/public_html/cirn.iliadis.net/src/
+deployment/cloudflare-origin-gate.htaccess
 ```
-The same document root can later be exposed either as the proper `cirn.iliadis.net` virtual host or as the `/cirn.iliadis.net/` directory on the main site.
 
-If only the static client is needed, do not deploy `index.php` or `src/`; `.htaccess` may still be used solely as a Cloudflare origin gate.
+Copy it to the CIRN document root as `.htaccess`, for example:
 
-Do not enable the blanket origin gate before the Cloudflare/WAF hostname is correctly configured. After it is enabled, direct-origin access such as `https://www.iliadis.net/cirn.iliadis.net/` is expected to return 403 because that path bypasses Cloudflare; only the correctly routed Cloudflare/WAF hostname should remain usable.
+```text
+/home/iliadis/public_html/cirn.iliadis.net/.htaccess
+```
+
+Do not install it in the parent `public_html` directory unless you intend to protect the entire main website.
 
 Before enabling it:
 
-1. Replace the `XXXXX` origin-secret placeholder in `.htaccess` with a long random secret after upload; do not commit real secrets. Use an alphanumeric secret or correctly escape regex metacharacters.
-2. Configure Cloudflare to **overwrite/set** `X-Origin-Secret` on every CIRN request to the origin, including HTML, JavaScript, CSS, icons, manifests, service-worker requests and `/api/` requests. A rule that only applies to HTML or `/api/` will break offline installation or leave static assets unprotected.
+1. Replace the `XXXXX` origin-secret placeholder with a long random secret after upload; do not commit real secrets. Use an alphanumeric secret or correctly escape regex metacharacters.
+2. Configure Cloudflare to **overwrite/set** `X-Origin-Secret` on every CIRN request to the origin, including HTML, JavaScript, CSS, icons, manifests and service-worker requests. A rule that only applies to HTML will break offline installation or leave static assets unprotected.
 3. Ensure Cloudflare overwrites any client-supplied `X-Origin-Secret` value rather than merely adding one when absent.
-4. Configure `CIRN_MYSQL_DSN`, `CIRN_MYSQL_USER` and `CIRN_MYSQL_PASSWORD` as real environment values where hosting supports them. Do not paste passwords into PHP source.
-5. Import `server-optional/migrations/001_initial.sql` into MySQL.
-6. Confirm a direct request without the secret returns 403 for static files as well as API paths.
-7. Confirm health with the secret:
+4. Do not enable the blanket origin gate before the Cloudflare/WAF hostname is correctly configured. After it is enabled, direct-origin access such as `https://www.iliadis.net/cirn.iliadis.net/` is expected to return 403 because that path bypasses Cloudflare; only the correctly routed Cloudflare/WAF hostname should remain usable.
+5. Confirm a direct request without the secret returns 403.
+6. Confirm a direct request with the correct header reaches the static files, then confirm normal browser access through the Cloudflare/WAF hostname.
 
-```bash
-curl -H "X-Origin-Secret: YOUR_LONG_RANDOM_SECRET" https://HOST/api/v1/health
-```
-
-The origin secret is an origin gate, not per-user authentication. Production use still requires a correctly configured authenticated TLS reverse proxy or identity-aware gateway, rate limiting, backups, audit review and MySQL runtime verification.
+The origin secret is an origin gate, not per-user authentication. Anyone allowed through the Cloudflare/WAF route can still use the public static application unless separate access control such as Cloudflare Zero Trust Access is added.
 
 ## Required pre-release checks
 
@@ -161,4 +157,4 @@ The origin secret is an origin gate, not per-user authentication. Production use
 - Rehearse session loss, reload, export and offline operation.
 - Verify browser session-restore/private-window behavior against organizational expectations.
 - Review legal packs and reporting workflows with qualified legal counsel.
-- Decide explicitly whether the optional persistent API is prohibited, disabled, or separately approved.
+- Confirm that no server synchronization implementation is deployed or referenced by the static client.

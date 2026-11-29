@@ -63,7 +63,7 @@ const BASELINE_RULES: readonly [string, string, string, boolean][] = [
   ['R-CLOSE-01', 'L01', 'facts.closureRequested', true],
   ['R-PIR-01', 'J01', 'facts.operationalClosureRecorded', true],
   ['R-HOLD-01', 'H05', 'facts.activeHoldIntersectsEvidenceScope', true],
-  ['R-OFF-01', 'X07', 'facts.apiUnreachable', true],
+  ['R-OFF-01', 'X07', 'facts.sessionLossRisk', true],
   ['R-CLOCK-01', 'D05', 'facts.deadlineAnchorMissingOrDisputed', true],
   ['R-UPDATE-01', 'X05', 'facts.newMethodologyAvailable', true],
 ];

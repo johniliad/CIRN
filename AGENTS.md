@@ -7,6 +7,11 @@
 - The project runtime is Node 22 LTS (`>=22 <23` in `package.json`); the host default may be Node 24. Use `npx -y node@22 ...` when exact Node 22 verification is needed.
 - Do not approve or bypass npm install-script security prompts without explicit user approval. The current esbuild postinstall warning is non-blocking because the platform binary package is used.
 
+## Current product constraint
+
+- CIRN is now session-only. Do not reintroduce IndexedDB/Dexie vault persistence, a PHP/MySQL server implementation, client synchronization or automatic remote retention. Explicit user-managed encrypted `.cirn` exports are permitted.
+- Historical requirement files still mention the superseded vault and optional collaboration service; follow `docs/IMPLEMENTATION_CHECKLIST.md`, `docs/DEPLOYMENT.md` and `docs/THREAT_MODEL.md` for the current decision.
+
 ## Verification
 
 - Full gate: `npm run check`
@@ -21,4 +26,4 @@
 
 ## Approval workflow
 
-Implement the ten checkpoints in `docs/IMPLEMENTATION_CHECKLIST.md` one at a time and normally stop after each for approval. In the current session the user explicitly approved continuous execution of checkpoints 3 through 8 without intermediate approval; still commit and verify each checkpoint separately.
+Use `docs/IMPLEMENTATION_CHECKLIST.md` as milestone traceability, but treat superseded requirements according to the current product constraint above. Commit and verify material changes separately unless the user instructs otherwise.

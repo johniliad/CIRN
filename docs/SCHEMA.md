@@ -71,7 +71,7 @@ JSON Schema documents currently generated for checkpoint 2:
 | `import-manifest.schema.json` | `importManifestSchema` |
 | `predicate.schema.json` | Executable predicate contract embedded in action definitions |
 
-Later checkpoints add generated contracts for organization settings, obligation definitions, clock revisions/results, methodology-pack manifests, reports, timeline events and sync outbox records as those persistence and legal modules are implemented.
+Future revisions may add generated contracts for organization settings, obligation definitions, clock revisions/results, methodology-pack manifests, reports and timeline events as those legal and reporting modules are completed. No synchronization outbox contract is part of the session-only product configuration.
 
 ## Fact semantics
 
