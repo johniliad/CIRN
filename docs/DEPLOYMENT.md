@@ -25,6 +25,35 @@ CIRN now uses a **session-only** live-case store:
 - Do not place incident titles, sensitive identifiers, tokens or case content in URLs, page titles, access logs or analytics.
 - Disable analytics, external fonts, HTML optimization/injection and third-party runtime resources for the CIRN origin. Cloudflare-style HTML rewriting can alter the entrypoint before service-worker installation.
 
+## Host-based subdomain mapping on shared Apache hosting
+
+The preferred solution is a real cPanel/Apache virtual host or subdomain whose document root is `/home/iliadis/public_html/cirn.iliadis.net`. If that is unavailable but Cloudflare/WAF forwards requests to the origin while preserving `Host: cirn.iliadis.net`, a parent `.htaccess` workaround can map that host into the CIRN directory.
+
+Because the request initially arrives as `/index.html` or `/`, a `.htaccess` inside `/cirn.iliadis.net/` cannot perform this first mapping. Put the following near the top of `/home/iliadis/public_html/.htaccess`, before any generic non-`www` canonical redirect:
+
+```apache
+RewriteEngine On
+
+# Map the CIRN hostname into its application directory.
+RewriteCond %{HTTP_HOST} ^cirn\.iliadis\.net$ [NC]
+RewriteCond %{REQUEST_URI} !^/cirn\.iliadis\.net(?:/|$)
+RewriteRule ^(.*)$ cirn.iliadis.net/$1 [L]
+
+# Do not apply generic non-www canonical redirects to the CIRN hostname after mapping.
+RewriteCond %{HTTP_HOST} ^cirn\.iliadis\.net$ [NC]
+RewriteRule ^cirn\.iliadis\.net(?:/|$) - [L]
+```
+
+In `/home/iliadis/public_html/cirn.iliadis.net/.htaccess`, keep the static client as the directory index before any optional PHP file:
+
+```apache
+DirectoryIndex index.html index.php
+```
+
+If the blanket `X-Origin-Secret` gate is also present in the CIRN directory, it still applies after this internal rewrite. Cloudflare/WAF must therefore send the correct header on every CIRN request. Direct requests to `www.iliadis.net/cirn.iliadis.net/` remain blocked by that gate, as intended.
+
+This is a compatibility workaround, not a substitute for a correctly configured virtual host. If a 301 response still points to `www.iliadis.net` after adding it, inspect whether the redirect is generated earlier by Cloudflare/WAF itself or by another rule placed before these lines.
+
 ## Browser support and device policy
 
 - Use a current browser with Web Crypto, `sessionStorage`, service workers, Cache Storage, secure random UUIDs and modern JavaScript support.
