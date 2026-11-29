@@ -28,32 +28,37 @@ CIRN now uses a **session-only** live-case store:
 
 ## Host-based subdomain mapping on shared Apache hosting
 
-The preferred solution is a real cPanel/Apache virtual host or subdomain whose document root is `/home/iliadis/public_html/cirn.iliadis.net`. If that is unavailable but Cloudflare/WAF forwards requests to the origin while preserving `Host: cirn.iliadis.net`, a parent `.htaccess` workaround can map that host into the CIRN directory.
+First determine whether a real cPanel subdomain/virtual host already exists. On the observed `cirn.iliadis.net` deployment, the origin certificate and Apache behavior indicate that one does exist. In that case do **not** use a parent-directory host-to-directory mapping workaround. Instead remove the redirect that is currently sending the CIRN hostnames to `www.iliadis.net`:
 
-Because the request initially arrives as `/index.html` or `/`, a `.htaccess` inside `/cirn.iliadis.net/` cannot perform this first mapping. Put the following near the top of `/home/iliadis/public_html/.htaccess`, before any generic non-`www` canonical redirect:
+1. In cPanel, open **Domains → Redirects** and delete any redirect whose source is `cirn.iliadis.net` or `www.cirn.iliadis.net` and whose target is `www.iliadis.net`.
+2. Inspect `/home/iliadis/public_html/cirn.iliadis.net/.htaccess`. Remove any block that matches `%{HTTP_HOST}` against `cirn.iliadis.net` or `www.cirn.iliadis.net` and has a `RewriteRule` target beginning with `https://www.iliadis.net`. cPanel-created redirects are commonly appended to `.htaccess`.
+3. Inspect `/home/iliadis/public_html/.htaccess`. If it contains a generic rule redirecting every non-`www` host to `https://www.iliadis.net/`, place this exception **before** that rule:
 
 ```apache
-RewriteEngine On
-
-# Map the CIRN hostname into its application directory.
-RewriteCond %{HTTP_HOST} ^cirn\.iliadis\.net$ [NC]
-RewriteCond %{REQUEST_URI} !^/cirn\.iliadis\.net(?:/|$)
-RewriteRule ^(.*)$ cirn.iliadis.net/$1 [L]
-
-# Do not apply generic non-www canonical redirects to the CIRN hostname after mapping.
-RewriteCond %{HTTP_HOST} ^cirn\.iliadis\.net$ [NC]
-RewriteRule ^cirn\.iliadis\.net(?:/|$) - [L]
+# CIRN is an independent hostname, not a non-www variant of iliadis.net.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?cirn\.iliadis\.net$ [NC]
+RewriteRule ^ - [L]
 ```
 
-In `/home/iliadis/public_html/cirn.iliadis.net/.htaccess`, keep the static client as the directory index:
+This exception only prevents later parent-directory rewrite rules from redirecting CIRN. It does not remove a cPanel redirect stored in the CIRN directory itself; that redirect must still be deleted as described above.
+
+The CIRN directory `.htaccess` should initially contain only:
 
 ```apache
 DirectoryIndex index.html
 ```
 
-If the blanket `X-Origin-Secret` gate is also present in the CIRN directory, it still applies after this internal rewrite. Cloudflare/WAF must therefore send the correct header on every CIRN request. Direct requests to `www.iliadis.net/cirn.iliadis.net/` remain blocked by that gate, as intended.
+After the hostname serves the static client correctly, replace or combine that file with `deployment/cloudflare-origin-gate.htaccess` if origin-secret protection is desired.
 
-This is a compatibility workaround, not a substitute for a correctly configured virtual host. If a 301 response still points to `www.iliadis.net` after adding it, inspect whether the redirect is generated earlier by Cloudflare/WAF itself or by another rule placed before these lines.
+If no real cPanel subdomain/virtual host exists, the fallback is to create one in cPanel with document root `/home/iliadis/public_html/cirn.iliadis.net`. A parent `.htaccess` host-to-directory rewrite is a last-resort compatibility workaround only, because it is fragile when combined with existing canonical redirect rules and cPanel-generated configuration.
+
+A correct Apache result can be tested while bypassing Cloudflare/WAF:
+
+```bash
+curl -k -I --resolve cirn.iliadis.net:443:142.132.252.40 https://cirn.iliadis.net/index.html
+```
+
+Before the origin-secret gate is enabled, this should return `200 OK` and must not contain `Location: https://www.iliadis.net/...`. After the origin-secret gate is enabled, the same direct request should instead return `403 Forbidden`; browser access must then be tested through the Cloudflare/WAF hostname.
 
 ## Browser support and device policy
 
