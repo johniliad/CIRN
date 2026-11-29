@@ -92,25 +92,32 @@ The application entry route is:
 - Exported files persist beyond the browser session and are outside CIRN's session-only storage boundary.
 - Redacted exports preserve provenance and must be previewed before distribution.
 
-## Optional PHP/MySQL API
+## Optional PHP/MySQL API and Cloudflare origin gate
 
-The static client does not require the optional API. If it is deployed, it must be treated as a separate persistent-data system.
+The static client does not require the optional API. If the API is deployed, it must be treated as a separate persistent-data system.
 
-Upload additionally:
+Install the optional server files in the **CIRN document root**, not in the parent `public_html` directory unless you intend to protect the entire main website. In the current hosting layout that is:
 
 ```text
-server-optional/public/index.php  -> web root index.php
-server-optional/public/.htaccess  -> web root .htaccess
-server-optional/src/              -> web root src/
+server-optional/public/index.php  -> /home/iliadis/public_html/cirn.iliadis.net/index.php
+server-optional/public/.htaccess  -> /home/iliadis/public_html/cirn.iliadis.net/.htaccess
+server-optional/src/              -> /home/iliadis/public_html/cirn.iliadis.net/src/
 ```
+The same document root can later be exposed either as the proper `cirn.iliadis.net` virtual host or as the `/cirn.iliadis.net/` directory on the main site.
+
+If only the static client is needed, do not deploy `index.php` or `src/`; `.htaccess` may still be used solely as a Cloudflare origin gate.
+
+Do not enable the blanket origin gate before the Cloudflare/WAF hostname is correctly configured. After it is enabled, direct-origin access such as `https://www.iliadis.net/cirn.iliadis.net/` is expected to return 403 because that path bypasses Cloudflare; only the correctly routed Cloudflare/WAF hostname should remain usable.
 
 Before enabling it:
 
-1. Replace the `XXXXX` origin-secret placeholder in `.htaccess` with a long random secret after upload; do not commit real secrets.
-2. Configure `CIRN_MYSQL_DSN`, `CIRN_MYSQL_USER` and `CIRN_MYSQL_PASSWORD` as real environment values where hosting supports them. Do not paste passwords into PHP source.
-3. Import `server-optional/migrations/001_initial.sql` into MySQL.
-4. Confirm a request without the secret returns 403.
-5. Confirm health with the secret:
+1. Replace the `XXXXX` origin-secret placeholder in `.htaccess` with a long random secret after upload; do not commit real secrets. Use an alphanumeric secret or correctly escape regex metacharacters.
+2. Configure Cloudflare to **overwrite/set** `X-Origin-Secret` on every CIRN request to the origin, including HTML, JavaScript, CSS, icons, manifests, service-worker requests and `/api/` requests. A rule that only applies to HTML or `/api/` will break offline installation or leave static assets unprotected.
+3. Ensure Cloudflare overwrites any client-supplied `X-Origin-Secret` value rather than merely adding one when absent.
+4. Configure `CIRN_MYSQL_DSN`, `CIRN_MYSQL_USER` and `CIRN_MYSQL_PASSWORD` as real environment values where hosting supports them. Do not paste passwords into PHP source.
+5. Import `server-optional/migrations/001_initial.sql` into MySQL.
+6. Confirm a direct request without the secret returns 403 for static files as well as API paths.
+7. Confirm health with the secret:
 
 ```bash
 curl -H "X-Origin-Secret: YOUR_LONG_RANDOM_SECRET" https://HOST/api/v1/health

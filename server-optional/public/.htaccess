@@ -1,10 +1,11 @@
-# CIRN optional sync service origin gate.
-# Replace XXXXX with a long random secret before deployment, and configure the
-# trusted reverse proxy/client gateway to send the same X-Origin-Secret value.
-# This header is an origin gate, not per-user authentication.
+# CIRN origin gate. Install this file in the CIRN document root.
+# Replace XXXXX after upload with the exact long random secret configured in
+# Cloudflare. The Cloudflare rule must overwrite/set this header on every CIRN
+# request, including static assets and service-worker requests. This is an
+# origin gate, not per-user authentication.
 RewriteEngine On
 RewriteCond %{HTTP:X-Origin-Secret} !^XXXXX$
-RewriteRule ^(?:api|index\.php) - [F,L]
+RewriteRule ^ - [F,L]
 
 # Front-controller rewrite for the versioned API when multiviews/path-info are unavailable.
 RewriteCond %{REQUEST_FILENAME} !-f
