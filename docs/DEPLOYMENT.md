@@ -8,10 +8,11 @@ CIRN now uses a **session-only** live-case store:
 
 - Case data is plaintext browser-session state, not an encrypted local vault.
 - Data is not stored in IndexedDB, and the client contains no server-synchronization implementation.
+- CIRN provides no built-in export, import, backup, synchronization, restore or suite-handoff mechanism for incident case data.
 - Data normally survives a page reload in the same browser tab.
 - Closing the tab/browser ends access to the data; browser session-restore behavior is outside CIRN control.
 - New tabs cannot open an existing session incident because browser session state is tab-scoped.
-- Operators must create an encrypted `.cirn` export or copy records to an approved system before ending the session if retention is required.
+- Once the tab session ends, CIRN cannot recover the case. Any external retention must be a separate, manual organizational process outside the application.
 - No PHP/MySQL collaboration service or client synchronization implementation is included in this product configuration.
 
 ## HTTPS origin and hosting
@@ -111,15 +112,14 @@ The application entry route is:
 - A first visit interrupted before completion must not display an offline-ready claim.
 - Where possible, disable CDN HTML rewriting/optimization for the CIRN origin to reduce integrity and availability risk.
 - Verify offline operation after deployment by reloading in browser offline mode.
-- If an obsolete interface remains after a corrected deployment, unregister the old CIRN service worker or clear site data for the CIRN origin once, then reload. The new session-only model means this does not delete an encrypted vault, but any active session case must first be exported if it needs retention.
+- If an obsolete interface remains after a corrected deployment, unregister the old CIRN service worker or clear site data for the CIRN origin once, then reload. Clearing site data also ends access to active session-only incident data; CIRN cannot restore it.
 
-## Exports and retention
+## Retention boundary
 
-- `.cirn` exports are encrypted packages protected by an operator-selected export passphrase.
-- An exported report is not a restore-capable incident backup.
-- The organization chooses storage location, access control, retention and restore-test cadence for `.cirn` packages.
-- Exported files persist beyond the browser session and are outside CIRN's session-only storage boundary.
-- Redacted exports preserve provenance and must be previewed before distribution.
+- CIRN does not create `.cirn` packages or any other case-data backup/export.
+- The markdown report is rendered only in the current session; CIRN does not write it to durable storage.
+- If the organization requires retention, responders must follow a separate approved manual records procedure. CIRN cannot control or restore those external copies.
+- Browser screenshots, clipboard contents, operating-system backups and manually copied text are outside the application boundary and must be addressed by device and organizational policy.
 
 ## Cloudflare origin gate for static hosting
 
@@ -154,7 +154,7 @@ The origin secret is an origin gate, not per-user authentication. Anyone allowed
 
 - Run the complete release gate and inspect `docs/RELEASE_GATES.md`.
 - Perform manual keyboard and screen-reader validation.
-- Rehearse session loss, reload, export and offline operation.
+- Rehearse session loss, reload, session-end data handling and offline operation.
 - Verify browser session-restore/private-window behavior against organizational expectations.
 - Review legal packs and reporting workflows with qualified legal counsel.
 - Confirm that no server synchronization implementation is deployed or referenced by the static client.

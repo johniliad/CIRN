@@ -4,7 +4,7 @@ This checklist is the milestone contract derived from `requirements/CIRN_Coding_
 Each checkpoint requires user approval before the next checkpoint starts.
 A checked item means implemented and verified in this repository; it does not mean production legal review has occurred.
 
-Current product decision: the encrypted persistent-vault requirement from the original checkpoint 6 and the optional PHP/MySQL collaboration requirement from checkpoint 8 have been superseded by the user-approved session-only storage model. Case data is plaintext browser-session state and is not retained by CIRN beyond the tab session; encrypted export packages remain available as explicit user-managed files. No server synchronization implementation is included.
+Current product decision: the encrypted persistent-vault requirement from the original checkpoint 6 and the optional PHP/MySQL collaboration requirement from checkpoint 8 have been superseded by the user-approved strictly session-only storage model. Case data is plaintext browser-session state and is not retained by CIRN beyond the tab session. CIRN includes no server synchronization implementation and no built-in export, import, backup, restore or suite-handoff mechanism for incident case data.
 
 ## Checkpoint 1 — repository, quality and content contracts
 
@@ -49,20 +49,20 @@ Current product decision: the encrypted persistent-vault requirement from the or
 - [x] Provisional, disputed, unadjusted and adjusted deadline displays in the engine/component; complete legal workflow forms remain unresolved in `docs/RELEASE_GATES.md`.
 - [x] Boundary fixtures and explicit `ASSESSMENT_REQUIRED` behavior.
 
-## Checkpoint 6 — session storage, journal, evidence and exports
+## Checkpoint 6 — session storage, journal and evidence
 
 - [x] Session-scoped browser case storage with reload-in-same-tab behavior, user-visible plaintext-session warning and explicit erase control.
-- [x] Export package key wrapping, package encryption and passphrase validation; persistent vault/IndexedDB storage removed.
+- [x] Persistent vault/IndexedDB storage and encrypted export/import package implementation removed; incident case data cannot be restored after the tab session ends.
 - [x] Hash-chained event journal and snapshot rebuild verification.
 - [x] Evidence metadata, custody, retention and legal hold logic.
-- [x] Encrypted `.cirn` export/import validation, redaction and local reports; merge-review persistence remains unresolved in `docs/RELEASE_GATES.md`.
+- [x] Session-rendered markdown incident report; no durable report file, package export or restore-capable backup is created.
 
 ## Checkpoint 7 — offline boot, services and operational UI
 
 - [ ] Verified offline manifest, first-download gate, update staging and rollback.
 - [x] Case service and nonblocking local mode without a backend dependency.
 - [x] Hash-routed operational screens for start, preparation, guided incident workflow, detailed legal worksheet and settings.
-- [x] Accessible recommendation, phase, deadline, decision and export components.
+- [x] Accessible recommendation, phase, deadline, decision and session-report components.
 - [x] ILIADIS visual system, responsive layout and offline/security end-to-end journeys.
 
 ## Checkpoint 8 — persistent collaboration service removed
@@ -85,5 +85,5 @@ Current product decision: the encrypted persistent-vault requirement from the or
 
 - [x] Separate synthetic training namespace, banner, exercise clock and watermarked reports.
 - [x] Ransomware and supplier-outage exercise fixtures.
-- [x] Versioned Tools4U handoff contracts with explicit field selection.
+- [x] Original future suite-handoff adapter requirement superseded and implementation removed because it would transfer incident data outside the session.
 - [x] No training/live merge path and no implicit suite dependency.

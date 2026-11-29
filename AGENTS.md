@@ -9,7 +9,7 @@
 
 ## Current product constraint
 
-- CIRN is now session-only. Do not reintroduce IndexedDB/Dexie vault persistence, a PHP/MySQL server implementation, client synchronization or automatic remote retention. Explicit user-managed encrypted `.cirn` exports are permitted.
+- CIRN is strictly session-only. Do not reintroduce IndexedDB/Dexie vault persistence, a PHP/MySQL server implementation, client synchronization, export/import packages, suite handoffs, backups, restore functionality or automatic/manual in-application remote retention for incident case data.
 - Historical requirement files still mention the superseded vault and optional collaboration service; follow `docs/IMPLEMENTATION_CHECKLIST.md`, `docs/DEPLOYMENT.md` and `docs/THREAT_MODEL.md` for the current decision.
 
 ## Verification

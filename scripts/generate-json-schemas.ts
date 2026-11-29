@@ -14,7 +14,6 @@ import {
   decisionSchema,
   evidenceSchema,
   factSchema,
-  importManifestSchema,
   incidentCaseSchema,
   journalEventSchema,
   legalHoldSchema,
@@ -133,8 +132,7 @@ const schemas: readonly NamedSchema[] = [
   { name: 'legal-profile', title: 'CIRN Legal Profile', schema: legalProfileSchema },
   { name: 'entity-context', title: 'CIRN Legal Entity Context', schema: entityContextSchema },
   { name: 'submission-record', title: 'CIRN Submission Record', schema: submissionRecordEntitySchema },
-  { name: 'action-definition', title: 'CIRN Action Definition', schema: actionDefinitionSchema },
-  { name: 'import-manifest', title: 'CIRN Import Manifest', schema: importManifestSchema }
+  { name: 'action-definition', title: 'CIRN Action Definition', schema: actionDefinitionSchema }
 ];
 
 function baseJsonSchema(named: NamedSchema): JsonObject {

@@ -547,7 +547,7 @@
     {
       "id": "P11",
       "version": "1.0.0",
-      "title": "Prepare CIRN offline access and exports",
+      "title": "Prepare CIRN offline access and session-end handling",
       "phase": "PREPARATION",
       "scenarios": [
         "BASELINE"
@@ -569,15 +569,15 @@
       "unknownBehavior": "ASK",
       "dependencies": [],
       "questions": [
-        "Is prepare cirn offline access and exports required for the current scope, and what facts remain uncertain?"
+        "Is prepare cirn offline access and session-end handling required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Prepare CIRN offline access and exports.",
-        "Perform the vendor-neutral response work needed to produce: Offline-ready check and encrypted backup-import rehearsal.",
-        "Record the result, actor, time, uncertainty and supporting references for: Offline-ready check and encrypted backup-import rehearsal."
+        "Confirm scope, authority, dependencies and evidence constraints for: Prepare CIRN offline access and session-end handling.",
+        "Verify offline startup, reload behavior, tab-session lifetime and the approved manual records-transfer procedure.",
+        "Record the result, actor, time, uncertainty and supporting references for the offline-ready and session-end handling rehearsal."
       ],
       "completionChecks": [
-        "Offline-ready check and encrypted backup-import rehearsal"
+        "Offline-ready check and session-end handling rehearsal"
       ],
       "evidenceKinds": [
         "STRUCTURED_ASSESSMENT"
@@ -588,7 +588,7 @@
           "sourceVersion": "2026-11-28-register",
           "articleOrSection": null,
           "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
-          "scope": "P11: Prepare CIRN offline access and exports",
+          "scope": "P11: Prepare CIRN offline access and session-end handling",
           "verificationLevel": "TOPIC_ALIGNMENT",
           "verifier": "specification research reviewer",
           "verifiedAt": "2026-11-28T00:00:00Z",

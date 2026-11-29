@@ -55,7 +55,7 @@ export function applyCaseEvent(snapshot: CaseSnapshot, event: CaseJournalEvent):
     throw new Error('Journal event belongs to a different case.');
   }
   let next: CaseSnapshot = snapshot;
-  if (event.eventType === 'CASE_CREATED' || event.eventType === 'IMPORTED_EVENT') {
+  if (event.eventType === 'CASE_CREATED') {
     next = snapshot;
   } else if (event.eventType === 'ACTOR_UPSERTED') {
     const actor = entityPayload(actorSchema, event, 'actor') as Actor;

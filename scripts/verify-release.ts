@@ -18,7 +18,7 @@ const files = existsSync(dist) ? walk(dist) : [];
 const textFiles = files.filter((file) => /\.(?:html|js|css|json|svg|webmanifest)$/u.test(file));
 const combined = textFiles.map((file) => readFileSync(file, 'utf8')).join('\n');
 
-for (const forbidden of ['Synthetic incident', 'Test Responder', 'correct horse battery staple', 'Google Analytics', 'googletagmanager', 'plausible.io', 'posthog']) {
+for (const forbidden of ['Synthetic incident', 'Test Responder', 'correct horse battery staple', 'Google Analytics', 'googletagmanager', 'plausible.io', 'posthog', 'Export passphrase', 'Download encrypted package', 'application/vnd.cirn.package', 'CIRN_SUITE_HANDOFF', 'exportCase', 'importCase', 'inspectImport']) {
   if (combined.includes(forbidden)) failures.push(`Generated static output contains forbidden plaintext or analytics marker: ${forbidden}`);
 }
 

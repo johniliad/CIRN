@@ -8,11 +8,11 @@ import { exerciseClock } from '@/training/session';
 
 function trainingActor(now: string): Actor {
   const id = newId();
-  return { id, schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'TRAINING', provenance: { recordedByActorId: id, attribution: 'SELF_ASSERTED', sourceSystem: 'CIRN_TRAINING', methodologyPackId: null, methodologyPackVersion: null, importedFromEventId: null }, displayName: 'Synthetic exercise controller', roles: ['INCIDENT_COMMANDER'], organizationId: null, contactReference: null, active: true };
+  return { id, schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'TRAINING', provenance: { recordedByActorId: id, attribution: 'SELF_ASSERTED', sourceSystem: 'CIRN_TRAINING', methodologyPackId: null, methodologyPackVersion: null }, displayName: 'Synthetic exercise controller', roles: ['INCIDENT_COMMANDER'], organizationId: null, contactReference: null, active: true };
 }
 
 function trainingTimestamp(actorId: string, now: string): TimestampFact {
-  return { id: newId(), schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'TRAINING', provenance: { recordedByActorId: actorId, attribution: 'SYSTEM_DERIVED', sourceSystem: 'CIRN_TRAINING', methodologyPackId: null, methodologyPackVersion: null, importedFromEventId: null }, caseId: null, kind: 'EXERCISE_START', utcInstant: now, originalInput: now, zone: 'UTC', precision: 'MINUTE', confidence: 'HIGH', rangeStartUtc: null, rangeEndUtc: null, actorId, rationale: 'Synthetic exercise clock start.', revision: 1 };
+  return { id: newId(), schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'TRAINING', provenance: { recordedByActorId: actorId, attribution: 'SYSTEM_DERIVED', sourceSystem: 'CIRN_TRAINING', methodologyPackId: null, methodologyPackVersion: null }, caseId: null, kind: 'EXERCISE_START', utcInstant: now, originalInput: now, zone: 'UTC', precision: 'MINUTE', confidence: 'HIGH', rangeStartUtc: null, rangeEndUtc: null, actorId, rationale: 'Synthetic exercise clock start.', revision: 1 };
 }
 
 export function TrainingPage(): React.JSX.Element {

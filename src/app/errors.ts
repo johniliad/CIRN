@@ -1,10 +1,6 @@
 export type CirnErrorCode =
   | 'CONFIG_INVALID'
   | 'STORAGE_UNAVAILABLE'
-  | 'PASSPHRASE_INVALID'
-  | 'IMPORT_INVALID'
-  | 'IMPORT_TOO_LARGE'
-  | 'EXPORT_FAILED'
   | 'PACK_INVALID'
   | 'PACK_SIGNATURE_INVALID'
   | 'CLOCK_CONFLICT'
@@ -17,10 +13,6 @@ export type CirnErrorCode =
 const SAFE_MESSAGES: Record<CirnErrorCode, string> = {
   CONFIG_INVALID: 'The application configuration is invalid.',
   STORAGE_UNAVAILABLE: 'Browser storage is unavailable or does not have enough capacity.',
-  PASSPHRASE_INVALID: 'The passphrase did not unlock this export package.',
-  IMPORT_INVALID: 'The selected incident package is invalid or unsupported.',
-  IMPORT_TOO_LARGE: 'The selected incident package exceeds the supported size or entry limit.',
-  EXPORT_FAILED: 'The encrypted export could not be created.',
   PACK_INVALID: 'A methodology or legal pack failed validation.',
   PACK_SIGNATURE_INVALID: 'A methodology pack signature or digest could not be trusted.',
   CLOCK_CONFLICT: 'The deadline information is inconsistent and needs review.',

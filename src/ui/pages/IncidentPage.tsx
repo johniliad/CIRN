@@ -10,7 +10,6 @@ import { SystemClock } from '@/time/clock';
 import { exerciseClock } from '@/training/session';
 import { appendEntity, entityBase } from '@/ui/journal';
 import { DeadlineList } from '@/ui/components/DeadlineList';
-import { ExportDialog } from '@/ui/components/ExportDialog';
 import { CommunicationRecorder, CorrectiveActionRecorder, DecisionRecorder, EvidenceRecorder, FactRecorder } from '@/ui/components/WorkflowForms';
 
 type StepId = 'detect' | 'analyze' | 'coordinate' | 'contain' | 'eradicate' | 'recover' | 'learn';
@@ -58,7 +57,7 @@ const WORKFLOW_STEPS: readonly WorkflowStep[] = [
   {
     id: 'learn', title: '7. Learn, remediate and close', shortTitle: 'Learn', framework: 'NIST continuous improvement; CISSP remediation and lessons learned',
     outcome: 'Convert lessons into owned corrective actions, complete documentation, and close only after acceptance and review.',
-    actions: ['Document what went well and what must change.', 'Assign measurable corrective actions.', 'Prepare the final report and preserve required records outside this session.']
+    actions: ['Document what went well and what must change.', 'Assign measurable corrective actions.', 'Prepare the final report and follow the approved manual records-transfer procedure.']
   }
 ];
 
@@ -334,8 +333,7 @@ export function IncidentPage(): React.JSX.Element {
               <section className="card"><CorrectiveActionRecorder snapshot={snapshot} onSaved={saved} /></section>
               <section className="card"><h3>Closure checklist</h3>{closureGaps.length ? <ul>{closureGaps.map((gap) => <li key={gap}>{gap}</li>)}</ul> : <p>Closure prerequisites are satisfied for reviewer decision.</p>}<DecisionRecorder snapshot={snapshot} kind="CLOSURE" title="Record closure decision" help="Closure should be an accountable decision after recovery acceptance, evidence handling and review obligations are understood." onSaved={saved} /></section>
             </div>
-            <section className="card"><h3>Session report</h3><button type="button" onClick={() => setReport(renderMarkdownReport(snapshot))}>Render markdown report</button>{report ? <pre data-testid="markdown-report">{report}</pre> : null}</section>
-            <ExportDialog caseId={id} />
+            <section className="card"><h3>Session report</h3><p>The report is rendered only in this tab. CIRN does not create an export, backup or restore-capable file.</p><button type="button" onClick={() => setReport(renderMarkdownReport(snapshot))}>Render markdown report</button>{report ? <pre data-testid="markdown-report">{report}</pre> : null}</section>
             <RecommendationList snapshot={snapshot} evaluation={evaluation} phases={['REMEDIATION', 'POST_INCIDENT_REVIEW', 'CLOSURE']} empty="No final-review recommendation is currently eligible." onSaved={saved} />
           </> : null}
 

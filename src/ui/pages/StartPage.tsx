@@ -7,11 +7,11 @@ import { clearSessionCases, createLocalCase, listLocalCaseIds } from '@/storage/
 
 function actor(now: string): Actor {
   const id = newId();
-  return { id, schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'LIVE', provenance: { recordedByActorId: id, attribution: 'SELF_ASSERTED', sourceSystem: 'CIRN_LOCAL', methodologyPackId: null, methodologyPackVersion: null, importedFromEventId: null }, displayName: 'Local incident commander', roles: ['INCIDENT_COMMANDER'], organizationId: null, contactReference: null, active: true };
+  return { id, schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'LIVE', provenance: { recordedByActorId: id, attribution: 'SELF_ASSERTED', sourceSystem: 'CIRN_LOCAL', methodologyPackId: null, methodologyPackVersion: null }, displayName: 'Local incident commander', roles: ['INCIDENT_COMMANDER'], organizationId: null, contactReference: null, active: true };
 }
 
 function timestamp(actorId: string, now: string): TimestampFact {
-  return { id: newId(), schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'LIVE', provenance: { recordedByActorId: actorId, attribution: 'SELF_ASSERTED', sourceSystem: 'CIRN_LOCAL', methodologyPackId: null, methodologyPackVersion: null, importedFromEventId: null }, caseId: null, kind: 'FIRST_OBSERVABLE_SIGNAL', utcInstant: now, originalInput: now, zone: 'UTC', precision: 'MINUTE', confidence: 'MEDIUM', rangeStartUtc: null, rangeEndUtc: null, actorId, rationale: 'Operator-entered initial observation.', revision: 1 };
+  return { id: newId(), schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: 'LIVE', provenance: { recordedByActorId: actorId, attribution: 'SELF_ASSERTED', sourceSystem: 'CIRN_LOCAL', methodologyPackId: null, methodologyPackVersion: null }, caseId: null, kind: 'FIRST_OBSERVABLE_SIGNAL', utcInstant: now, originalInput: now, zone: 'UTC', precision: 'MINUTE', confidence: 'MEDIUM', rangeStartUtc: null, rangeEndUtc: null, actorId, rationale: 'Operator-entered initial observation.', revision: 1 };
 }
 
 export function StartPage(): React.JSX.Element {

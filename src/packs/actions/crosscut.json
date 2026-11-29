@@ -331,7 +331,7 @@
     {
       "id": "X07",
       "version": "1.0.0",
-      "title": "Export encrypted case checkpoint",
+      "title": "Session-end records checkpoint",
       "phase": "EVIDENCE_RETENTION",
       "scenarios": [
         "BASELINE"
@@ -353,15 +353,15 @@
       "unknownBehavior": "ASK",
       "dependencies": [],
       "questions": [
-        "Is export encrypted case checkpoint required for the current scope, and what facts remain uncertain?"
+        "Is there a session-loss or retention risk for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Export encrypted case checkpoint.",
-        "Perform the vendor-neutral response work needed to produce: Package creation and last successful restore-test status.",
-        "Record the result, actor, time, uncertainty and supporting references for: Package creation and last successful restore-test status."
+        "Confirm whether organizational policy requires incident records to exist beyond this browser session.",
+        "If retention is required, follow the approved manual records-transfer procedure; CIRN has no export, backup, synchronization or restore mechanism.",
+        "Record who accepted session-end responsibility, what was transferred manually outside CIRN, and what remains unresolved before the tab is closed or erased."
       ],
       "completionChecks": [
-        "Package creation and last successful restore-test status"
+        "Session-end retention responsibility and manual records-transfer decision recorded"
       ],
       "evidenceKinds": [
         "STRUCTURED_ASSESSMENT"
@@ -372,7 +372,7 @@
           "sourceVersion": "2026-11-28-register",
           "articleOrSection": null,
           "interpretation": "Topic alignment only; not represented as a verbatim licensed or legal clause.",
-          "scope": "X07: Export encrypted case checkpoint",
+          "scope": "X07: Session-end records checkpoint",
           "verificationLevel": "TOPIC_ALIGNMENT",
           "verifier": "specification research reviewer",
           "verifiedAt": "2026-11-28T00:00:00Z",

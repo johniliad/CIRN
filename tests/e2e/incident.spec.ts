@@ -89,7 +89,9 @@ test.describe('guided incident response workflow', () => {
 
     await page.getByRole('button', { name: 'Render markdown report' }).click();
     await expect(page.getByTestId('markdown-report')).toContainText('Keyboard incident workflow');
-    await expect(page.getByRole('heading', { name: 'Encrypted export' })).toBeVisible();
+    await expect(page.getByText('CIRN does not create an export, backup or restore-capable file.')).toBeVisible();
+    await expect(page.getByLabel('Export passphrase')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Download encrypted package' })).toHaveCount(0);
 
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Keyboard incident workflow' })).toBeVisible();

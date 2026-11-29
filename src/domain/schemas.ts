@@ -1,16 +1,13 @@
 import { z } from 'zod';
 import * as enums from '@/domain/enums';
-import { MAX_IMPORT_BYTES, MAX_IMPORT_ENTRIES } from '@/app/constants';
 import type { ActionDefinition, Predicate } from '@/domain/actionTypes';
 import type { IncidentCase } from '@/domain/types';
 import {
   actionStateSchema,
   boundedLongArraySchema,
   boundedShortArraySchema,
-  caseModeSchema,
   entityBaseShape,
   idSchema,
-  instantSchema,
   longTextSchema,
   nullableInstantSchema,
   optionalShortTextSchema,
@@ -182,23 +179,6 @@ export const legalProfileSchema = z.object({
   sourceIds: boundedShortArraySchema,
   unresolvedQuestions: boundedLongArraySchema,
   enabled: z.boolean()
-}).strict();
-
-export const importManifestSchema = z.object({
-  formatVersion: z.number().int().min(1).max(100),
-  schemaVersion: z.number().int().min(1).max(1000),
-  caseMode: caseModeSchema,
-  caseId: idSchema,
-  organizationId: idSchema.nullable(),
-  packIds: z.array(idSchema).max(50),
-  packDigests: z.array(z.string().trim().min(16).max(256)).max(50),
-  exportedAt: instantSchema,
-  redactionProfile: z.enum(['FULL', 'EXECUTIVE', 'REDACTED']),
-  entryCount: z.number().int().min(1).max(MAX_IMPORT_ENTRIES),
-  plaintextBytes: z.number().int().min(1).max(MAX_IMPORT_BYTES),
-  ciphertextAlgorithm: z.literal('AES-GCM'),
-  kdf: z.literal('PBKDF2-SHA-256'),
-  integritySha256: z.string().trim().min(64).max(64)
 }).strict();
 
 export function parseCase(input: unknown): IncidentCase {

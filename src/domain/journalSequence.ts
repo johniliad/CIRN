@@ -18,9 +18,6 @@ export function validateJournalSequence(events: readonly CaseJournalEvent[]): st
     } else if (event.previousEventId !== null || event.previousHash !== '') {
       errors.push('First journal event must not reference a previous event.');
     }
-    if (event.eventType === 'IMPORTED_EVENT' && event.provenance.attribution !== 'IMPORTED') {
-      errors.push(`Imported journal event ${event.id} lacks imported provenance.`);
-    }
     previous = event;
   }
   return errors;

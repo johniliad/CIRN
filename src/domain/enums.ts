@@ -137,8 +137,7 @@ export const JOURNAL_EVENT_TYPES = [
   'LEGAL_PROFILE_UPSERTED',
   'SUBMISSION_UPSERTED',
   'CLOSURE_RECORDED',
-  'REOPEN_RECORDED',
-  'IMPORTED_EVENT'
+  'REOPEN_RECORDED'
 ] as const;
 
 export type Phase = (typeof PHASES)[number];

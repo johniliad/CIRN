@@ -112,9 +112,9 @@ Sources and verification depth: CIRN_DESIGN, S33 topic. Fixture ID: `FX-R-HOLD-0
 
 ## R-OFF-01
 
-Predicate: `session-loss risk requires an explicit export checkpoint`.
-Action IDs / outputs: prompt an encrypted export checkpoint before ending the browser session; no login redirect or automatic server write.
-Unknown behavior: UNKNOWN: ask the operator whether session continuity/evidence retention is at risk rather than inferring durability from network state.
+Predicate: `session-loss risk requires an explicit session-end records checkpoint`.
+Action IDs / outputs: prompt a session-end records checkpoint before ending the browser session; no export package, login redirect or automatic server write.
+Unknown behavior: UNKNOWN: ask the operator whether session continuity or organizational retention responsibility is at risk rather than inferring durability from network state.
 Sources and verification depth: S31/S32, CIRN_DESIGN. Fixture ID: `FX-R-OFF-01`.
 
 ## R-CLOCK-01

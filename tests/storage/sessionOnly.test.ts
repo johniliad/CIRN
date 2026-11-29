@@ -10,11 +10,16 @@ function walk(directory: string): string[] {
 }
 
 describe('session-only persistence boundary', () => {
-  it('contains no persistent-vault, backend synchronization or server implementation', () => {
+  it('contains no persistent-vault, export/import, backend synchronization or server implementation', () => {
     expect(existsSync('server-optional')).toBe(false);
     expect(existsSync('src/sync')).toBe(false);
+    expect(existsSync('src/export')).toBe(false);
+    expect(existsSync('src/integration')).toBe(false);
+    expect(existsSync('src/crypto/keys.ts')).toBe(false);
+    expect(existsSync('src/ui/components/ExportDialog.tsx')).toBe(false);
+
     const packageJson = readFileSync('package.json', 'utf8');
-    expect(packageJson).not.toMatch(/dexie|fake-indexeddb/iu);
+    expect(packageJson).not.toMatch(/dexie|fake-indexeddb|fflate/iu);
 
     const forbidden = [
       /\blocalStorage\b/u,
@@ -22,6 +27,10 @@ describe('session-only persistence boundary', () => {
       /VITE_CIRN_BACKEND_URL/u,
       /\/api\/v1\//u,
       /pushEvents|pullEvents/u,
+      /exportCase|importCase|inspectImport/u,
+      /createHandoffPackage|validateImportedHandoff|CIRN_SUITE_HANDOFF/u,
+      /IMPORTED_EVENT|SERVER_AUTHENTICATED|importedFromEventId/u,
+      /createObjectURL|type=["']file["']/u,
     ];
     const offenders = walk('src')
       .filter((file) => /\.(?:ts|tsx)$/u.test(file))

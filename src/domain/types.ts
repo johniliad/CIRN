@@ -14,7 +14,7 @@ import type {
 } from '@/domain/enums';
 import type { EntityContext, LegalProfile, SubmissionRecord } from '@/domain/legalTypes';
 
-export type ProvenanceAttribution = 'SELF_ASSERTED' | 'SERVER_AUTHENTICATED' | 'IMPORTED' | 'SYSTEM_DERIVED';
+export type ProvenanceAttribution = 'SELF_ASSERTED' | 'SYSTEM_DERIVED';
 
 export type Provenance = {
   readonly recordedByActorId: string;
@@ -22,7 +22,6 @@ export type Provenance = {
   readonly sourceSystem: string;
   readonly methodologyPackId: string | null;
   readonly methodologyPackVersion: string | null;
-  readonly importedFromEventId: string | null;
 };
 
 export type EntityBase = {

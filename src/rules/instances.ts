@@ -10,7 +10,7 @@ const TERMINAL: ReadonlySet<ActionState> = new Set(['COMPLETED', 'NOT_APPLICABLE
 const SCHEMA_VERSION = 1;
 
 function provenance(actorId = SYSTEM_ACTOR_ID) {
-  return { recordedByActorId: actorId, attribution: 'SYSTEM_DERIVED' as const, sourceSystem: 'cirn-rule-core', methodologyPackId: null, methodologyPackVersion: null, importedFromEventId: null };
+  return { recordedByActorId: actorId, attribution: 'SYSTEM_DERIVED' as const, sourceSystem: 'cirn-rule-core', methodologyPackId: null, methodologyPackVersion: null };
 }
 
 function base(nowUtc: string, caseMode: 'LIVE' | 'TRAINING' | 'EXERCISE', actorId?: string) {

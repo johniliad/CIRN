@@ -22,8 +22,7 @@ export function base(id: string) {
       attribution: 'SELF_ASSERTED' as const,
       sourceSystem: 'CIRN_LEGAL_TEST',
       methodologyPackId: null,
-      methodologyPackVersion: null,
-      importedFromEventId: null,
+      methodologyPackVersion: null
     },
   };
 }

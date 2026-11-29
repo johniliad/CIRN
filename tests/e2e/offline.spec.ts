@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-const passphrase = 'correct horse battery staple';
-
 test.describe('offline session-only incident operation', () => {
-  test('installs offline bundle, creates/edits/reports/exports and reloads with backend blocked', async ({ page, context }) => {
+  test('installs offline bundle, creates/edits/reports and reloads with backend blocked', async ({ page, context }) => {
     const apiRequests: string[] = [];
     await context.route('**/api/**', async (route) => {
       apiRequests.push(route.request().url());
@@ -47,12 +45,6 @@ test.describe('offline session-only incident operation', () => {
     await page.getByRole('button', { name: 'Learn' }).click();
     await page.getByRole('button', { name: 'Render markdown report' }).click();
     await expect(page.getByTestId('markdown-report')).toContainText('Offline ransomware exercise');
-
-    await page.getByLabel('Export passphrase').fill(passphrase);
-    const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Download encrypted package' }).click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toMatch(/\.cirn$/u);
 
     await context.setOffline(true);
     await page.reload();

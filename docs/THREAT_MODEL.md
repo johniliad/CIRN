@@ -1,10 +1,10 @@
 # CIRN threat model
 
-Assurance posture: client-first guided incident-response software using session-only browser case storage. CIRN is not a long-term incident records system. Live case data entered in the browser is plaintext in the current tab's session state, is not encrypted at rest, survives a reload only within that same tab session, and is discarded when the browser tab session ends. Operators must use encrypted export or an approved external records system before ending the session if retention is required.
+Assurance posture: client-first guided incident-response software using strictly session-only browser case storage. CIRN is not a long-term incident records system. Live case data entered in the browser is plaintext in the current tab's session state, is not encrypted at rest, survives a reload only within that same tab session, and is discarded when the browser tab session ends. CIRN provides no built-in export, import, backup, synchronization, restore or suite-handoff mechanism for incident case data. Once the session ends, CIRN cannot recover the case.
 
-Scope: browser application shell, session case state, methodology and legal packs, service-worker cache, encrypted `.cirn` export packages, static hosting/CDN layer, external evidence repositories and authority portals.
+Scope: browser application shell, session case state, methodology and legal packs, service-worker cache, static hosting/CDN layer, session-rendered reports, external evidence repositories and authority portals.
 
-Assets: incident facts, decisions, deadlines, evidence metadata, custody references, export passphrases, methodology integrity, responder trust and service availability.
+Assets: incident facts, decisions, deadlines, evidence metadata, custody references, methodology integrity, responder trust and service availability.
 
 ## T01 browser-session disclosure
 
@@ -20,11 +20,11 @@ Verification: session storage boundary tests, no IndexedDB/Dexie dependency and 
 
 Attacker: operator or future implementation mistake.
 Asset: confidentiality and data-minimization expectations.
-Boundary: browser storage APIs and export files.
-Abuse path: implementation silently writes case data to persistent local storage or a remote service.
-Control: session-scoped case repository, no server-synchronization implementation, explicit encrypted export as a separate user-managed artifact and e2e blocking of `/api/` traffic during local operation.
-Residual risk: exported files inherently retain data after the session and must be governed separately.
-Verification: offline e2e test, source inspection and release static checks.
+Boundary: browser storage APIs, network implementations and file-generation/import implementations.
+Abuse path: implementation silently writes case data to persistent local storage, creates a durable export/backup, transfers it to another suite application or sends it to a remote service.
+Control: session-scoped case repository, no server-synchronization implementation, no export/import package implementation, no suite-handoff implementation, a regression boundary test and e2e blocking of `/api/` traffic during local operation.
+Residual risk: users can still manually copy or screenshot rendered information, and browser/OS features outside CIRN control may retain rendered content or session data.
+Verification: offline e2e test, session-only regression test, source inspection and release static checks.
 
 ## T03 malicious script or dependency execution
 
@@ -50,21 +50,21 @@ Verification: offline e2e incomplete-cache recovery and generated offline-manife
 
 Attacker: responder relying on metadata beyond its meaning.
 Asset: investigation decisions and legal/evidential claims.
-Boundary: metadata-only references, reports and exported packages.
+Boundary: metadata-only references and session-rendered reports.
 Abuse path: user treats a reference as preservation, a hash as proof of lawful collection or a draft report as a regulator-ready submission.
 Control: explicit preservation states, chain-of-custody references, uncertainty fields, report provenance and warnings that legal mappings are assessment inputs.
-Residual risk: product cannot guarantee admissibility, repository retention or external artifact integrity.
+Residual risk: product cannot guarantee admissibility, external repository retention or the integrity of manually copied report text.
 Verification: domain tests, custody invariants and UI copy review.
 
-## T06 export package compromise
+## T06 operator-created external copies
 
-Attacker: offline attacker or recipient of a copied `.cirn` package.
-Asset: exported incident data.
-Boundary: user-managed file storage and passphrase sharing.
-Abuse path: weak passphrase, phishing, endpoint malware or uncontrolled package distribution exposes incident data.
-Control: PBKDF2-SHA-256 key wrapping, AES-GCM encryption, bounded parsing, redaction profiles and wrong-passphrase/tamper tests.
-Residual risk: endpoint compromise or passphrase disclosure defeats package encryption. CIRN cannot control where users store exported files.
-Verification: export container tests for wrong passphrase, tampering, path traversal, size and entry-count abuse.
+Attacker: offline attacker, unauthorized recipient or operator using an unapproved records channel.
+Asset: incident data copied outside the browser session.
+Boundary: clipboard, screenshots, manually copied report text and external records systems.
+Abuse path: a responder manually copies session content into email, chat, a file or another system without appropriate authorization, minimization or retention controls.
+Control: CIRN does not provide a case-data export, import, backup, synchronization, restore or suite-handoff feature; session-only warnings make the boundary explicit.
+Residual risk: no browser application can prevent a user from copying visible information. External copies are governed entirely by organizational policy and the receiving system.
+Verification: source inspection confirms no built-in case-data transfer implementation; deployment review confirms organizational manual-records procedure.
 
 ## T07 incorrect regulatory or methodology output
 
@@ -90,17 +90,17 @@ Verification: direct request without the secret returns 403; request with the co
 
 Attacker: hurried responder or unauthorized local user.
 Asset: availability and integrity of incident records.
-Boundary: tab closure, browser cleanup, explicit erasure, export overwrite and device power loss.
-Abuse path: user assumes browser-session data is durable or mistakes export/report files for automatically backed-up live records.
-Control: prominent session-only notice, session erase action, export prompts and report wording.
-Residual risk: browser or operating-system failure can destroy the only session copy before export.
+Boundary: tab closure, browser cleanup, explicit erasure and device power loss.
+Abuse path: user assumes browser-session data is durable or mistakes a session-rendered report for an automatically backed-up live record.
+Control: prominent session-only notice, explicit session erase action and report wording.
+Residual risk: browser or operating-system failure can destroy the only session copy; CIRN intentionally cannot restore it.
 Verification: start/case copy review and reload persistence e2e within the same tab.
 
-## T10 incorrect device or imported time
+## T10 incorrect device or operator-entered time
 
 Attacker: misconfigured device, attacker or honest user entering wrong time.
 Asset: legal deadlines, incident chronology and evidence timing.
-Boundary: wall clock, timezone parsing, import provenance and calculation engine.
+Boundary: wall clock, timezone parsing, operator-entered timestamp facts and calculation engine.
 Abuse path: wrong zone, reversed chronology, DST/month arithmetic error or backward clock changes deadlines.
 Control: UTC instant storage, original input/zone retention, revisioned anchors, drift warning and conservative uncertainty display.
 Residual risk: offline time is not independently certified and legal calendars require review.
@@ -110,8 +110,8 @@ Verification: DST, month-end, leap-year, reversed timestamp, ranged awareness an
 
 Attacker: implementer, browser feature or future integration.
 Asset: incident confidentiality and privacy.
-Boundary: page title, URL, notifications, analytics, logs and suite handoffs.
+Boundary: page title, URL, notifications, analytics and logs.
 Abuse path: sensitive incident title/content leaks into navigation metadata, query strings or telemetry endpoints.
-Control: no analytics, generic page title, hash routing without incident content, minimized logs and explicit handoff fields.
+Control: no analytics, generic page title, hash routing without incident content and minimized logs.
 Residual risk: user-controlled screenshots, clipboard, operating-system backups and browser sync remain outside application control.
 Verification: generated-file scan, route/title inspection and no-external-runtime-URL gate.

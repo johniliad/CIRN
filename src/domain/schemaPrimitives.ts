@@ -1,7 +1,7 @@
 import { Temporal } from '@js-temporal/polyfill';
 import { z } from 'zod';
 import * as enums from '@/domain/enums';
-import { MAX_IMPORT_BYTES, MAX_IMPORT_ENTRIES, MAX_STRING_LENGTH } from '@/app/constants';
+import { MAX_COLLECTION_ENTRIES, MAX_STRING_LENGTH } from '@/app/constants';
 
 export const idSchema = z.string().regex(/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[47][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/, 'must be a UUIDv4 or UUIDv7');
 export const shortTextSchema = z.string().trim().min(1).max(500);
@@ -10,7 +10,7 @@ export const optionalShortTextSchema = z.string().trim().max(500).nullable();
 export const optionalLongTextSchema = z.string().trim().max(MAX_STRING_LENGTH).nullable();
 export const boundedShortArraySchema = z.array(shortTextSchema).max(100);
 export const boundedLongArraySchema = z.array(longTextSchema).max(100);
-export const idArraySchema = z.array(idSchema).max(MAX_IMPORT_ENTRIES);
+export const idArraySchema = z.array(idSchema).max(MAX_COLLECTION_ENTRIES);
 export const instantSchema = z.string()
   .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z$/, 'must be a UTC ISO instant')
   .max(100)
@@ -42,11 +42,10 @@ export const decisionKindSchema = z.enum(enums.DECISION_KINDS);
 
 export const provenanceSchema = z.object({
   recordedByActorId: idSchema,
-  attribution: z.enum(['SELF_ASSERTED', 'SERVER_AUTHENTICATED', 'IMPORTED', 'SYSTEM_DERIVED']),
+  attribution: z.enum(['SELF_ASSERTED', 'SYSTEM_DERIVED']),
   sourceSystem: shortTextSchema,
   methodologyPackId: idSchema.nullable(),
-  methodologyPackVersion: versionSchema.nullable(),
-  importedFromEventId: idSchema.nullable()
+  methodologyPackVersion: versionSchema.nullable()
 }).strict();
 
 export const entityBaseShape = {
@@ -91,4 +90,3 @@ export const timestampFactSchema = z.object({
 }).strict();
 
 export const factValueSchema = z.union([z.string().max(MAX_STRING_LENGTH), z.number().finite(), z.boolean(), z.null()]);
-export const importBytesSchema = z.number().int().positive().max(MAX_IMPORT_BYTES);

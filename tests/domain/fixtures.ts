@@ -35,8 +35,7 @@ export function provenance() {
     attribution: 'SELF_ASSERTED' as const,
     sourceSystem: 'CIRN_TEST',
     methodologyPackId: ids.pack,
-    methodologyPackVersion: '1.0.0',
-    importedFromEventId: null
+    methodologyPackVersion: '1.0.0'
   };
 }
 
