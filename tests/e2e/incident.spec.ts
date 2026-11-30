@@ -39,6 +39,23 @@ test.describe('stress-first incident navigator', () => {
     await expect(page.locator('.timeline-list')).toContainText('Ticket IR-1001');
   });
 
+
+  test('makes the current task explicit and uses focus mode as a distraction-free execution view', async ({ page }) => {
+    await createCase(page, 'Focused work incident');
+
+    const card = page.locator('.next-best-section [data-testid="action-card"]').first();
+    await card.getByRole('button', { name: 'Start / make current' }).click();
+    await expect(page.getByTestId('focus-mode')).toBeVisible();
+    await expect(page.getByText('You are working on')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Response journey' })).toHaveCount(0);
+    await expect(page.locator('.open-items-summary')).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Return to full navigator' }).click();
+    await expect(page.locator('.current-task-strip')).toContainText('Currently working on');
+    await expect(page.getByRole('heading', { name: 'Current task — finish or update it' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Response journey' })).toBeVisible();
+  });
+
   test('records incident work already performed elsewhere, recalculates position and exposes blockers', async ({ page }) => {
     await createCase(page, 'Ransomware already underway');
 

@@ -169,7 +169,7 @@
         "BASELINE"
       ],
       "ownerRole": "INCIDENT_COMMANDER",
-      "urgency": "NORMAL",
+      "urgency": "HIGH",
       "recommendationStrength": "STRONGLY_RECOMMENDED",
       "obligationBasis": [
         "CIRN_DESIGN"
@@ -571,7 +571,7 @@
         "BASELINE"
       ],
       "ownerRole": "INCIDENT_COMMANDER",
-      "urgency": "NORMAL",
+      "urgency": "HIGH",
       "recommendationStrength": "STRONGLY_RECOMMENDED",
       "obligationBasis": [
         "CIRN_DESIGN"

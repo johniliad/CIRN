@@ -13,7 +13,7 @@
         "BASELINE"
       ],
       "ownerRole": "TECHNICAL_LEAD",
-      "urgency": "NORMAL",
+      "urgency": "HIGH",
       "recommendationStrength": "STRONGLY_RECOMMENDED",
       "obligationBasis": [
         "CIRN_DESIGN"
@@ -268,7 +268,7 @@
         "BASELINE"
       ],
       "ownerRole": "TECHNICAL_LEAD",
-      "urgency": "NORMAL",
+      "urgency": "HIGH",
       "recommendationStrength": "STRONGLY_RECOMMENDED",
       "obligationBasis": [
         "CIRN_DESIGN"

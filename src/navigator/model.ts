@@ -133,6 +133,7 @@ export interface NavigatorModel {
   readonly currentStageStatus: NavigatorStageStatus;
   readonly stages: readonly NavigatorStageView[];
   readonly nextBestAction: NavigatorActionItem | null;
+  readonly currentAction: NavigatorActionItem | null;
   readonly actions: readonly NavigatorActionItem[];
   readonly outstandingActions: readonly NavigatorActionItem[];
   readonly completedActions: readonly NavigatorActionItem[];
@@ -364,11 +365,15 @@ export function buildNavigatorModel(snapshot: CaseSnapshot, evaluation: Evaluati
   const currentStage = inferCurrentStage(snapshot, items, nextBest);
   const currentStageView = stages.find((stage) => stage.definition.id === currentStage.id);
   const facts = factBucket(snapshot);
+  const currentAction = items
+    .filter((item) => item.instance !== null && item.state === 'IN_PROGRESS')
+    .toSorted((left, right) => (right.instance?.updatedAt ?? '').localeCompare(left.instance?.updatedAt ?? ''))[0] ?? null;
   return {
     currentStage,
     currentStageStatus: currentStageView?.status ?? 'NOT_STARTED',
     stages,
     nextBestAction: nextBest,
+    currentAction,
     actions: items,
     outstandingActions: outstanding,
     completedActions: completed,

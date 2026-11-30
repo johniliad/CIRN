@@ -24,7 +24,7 @@ export function ResponseJourney({ model, selectedStage, onSelect }: { model: Nav
           </div>
         ))}
       </div>
-      <p className="journey-note">Incident response is iterative. You can inspect or update any area; the journey does not force linear completion.</p>
+      <p className="journey-note">Incident response is iterative. You can inspect or update any area; the journey does not force linear completion. CIRN prioritizes immediate safety, volatile evidence, leadership/declaration and containment ahead of lower-priority analysis and administrative work, consistent with parallel Detect/Respond/Recover activity in NIST SP 800-61r3.</p>
     </section>
   );
 }
@@ -91,8 +91,13 @@ export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [] }: { snap
 
 export function IncidentSnapshotPanel({ model }: { model: NavigatorModel }): React.JSX.Element {
   return (
-    <section className="incident-snapshot" aria-labelledby="snapshot-title">
-      <h2 id="snapshot-title">Incident snapshot</h2>
+    <details className="navigator-panel collapsible-panel incident-snapshot">
+      <summary>
+        <span>
+          <h2 id="snapshot-title">Incident snapshot</h2>
+          <small>{model.knownFacts.length} known · {model.suspectedFacts.length} suspected · {model.unknownFacts.length} unknown</small>
+        </span>
+      </summary>
       <div className="snapshot-grid">
         <div>
           <h3>We know</h3>
@@ -107,14 +112,20 @@ export function IncidentSnapshotPanel({ model }: { model: NavigatorModel }): Rea
           {model.unknownFacts.length ? <ul>{model.unknownFacts.slice(0, 5).map((fact) => <li key={`${fact.scopeId ?? 'global'}:${fact.key}`}>{factPresentation(fact)}</li>)}</ul> : <p>Important unknowns will appear here when recorded.</p>}
         </div>
       </div>
-    </section>
+    </details>
   );
 }
 
 export function ParallelWorkPanel({ model }: { model: NavigatorModel }): React.JSX.Element {
+  const attentionCount = model.parallelWork.filter((item) => item.attention).length;
   return (
-    <section className="navigator-panel" aria-labelledby="parallel-title">
-      <h2 id="parallel-title">Active parallel work</h2>
+    <details className="navigator-panel collapsible-panel" open={attentionCount > 0}>
+      <summary>
+        <span>
+          <h2 id="parallel-title">Active parallel work</h2>
+          <small>{attentionCount ? `${attentionCount} need${attentionCount === 1 ? 's' : ''} attention` : `${model.parallelWork.length} background workstreams`}</small>
+        </span>
+      </summary>
       <div className="parallel-grid">
         {model.parallelWork.map((item) => (
           <details className={item.attention ? 'parallel-item attention' : 'parallel-item'} key={item.id}>
@@ -124,7 +135,7 @@ export function ParallelWorkPanel({ model }: { model: NavigatorModel }): React.J
           </details>
         ))}
       </div>
-    </section>
+    </details>
   );
 }
 

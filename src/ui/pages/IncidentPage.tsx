@@ -246,6 +246,8 @@ export function IncidentPage(): React.JSX.Element {
   async function saveAction(item: NavigatorActionItem, input: ActionUpdateInput): Promise<void> {
     if (!snapshot) throw new Error('Incident is not loaded.');
     const next = await recordActionUpdate(snapshot, item, input, pack.actions);
+    if (input.state === 'IN_PROGRESS' && input.outcome === 'Started') setFocusedActionKey(item.key);
+    if (input.state !== 'IN_PROGRESS' && focusedActionKey === item.key) setFocusedActionKey(null);
     saved(next);
   }
 
@@ -306,6 +308,8 @@ export function IncidentPage(): React.JSX.Element {
   const selectedOpen = selectedActions.filter((item) => !['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED', 'DEFERRED'].includes(item.state));
   const selectedFinished = selectedActions.filter((item) => !selectedOpen.includes(item));
   const focusedAction = focusedActionKey ? model.actions.find((item) => item.key === focusedActionKey) ?? null : null;
+  const primaryAction = model.currentAction ?? model.nextBestAction;
+  const upNextAction = model.currentAction && model.nextBestAction && model.nextBestAction.key !== model.currentAction.key ? model.nextBestAction : null;
   const prioritizedFacts = priorityQuestionKeys(evaluation, snapshot);
   const meaningfulWork = snapshot.actionInstances.length + snapshot.facts.length + snapshot.decisions.length;
 
@@ -333,6 +337,20 @@ export function IncidentPage(): React.JSX.Element {
       </nav>
 
       {activeView === 'navigator' ? (
+        focusedAction ? (
+          <section className="focus-mode" aria-labelledby="focus-mode-title" data-testid="focus-mode">
+            <div className="focus-heading">
+              <div>
+                <p className="cirn-eyebrow">You are working on</p>
+                <h2 id="focus-mode-title">{focusedAction.title}</h2>
+                <p>{focusedAction.stage === 'parallel' ? 'Parallel response work' : `${focusedAction.stage} stage`} · {focusedAction.statusLabel.toLowerCase()}</p>
+              </div>
+              <button type="button" className="button-muted" onClick={() => setFocusedActionKey(null)}>Return to full navigator</button>
+            </div>
+            <p className="focus-help">Everything else is hidden while you finish or update this task. Record partial completion honestly; partial progress is useful operational information.</p>
+            <ActionCard item={focusedAction} prominent focused onSave={saveAction} />
+          </section>
+        ) : (
         <>
           <section className="you-are-here" aria-labelledby="current-stage-title">
             <p>YOU ARE HERE</p>
@@ -343,19 +361,25 @@ export function IncidentPage(): React.JSX.Element {
 
           <ResponseJourney model={model} selectedStage={selectedStage} onSelect={setSelectedStage} />
 
-          {focusedAction ? (
-            <section className="focus-mode" aria-labelledby="focus-mode-title" data-testid="focus-mode">
-              <div className="focus-heading"><h2 id="focus-mode-title">Focused action mode</h2><button type="button" className="button-muted" onClick={() => setFocusedActionKey(null)}>Close focus mode</button></div>
-              <ActionCard item={focusedAction} prominent focused onSave={saveAction} />
+          {model.currentAction ? (
+            <section className="current-task-strip" aria-label="Current task">
+              <div>
+                <span>Currently working on</span>
+                <strong>{model.currentAction.title}</strong>
+              </div>
+              <button type="button" className="button-secondary" onClick={() => setFocusedActionKey(model.currentAction?.key ?? null)}>Resume focused work</button>
             </section>
           ) : null}
 
           <section className="next-best-section" aria-labelledby="next-best-title">
             <div className="next-best-heading">
-              <h2 id="next-best-title">Next best action</h2>
+              <div>
+                <h2 id="next-best-title">{model.currentAction ? 'Current task — finish or update it' : 'Next best action'}</h2>
+                {upNextAction ? <p className="up-next">Up next: {upNextAction.title}</p> : null}
+              </div>
               <button type="button" className="button-secondary" onClick={() => setActiveView('actions')}>Already done something? Record it</button>
             </div>
-            {model.nextBestAction ? <ActionCard item={model.nextBestAction} prominent onSave={saveAction} onFocus={(item) => setFocusedActionKey(item.key)} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
+            {primaryAction ? <ActionCard item={primaryAction} prominent onSave={saveAction} onFocus={(item) => setFocusedActionKey(item.key)} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
           </section>
 
           <OpenItemsSummary model={model} />
@@ -373,12 +397,13 @@ export function IncidentPage(): React.JSX.Element {
               </div>
               <StageStatusControl snapshot={snapshot} stage={selected.definition.id} onSetStatus={setStageStatus} />
             </div>
-            {selectedOpen.length ? selectedOpen.slice(0, 4).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} onFocus={(action) => setFocusedActionKey(action.key)} />) : <p className="muted-panel">No open actions are currently shown for this area. If work has already been performed, use Actions to record it.</p>}
-            {selectedOpen.length > 4 ? <p>{selectedOpen.length - 4} additional open action{selectedOpen.length - 4 === 1 ? '' : 's'} available in Actions.</p> : null}
-            {selectedFinished.length ? <details className="finished-actions"><summary>Completed, deferred and inactive work in this area ({selectedFinished.length})</summary>{selectedFinished.map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} />)}</details> : null}
+            {selectedOpen.length ? selectedOpen.slice(0, 2).map((item) => <ActionCard key={item.key} item={item} compact onSave={saveAction} onFocus={(action) => setFocusedActionKey(action.key)} />) : <p className="muted-panel">No open actions are currently shown for this area. If work has already been performed, use Actions to record it.</p>}
+            {selectedOpen.length > 2 ? <p className="more-work-note">{selectedOpen.length - 2} additional open action{selectedOpen.length - 2 === 1 ? '' : 's'} intentionally hidden here. Use Actions when you need the full list.</p> : null}
+            {selectedFinished.length ? <details className="finished-actions"><summary>Completed, deferred and inactive work in this area ({selectedFinished.length})</summary>{selectedFinished.map((item) => <ActionCard key={item.key} item={item} compact onSave={saveAction} />)}</details> : null}
             <OperationalRecords stage={selected.definition.id} snapshot={snapshot} evaluation={evaluation} onSaved={saved} />
           </section>
         </>
+        )
       ) : null}
 
       {activeView === 'timeline' ? (

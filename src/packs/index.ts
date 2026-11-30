@@ -1,4 +1,4 @@
-import type { ActionDefinition, RuleDefinition } from '@/domain/actionTypes';
+import type { ActionDefinition, Predicate, RuleDefinition, RulePriorityClass, UnknownBehavior } from '@/domain/actionTypes';
 import { parseAction } from '@/domain/schemas';
 import type { MethodologyPack } from '@/rules/engine';
 import manifestJson from '@/packs/manifest.json';
@@ -47,38 +47,72 @@ function genericRules(actions: readonly ActionDefinition[]): RuleDefinition[] {
   }));
 }
 
-const BASELINE_RULES: readonly [string, string, string, boolean][] = [
-  ['R-SAFE-01', 'D02', 'facts.safetyConsequenceCredible', true],
-  ['R-LEAD-01', 'D03', 'facts.leadAssigned', false],
-  ['R-EVID-01', 'D09', 'facts.relevantEvidenceIdentified', true],
-  ['R-EVID-02', 'D09', 'facts.relevantLogsNearExpiry', true],
-  ['R-PRIV-01', 'D10', 'facts.personalDataExposureCredible', true],
-  ['R-REG-01', 'D05', 'facts.possibleSignificantIncident', true],
-  ['R-BC-01', 'D12', 'facts.criticalServiceAffected', true],
-  ['R-ID-01', 'D15', 'facts.controlPlaneCompromised', true],
-  ['R-SCOPE-01', 'D06', 'facts.confirmedNewAffectedService', true],
-  ['R-CONT-01', 'C07', 'facts.containmentActionRecorded', true],
-  ['R-REC-01', 'V01', 'facts.recoveryRequested', true],
-  ['R-REC-02', 'E06', 'facts.postRestoreCompromiseFound', true],
-  ['R-CLOSE-01', 'L01', 'facts.closureRequested', true],
-  ['R-PIR-01', 'J01', 'facts.operationalClosureRecorded', true],
-  ['R-HOLD-01', 'H05', 'facts.activeHoldIntersectsEvidenceScope', true],
-  ['R-OFF-01', 'X07', 'facts.sessionLossRisk', true],
-  ['R-CLOCK-01', 'D05', 'facts.deadlineAnchorMissingOrDisputed', true],
-  ['R-UPDATE-01', 'X05', 'facts.newMethodologyAvailable', true],
-];
+function actionInState(actionDefinitionId: string, state: 'COMPLETED' | 'WAIVED' | 'NOT_APPLICABLE' | 'CANCELLED'): Predicate {
+  return { op: 'actionState', actionDefinitionId, scopeId: null, state };
+}
+
+function actionNotFinished(actionDefinitionId: string): Predicate {
+  return {
+    op: 'not',
+    operand: {
+      op: 'any',
+      operands: [
+        actionInState(actionDefinitionId, 'COMPLETED'),
+        actionInState(actionDefinitionId, 'WAIVED'),
+        actionInState(actionDefinitionId, 'NOT_APPLICABLE'),
+        actionInState(actionDefinitionId, 'CANCELLED')
+      ]
+    }
+  };
+}
+
+type BaselineRuleSpec = readonly [string, string, Predicate, UnknownBehavior, RulePriorityClass];
+
+const BASELINE_RULES: readonly BaselineRuleSpec[] = [
+  ['R-SAFE-01', 'D02', actionNotFinished('D02'), 'ASSUME_FALSE', 'SAFETY'],
+  ['R-EVID-01', 'D09', actionNotFinished('D09'), 'ASSUME_FALSE', 'LEGAL_OR_EVIDENCE_URGENT'],
+  ['R-LEAD-01', 'D03', actionNotFinished('D03'), 'ASSUME_FALSE', 'CRITICAL_QUESTION'],
+  ['R-REG-01', 'D08', actionNotFinished('D08'), 'ASSUME_FALSE', 'CRITICAL_QUESTION'],
+  ['R-CONT-01', 'C01', { op: 'any', operands: [
+    { op: 'eq', path: 'facts.possibleSignificantIncident', value: true },
+    { op: 'eq', path: 'facts.containmentActionRecorded', value: true },
+    { op: 'actionState', actionDefinitionId: 'D08', scopeId: null, state: 'COMPLETED' }
+  ] }, 'ASSUME_FALSE', 'CONTROL_TRUST'],
+  ['R-CONT-02', 'C02', { op: 'all', operands: [
+    { op: 'actionState', actionDefinitionId: 'C01', scopeId: null, state: 'COMPLETED' },
+    actionNotFinished('C02')
+  ] }, 'ASSUME_FALSE', 'CONTROL_TRUST'],
+  ['R-CONT-03', 'C03', { op: 'all', operands: [
+    { op: 'actionState', actionDefinitionId: 'C01', scopeId: null, state: 'COMPLETED' },
+    actionNotFinished('C03')
+  ] }, 'ASSUME_FALSE', 'CONTROL_TRUST'],
+  ['R-CONT-04', 'C04', { op: 'eq', path: 'facts.controlPlaneCompromised', value: true }, 'ASSUME_FALSE', 'CONTROL_TRUST'],
+  ['R-BC-01', 'D12', actionNotFinished('D12'), 'ASSUME_FALSE', 'CRITICAL_QUESTION'],
+  ['R-SCOPE-01', 'D06', actionNotFinished('D06'), 'ASSUME_FALSE', 'CRITICAL_QUESTION'],
+  ['R-PRIV-01', 'D10', actionNotFinished('D10'), 'ASSUME_FALSE', 'NORMAL'],
+  ['R-ID-01', 'D15', actionNotFinished('D15'), 'ASSUME_FALSE', 'NORMAL'],
+  ['R-EVID-02', 'D09', { op: 'eq', path: 'facts.relevantLogsNearExpiry', value: true }, 'ASSUME_FALSE', 'LEGAL_OR_EVIDENCE_URGENT'],
+  ['R-REC-01', 'V01', { op: 'eq', path: 'facts.recoveryRequested', value: true }, 'ASSUME_FALSE', 'NORMAL'],
+  ['R-REC-02', 'E06', { op: 'eq', path: 'facts.postRestoreCompromiseFound', value: true }, 'ASSUME_FALSE', 'CONTROL_TRUST'],
+  ['R-CLOSE-01', 'L01', { op: 'eq', path: 'facts.closureRequested', value: true }, 'ASSUME_FALSE', 'NORMAL'],
+  ['R-PIR-01', 'J01', { op: 'eq', path: 'facts.operationalClosureRecorded', value: true }, 'ASSUME_FALSE', 'NORMAL'],
+  ['R-HOLD-01', 'H05', { op: 'eq', path: 'facts.activeHoldIntersectsEvidenceScope', value: true }, 'ASSUME_FALSE', 'LEGAL_OR_EVIDENCE_URGENT'],
+  ['R-OFF-01', 'X07', { op: 'eq', path: 'facts.sessionLossRisk', value: true }, 'ASSUME_FALSE', 'NORMAL'],
+  ['R-CLOCK-01', 'X03', { op: 'eq', path: 'facts.deadlineAnchorMissingOrDisputed', value: true }, 'ASSUME_FALSE', 'LEGAL_OR_EVIDENCE_URGENT'],
+  ['R-UPDATE-01', 'X05', { op: 'eq', path: 'facts.newMethodologyAvailable', value: true }, 'ASSUME_FALSE', 'NORMAL']
+]
 
 function baselineRules(actions: readonly ActionDefinition[]): RuleDefinition[] {
   const byId = new Map(actions.map((action) => [action.id, action]));
-  return BASELINE_RULES.map(([ruleId, actionId, path, value]) => {
+  return BASELINE_RULES.map(([ruleId, actionId, predicate, unknownBehavior, priorityClass]) => {
     const action = byId.get(actionId);
     if (!action) throw new Error(`Baseline rule ${ruleId} references missing action ${actionId}.`);
     return {
       id: ruleId,
       actionDefinitionId: actionId,
-      predicate: { op: 'eq', path, value },
-      unknownBehavior: 'ASK',
-      priorityClass: ruleId === 'R-SAFE-01' ? 'SAFETY' : ruleId.startsWith('R-EVID') || ruleId === 'R-CLOCK-01' ? 'LEGAL_OR_EVIDENCE_URGENT' : ruleId === 'R-ID-01' ? 'CONTROL_TRUST' : ruleId === 'R-BC-01' || ruleId === 'R-SCOPE-01' ? 'CRITICAL_QUESTION' : 'NORMAL',
+      predicate,
+      unknownBehavior,
+      priorityClass,
       resultTemplate: `${ruleId} requires ${action.title}.`,
       sourceMappings: action.sourceMappings,
       fixtureId: ruleId,

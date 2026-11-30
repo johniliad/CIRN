@@ -71,6 +71,8 @@ function verifyDependencyCycles(ids: ReadonlySet<string>, dependencies: Readonly
   for (const id of ids) visit(id, []);
 }
 
+let baselineRuleCount = 0;
+
 try {
   const pack = loadBundledPack();
   const ids = new Set(pack.actions.map((action) => action.id));
@@ -85,9 +87,11 @@ try {
   const dependencies = new Map(pack.actions.map((action) => [action.id, action.dependencies.map((dependency) => typeof dependency === 'string' ? dependency : dependency.actionDefinitionId)] as const));
   verifyDependencyCycles(ids, dependencies);
   const ruleIds = new Set(pack.rules.map((rule) => rule.id));
-  for (const id of ['R-SAFE-01','R-LEAD-01','R-EVID-01','R-EVID-02','R-PRIV-01','R-REG-01','R-BC-01','R-ID-01','R-SCOPE-01','R-CONT-01','R-REC-01','R-REC-02','R-CLOSE-01','R-PIR-01','R-HOLD-01','R-OFF-01','R-CLOCK-01','R-UPDATE-01']) {
+  for (const id of ['R-SAFE-01','R-LEAD-01','R-EVID-01','R-EVID-02','R-PRIV-01','R-REG-01','R-BC-01','R-ID-01','R-SCOPE-01','R-CONT-01','R-CONT-02','R-CONT-03','R-CONT-04','R-REC-01','R-REC-02','R-CLOSE-01','R-PIR-01','R-HOLD-01','R-OFF-01','R-CLOCK-01','R-UPDATE-01']) {
     if (!ruleIds.has(id)) failures.push(`Missing baseline rule ${id}`);
   }
+  baselineRuleCount = pack.rules.filter((rule) => /^R-/u.test(rule.id)).length;
+  if (baselineRuleCount !== 21) failures.push(`Expected 21 curated baseline rules, found ${baselineRuleCount}.`);
   const legalPacks = loadLegalPacks();
   if (legalPacks.length !== 6) failures.push(`Expected 6 legal packs, found ${legalPacks.length}.`);
   const obligationIds = new Set<string>();
@@ -112,4 +116,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log('Pack verification passed (157 actions, 18 baseline rules, 8 scenario playbooks, 6 legal packs, digest verified).');
+console.log(`Pack verification passed (157 actions, ${baselineRuleCount} baseline rules, 8 scenario playbooks, 6 legal packs, digest verified).`);

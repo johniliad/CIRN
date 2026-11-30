@@ -45,7 +45,7 @@ function outcomeFollowUp(outcome: string): boolean {
   return outcome === 'Done — follow-up required';
 }
 
-export function ActionCard({ item, prominent = false, focused = false, onSave, onFocus }: { item: NavigatorActionItem; prominent?: boolean; focused?: boolean; onSave: (item: NavigatorActionItem, input: ActionUpdateInput) => Promise<void>; onFocus?: ((item: NavigatorActionItem) => void) | undefined }): React.JSX.Element {
+export function ActionCard({ item, prominent = false, focused = false, compact = false, onSave, onFocus }: { item: NavigatorActionItem; prominent?: boolean; focused?: boolean; compact?: boolean; onSave: (item: NavigatorActionItem, input: ActionUpdateInput) => Promise<void>; onFocus?: ((item: NavigatorActionItem) => void) | undefined }): React.JSX.Element {
   const [mode, setMode] = useState<'none' | 'complete' | 'blocked' | 'deferred' | 'waived'>('none');
   const [outcome, setOutcome] = useState('Done successfully');
   const [note, setNote] = useState('');
@@ -91,7 +91,7 @@ export function ActionCard({ item, prominent = false, focused = false, onSave, o
 
   const terminal = ['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED'].includes(item.state);
   return (
-    <article className={`action-card ${prominent ? 'action-card-prominent' : ''} ${focused ? 'action-card-focused' : ''}`} data-testid="action-card">
+    <article className={`action-card ${prominent ? 'action-card-prominent' : ''} ${focused ? 'action-card-focused' : ''} ${compact ? 'action-card-compact' : ''}`} data-testid="action-card">
       <div className="action-card-heading">
         <div>
           <p className="action-kicker">{item.urgency.toLowerCase()} priority · {item.ownerRole.replaceAll('_', ' ').toLowerCase()}</p>
@@ -100,10 +100,10 @@ export function ActionCard({ item, prominent = false, focused = false, onSave, o
         <span className={`status-label status-${item.state.toLowerCase()}`}>{item.statusLabel}</span>
       </div>
       <p className="action-why"><strong>Why:</strong> {item.staleReason ?? item.why}</p>
-      <p><strong>Expected result:</strong> {item.expectedOutcome}</p>
-      {item.completionProof.length > 0 ? <p><strong>Completion proof:</strong> {item.completionProof.join('; ')}</p> : null}
-      {item.cautions.length > 0 ? <p className="attention-text"><strong>Caution:</strong> {item.cautions.join(' ')}</p> : null}
-      {item.preconditions.length > 0 ? <p className="attention-text"><strong>Before starting:</strong> {item.preconditions.join(' ')}</p> : null}
+      {!compact ? <p><strong>Expected result:</strong> {item.expectedOutcome}</p> : null}
+      {!compact && item.completionProof.length > 0 ? <p><strong>Completion proof:</strong> {item.completionProof.join('; ')}</p> : null}
+      {!compact && item.cautions.length > 0 ? <p className="attention-text"><strong>Caution:</strong> {item.cautions.join(' ')}</p> : null}
+      {!compact && item.preconditions.length > 0 ? <p className="attention-text"><strong>Before starting:</strong> {item.preconditions.join(' ')}</p> : null}
       {(prominent || focused) && item.steps.length > 0 ? (
         <div className="action-steps-inline">
           <strong>Do this:</strong>
@@ -112,12 +112,12 @@ export function ActionCard({ item, prominent = false, focused = false, onSave, o
       ) : null}
 
       <div className="action-buttons" aria-label={`Update ${item.title}`}>
-        {!terminal && item.state !== 'IN_PROGRESS' ? <button type="button" className="button-secondary" disabled={saving} onClick={() => void save({ state: 'IN_PROGRESS', outcome: 'Started' })}>Start</button> : null}
+        {!terminal && item.state !== 'IN_PROGRESS' ? <button type="button" className="button-secondary" disabled={saving} onClick={() => void save({ state: 'IN_PROGRESS', outcome: 'Started' })}>Start / make current</button> : null}
         {!terminal ? <button type="button" disabled={saving} onClick={() => setMode(mode === 'complete' ? 'none' : 'complete')}>Mark complete</button> : null}
         {!terminal ? <button type="button" className="button-secondary" disabled={saving} onClick={() => setMode(mode === 'blocked' ? 'none' : 'blocked')}>Blocked</button> : null}
         {!terminal ? <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'deferred' ? 'none' : 'deferred')}>Defer</button> : null}
         {!terminal ? <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'waived' ? 'none' : 'waived')}>Waive</button> : null}
-        {!terminal && onFocus && !focused ? <button type="button" className="button-muted" onClick={() => onFocus(item)}>Focus mode</button> : null}
+        {!terminal && onFocus && !focused ? <button type="button" className="button-muted" onClick={() => onFocus(item)}>Work on this</button> : null}
         {item.state === 'COMPLETED' ? <button type="button" className="button-secondary" disabled={saving} onClick={() => void save({ state: 'REVALIDATION_REQUIRED', outcome: 'Needs review', note: 'New information requires this action to be reviewed.' })}>Needs review</button> : null}
       </div>
 
