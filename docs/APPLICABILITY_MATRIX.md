@@ -89,6 +89,8 @@ No row below permits an automatic legal conclusion when required article-level v
 
 ## Reporting-route verification record
 
+The legal worksheet displays maintained directory entries for the Greek NCA route, DORA 2025/302 forms/procedures and the currently unverified CRA reporting process where those entries exist. These entries are review aids, not authority to submit. Each operational record must still capture:
+
 - Route owner, authority or recipient, channel, form/version identifier and last checked date.
 - Whether the route is official, contractual, internal, manual fallback or unverified.
 - Whether portal unavailability changes the channel task without pausing the underlying clock.

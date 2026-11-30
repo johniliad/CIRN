@@ -16,10 +16,16 @@
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "verify:packs": "vite-node scripts/verify-packs.mts",
+    "sign:packs": "vite-node scripts/sign-packs.ts",
+    "generate:pack-signing-key": "vite-node scripts/generate-pack-signing-key.ts",
     "check": "npm run typecheck && npm run lint && npm run test && npm run verify:packs && npm run verify:schemas && npm run build",
     "generate:schemas": "vite-node scripts/generate-json-schemas.ts",
     "verify:schemas": "vite-node scripts/generate-json-schemas.ts --check",
     "verify:release": "npm run build && vite-node scripts/verify-release.ts",
+    "verify:deployment": "npm run build && vite-node scripts/verify-deployment.ts",
+    "prepare:deployment": "npm run build && vite-node scripts/write-deployment-artifacts.ts",
+    "purge:cloudflare": "vite-node scripts/purge-cloudflare-cache.ts",
+    "test:e2e:live": "playwright test --config=playwright.live.config.ts tests/e2e/production-smoke.spec.ts",
     "release:check": "npm run check && npm run test:e2e && npm run verify:release"
   },
   "dependencies": {

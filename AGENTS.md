@@ -10,7 +10,7 @@
 ## Current product constraint
 
 - CIRN is strictly session-only. Do not reintroduce IndexedDB/Dexie vault persistence, a PHP/MySQL server implementation, client synchronization, export/import packages, suite handoffs, backups, restore functionality or automatic/manual in-application remote retention for incident case data.
-- Historical requirement files still mention the superseded vault and optional collaboration service; follow `docs/IMPLEMENTATION_CHECKLIST.md`, `docs/DEPLOYMENT.md` and `docs/THREAT_MODEL.md` for the current decision.
+- The original requirement files are deprecated historical inputs and are not active acceptance requirements. Follow `docs/IMPLEMENTATION_CHECKLIST.md`, `docs/DEPLOYMENT.md` and `docs/THREAT_MODEL.md` for the current decision.
 
 ## Verification
 
@@ -19,6 +19,8 @@
 - Exact Node 22 spot gate used in checkpoint 1:
   `npx -y node@22 node_modules/typescript/bin/tsc --noEmit && npx -y node@22 node_modules/eslint/bin/eslint.js . && npx -y node@22 node_modules/vitest/vitest.mjs run && npx -y node@22 node_modules/vite-node/dist/cli.mjs scripts/verify-packs.mts && npx -y node@22 node_modules/vite-node/dist/cli.mjs scripts/generate-json-schemas.ts --check && npx -y node@22 node_modules/vite/bin/vite.js build`
 - `npm run dev` may fail on the network filesystem because of file watching; use `npx vite preview --host 127.0.0.1 --port 4173` after a build for visual review.
+- Deployment preparation/verification: `npm run prepare:deployment`, then `npm run verify:deployment` after upload/CDN purge; production-host browser smoke: `npm run test:e2e:live`.
+- Methodology-pack signatures: keep private keys outside the repository; sign changed packs with `npm run sign:packs -- --key-file /secure/path/outside/repo/private.pem` and verify with `npm run verify:packs`.
 
 ## Git
 

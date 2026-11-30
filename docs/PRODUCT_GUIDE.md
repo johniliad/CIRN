@@ -156,12 +156,12 @@ This is traceability support, not certification or proof of organizational compl
 
 The detailed legal worksheet supports regulatory applicability and deadline assessment. It separates:
 
-- organization applicability;
-- incident-trigger applicability;
-- awareness or anchor timestamps;
+- organization applicability, including entity, establishment/service countries, sectors, services, regulated roles, size, exemptions, supervisory relationships, contracts and uncertainty notes;
+- incident-trigger applicability and review time;
+- awareness or anchor timestamps with original input, explicit zone/offset, precision, confidence, optional uncertainty range and rationale;
 - deadline calculation;
 - reporting-route verification;
-- draft/submission/acknowledgment state;
+- externally sent version, channel, sender, recipient reference, receipt, acknowledgement meaning, follow-up state and submission notes;
 - unresolved questions and assessor review.
 
 A clock can be provisional, running, due soon, overdue, superseded or otherwise non-authoritative. Never treat a green-looking clock or a generated draft as proof of compliance.

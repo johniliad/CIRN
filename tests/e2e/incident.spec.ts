@@ -232,6 +232,58 @@ test.describe('stress-first incident navigator', () => {
     await expect(page.getByTestId('markdown-report')).toContainText('Responder wellbeing');
   });
 
+  test('records complete legal applicability, anchor and submission workflow metadata', async ({ page }) => {
+    await createCase(page, 'Legal workflow incident');
+    await page.getByRole('button', { name: 'Reference' }).click();
+    await page.getByRole('link', { name: 'Open detailed regulatory worksheet' }).click();
+    await expect(page.getByRole('heading', { name: 'Regulatory applicability and clocks' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Reporting route and form verification' })).toBeVisible();
+    await expect(page.getByText('No universal default route is recorded for the selected profile.')).toBeVisible();
+    await page.getByLabel('Profile').selectOption('GREECE_NIS2');
+    await expect(page.getByText('Greek National Cybersecurity Authority route')).toBeVisible();
+    await expect(page.getByText('NCA public reporting page; current form version requires reviewer confirmation')).toBeVisible();
+
+    await page.getByLabel('Legal entity name').fill('Synthetic Legal Entity');
+    await page.getByLabel('Establishment countries, comma-separated').fill('GR');
+    await page.getByLabel('Service countries, comma-separated').fill('GR, DE');
+    await page.getByLabel('Sectors, comma-separated').fill('digital infrastructure');
+    await page.getByLabel('Services, comma-separated').fill('managed service');
+    await page.getByLabel('Size class').selectOption('MEDIUM');
+    await page.getByRole('checkbox', { name: 'NIS2_ENTITY' }).check();
+    await page.getByLabel('Exemptions claimed, comma-separated').fill('none verified');
+    await page.getByLabel('Supervisory relationships, comma-separated').fill('competent authority under review');
+    await page.getByLabel('Relevant contracts or notice duties, one per line or comma-separated').fill('Customer notice contract reference EXT-1');
+    await page.getByLabel('Assessment notes and uncertainty').fill('Synthetic assessment uncertainty retained for reviewer.');
+    await page.getByLabel('Profile').selectOption('NIS2');
+    await page.getByLabel('Incident trigger').selectOption('POSSIBLE');
+    await page.getByLabel('Review time — optional').fill('2026-02-01T09:00:00Z');
+    await page.getByRole('button', { name: 'Record assessor-owned applicability' }).click();
+    await expect(page.getByRole('status')).toContainText('assessment recorded');
+
+    await page.getByLabel('Anchor time as originally evidenced').fill('2026-01-31T14:30:00+02:00[Europe/Athens]');
+    await page.getByLabel('Declared timezone or zone label').fill('Europe/Athens');
+    await page.getByLabel('Anchor semantic').fill('NIS2_SIGNIFICANCE_AWARENESS');
+    await page.getByLabel('Precision').selectOption('MINUTE');
+    await page.getByLabel('Confidence').selectOption('HIGH');
+    await page.getByLabel('Verification rationale').fill('Synthetic evidence timestamp with explicit offset.');
+    await page.getByRole('button', { name: 'Record anchor timestamp' }).click();
+    await expect(page.getByRole('status')).toContainText('Deadline anchor timestamp recorded');
+
+    await page.getByLabel('Obligation').selectOption('NIS2-EARLY-WARNING-24');
+    await page.getByLabel('Content version').fill('1');
+    await page.getByLabel('Channel').fill('Synthetic authority portal');
+    await page.getByLabel('Sender').fill('Synthetic regulatory owner');
+    await page.getByLabel('Recipient or authority reference').fill('AUTH-REF-1');
+    await page.getByLabel('Acknowledgement meaning').selectOption('RECEIPT_ONLY');
+    await page.getByLabel('Submitted at — optional').fill('2026-01-31T15:05:00+02:00[Europe/Athens]');
+    await page.getByLabel('Receipt received at — optional').fill('2026-01-31T15:12:00+02:00[Europe/Athens]');
+    await page.getByLabel('Receipt reference — required when a receipt time is recorded').fill('RECEIPT-1');
+    await page.getByLabel('Submission notes, uncertainty and external-preservation location').fill('Synthetic receipt metadata; official content preserved outside CIRN.');
+    await page.getByRole('button', { name: 'Record submission metadata' }).click();
+    await expect(page.getByRole('status')).toContainText('Submission version and receipt metadata recorded');
+    await expect(page.getByText('NIS2-EARLY-WARNING-24: version 1, RECEIPT_ONLY, channel Synthetic authority portal')).toBeVisible();
+  });
+
   test('keeps methodology precise, traceable and separate from the operational workflow', async ({ page }) => {
     await createCase(page, 'Methodology review incident');
 

@@ -79,11 +79,149 @@ npm run build
 
 The static output is written to `dist/`. Upload the **contents** of `dist/`, not the `dist` directory itself.
 
+### Methodology-pack signing key
+
+Bundled methodology packs are verified with a SHA-256 manifest digest and an Ed25519 publisher signature. The trusted public keys are committed in `src/packs/trusted-publishers.json`; the private signing key must remain outside the repository and must never be committed.
+
+When methodology content changes:
+
+1. regenerate or reconcile the pack manifest digest;
+2. sign it with `npm run sign:packs -- --key-file /secure/path/outside/repo/private.pem`;
+3. run `npm run verify:packs` before building.
+
+To rotate a publisher key, generate the new key outside the repository with `npm run generate:pack-signing-key -- --output-dir /secure/path/outside/repo --key-id cirn-pack-ed25519-YYYY-MM`, add the new public key to the trust store as active, mark the prior key retired with an appropriate `validUntil`, sign with the new key and verify. External pack-update distribution is outside the approved product scope; methodology updates ship only inside reviewed application releases.
+
 For a stronger verification pass:
 
 ```bash
 npm run release:check
 ```
+
+## Deployment order, CDN cache control and verification
+
+The observed Cloudflare deployment incident established these operational rules:
+
+- Changing a Cloudflare cache rule does **not** remove objects already stored in the edge cache.
+- A stale cached `sw.js` prevents an existing browser from discovering that a new service worker exists.
+- Cloudflare can cache temporary `404` responses produced while files are being uploaded one by one. Such negative caches must be purged explicitly.
+- A cache-bypassing query probe can prove that the origin is correct while the normal public URL remains stale. That is a CDN/cache problem, not a browser defect.
+- First offline installation can generate a burst of static-file requests. Cloudflare rate limiting that returns `429` for these requests can prevent offline readiness.
+- HTML rewriting or injection can alter the entrypoint before service-worker control and must remain disabled for CIRN.
+
+### Required cache policy
+
+These deployment-control files must not be served from a shared edge cache and must be revalidated every time:
+
+```text
+/index.html
+/sw.js
+/offline-manifest.json
+/manifest.webmanifest
+/splash.html
+```
+
+They should carry:
+
+```text
+Cache-Control: no-cache, no-store, must-revalidate
+```
+
+Fingerprinted `/assets/*` files and the fingerprinted `workbox-*.js` runtime may use long-lived immutable caching because their filenames change when their content changes. Unversioned images/icons should remain revalidatable unless their filenames are fingerprinted.
+
+Use `deployment/cache-control.htaccess` as the Apache cache-control template. If the origin gate is also used, merge it with `deployment/cloudflare-origin-gate.htaccess` rather than blindly overwriting one with the other.
+
+Cloudflare must additionally bypass edge cache for the deployment-control files. A broad temporary rule such as “hostname equals `cirn.iliadis.net` → bypass cache” is acceptable while deployment behavior is being stabilized. A narrower long-term rule must at least match the control files above. Purge existing objects after changing the rule; the rule alone does not purge them.
+
+### Upload order
+
+Generate the current ordered upload plan and Cloudflare purge checklist after building:
+
+```bash
+npm run prepare:deployment
+```
+
+This writes:
+
+```text
+deployment/upload-plan.txt
+deployment/cloudflare-purge-checklist.txt
+```
+
+These files are generated deployment artifacts and are intentionally ignored by git because their hashes change with each build.
+
+Upload the contents of `dist/` in the order in `deployment/upload-plan.txt`:
+
+1. fingerprinted `/assets/*` files;
+2. icons/images and other static assets;
+3. `workbox-*.js`;
+4. `offline-manifest.json`;
+5. `sw.js`;
+6. `index.html` last.
+
+Never upload `index.html` first. If a CDN or browser observes the new entrypoint before its hashed dependencies exist, temporary `404` responses may be cached.
+
+### Automated deployment verification
+
+After upload and CDN purge, run:
+
+```bash
+npm run verify:deployment
+```
+
+For a non-default host:
+
+```bash
+npm run verify:deployment -- --base-url https://example-host.example/
+```
+
+The verifier compares the remote deployment byte-for-byte with the local verified `dist/` output and checks:
+
+- canonical host and canonical/`og:url` metadata;
+- service-worker freshness;
+- exact deployed content hashes;
+- cached negative `404`/`410` responses;
+- stale CDN objects by comparing normal and cache-bypassed probes;
+- content types;
+- required no-cache/no-store policy for deployment-control files;
+- local upload ordering and the index/service-worker dependency graph;
+- Cloudflare `429` rate-limiting behavior during static-file probes.
+
+A failed verifier result means the deployment is not yet a faithful copy of the verified build. Complete the upload first, then purge; purging cannot fix files missing at the origin.
+
+### Cloudflare purge automation
+
+Preferred manual remediation after a deployment problem is **Purge Everything** for the CIRN hostname/zone.
+
+The repository also includes an optional API helper. It requires `CLOUDFLARE_ZONE_ID` and `CLOUDFLARE_API_TOKEN` in the environment and refuses to run without `--yes`:
+
+```bash
+npm run purge:cloudflare -- --purge-everything --yes
+```
+
+Or selectively purge the generated checklist:
+
+```bash
+npm run purge:cloudflare -- --files deployment/cloudflare-purge-checklist.txt --yes
+```
+
+The token must never be committed or pasted into documentation. The helper is not run by the release gate because cache purging is an explicit production operation.
+
+### Production-host browser smoke test
+
+After `npm run verify:deployment` passes, run the browser smoke test against the real hostname:
+
+```bash
+npm run test:e2e:live
+```
+
+This uses `https://cirn.iliadis.net` by default. To target another host in PowerShell:
+
+```powershell
+$env:CIRN_LIVE_BASE_URL='https://example-host.example'
+npm run test:e2e:live
+```
+
+The live smoke test uses synthetic incident data, verifies the critical guided-response path, same-tab reload behavior, offline reload behavior, mobile overflow behavior and absence of `/api/` traffic. It is a production smoke test, not a substitute for organizational or legal acceptance.
 
 ## Static hosting layout
 
@@ -159,8 +297,9 @@ The origin secret is an origin gate, not per-user authentication. Anyone allowed
 ## Required pre-release checks
 
 - Run the complete release gate and inspect `docs/RELEASE_GATES.md`.
-- Perform manual keyboard and screen-reader validation.
 - Rehearse session loss, reload, session-end data handling and offline operation.
 - Verify browser session-restore/private-window behavior against organizational expectations.
 - Review legal packs and reporting workflows with qualified legal counsel.
 - Confirm that no server synchronization implementation is deployed or referenced by the static client.
+- Complete the ordered upload, purge stale CDN/negative-cache objects and obtain a passing `npm run verify:deployment` result.
+- Run `npm run test:e2e:live` against the production hostname with synthetic data.

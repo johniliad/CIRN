@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "keys": [
+    {
+      "publisherId": "cirn-methodology-owner",
+      "keyId": "cirn-pack-ed25519-2026-11",
+      "algorithm": "Ed25519",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAjBnd1lJlJ4y6er92CY7ZR6fbwDF6rYaDWLXM8Hhikyc=\n-----END PUBLIC KEY-----\n",
+      "status": "active",
+      "validFrom": "2026-11-30T16:39:29.255Z",
+      "validUntil": null
+    }
+  ]
+}

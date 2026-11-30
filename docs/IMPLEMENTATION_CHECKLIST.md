@@ -1,10 +1,12 @@
 # CIRN requirement-to-implementation checklist
 
-This checklist is the milestone contract derived from `requirements/CIRN_Coding_Agent_Spec_v1.0.md` and `requirements/CIRN Development Plan v1.0.md`.
+This checklist was originally derived from `requirements/CIRN_Coding_Agent_Spec_v1.0.md` and `requirements/CIRN Development Plan v1.0.md`. Those original requirement files are deprecated historical inputs, not active acceptance requirements.
 Each checkpoint requires user approval before the next checkpoint starts.
 A checked item means implemented and verified in this repository; it does not mean production legal review has occurred.
 
 Current product decision: the encrypted persistent-vault requirement from the original checkpoint 6 and the optional PHP/MySQL collaboration requirement from checkpoint 8 have been superseded by the user-approved strictly session-only storage model. Case data is plaintext browser-session state and is not retained by CIRN beyond the tab session. CIRN includes no server synchronization implementation and no built-in export, import, backup, restore or suite-handoff mechanism for incident case data.
+
+Deprecated original requirements that must not be reintroduced without a new explicit product decision include persistent vault/IndexedDB case storage, encrypted incident export/import, restore-capable application backups, PHP/MySQL collaboration, client synchronization, suite handoff, multi-user approval workflows, communication-sending integration, rich legal-anchor correction comparison, atomic multi-event write batches, rollback-specific decision linkage, multi-facilitator exercise channels, persistent exercise records and internationalization/string-externalization preparation. Independent screen-reader speech-output validation is also outside the approved release scope; existing semantic, keyboard and accessibility-tree regression coverage remains in place.
 
 ## Checkpoint 1 — repository, quality and content contracts
 
@@ -35,7 +37,7 @@ Current product decision: the encrypted persistent-vault requirement from the or
 
 ## Checkpoint 4 — source, action and playbook packs
 
-- [x] Machine-readable pack manifest, digests and loader; publisher signatures remain unresolved in `docs/RELEASE_GATES.md`.
+- [x] Machine-readable pack manifest, digests, loader and Ed25519 publisher-signature verification with trusted-key rotation metadata. External pack distribution is deprecated; bundled packs are distributed only through reviewed application releases.
 - [x] Full baseline action catalogue P01-P12, D01-D15, C01-C10, E01-E07, V01-V10, M01-M06, L01-L07, J01-J06, H01-H06 and X01-X08.
 - [x] Eight scenario playbook families plus unknown/safety-critical handling.
 - [x] Source mappings with verification depth and fixture references.
@@ -46,7 +48,7 @@ Current product decision: the encrypted persistent-vault requirement from the or
 - [x] Applicability worksheet and legal profile state machine.
 - [x] NIS2, Greece, digital-provider, DORA, GDPR, CRA and custom obligation records.
 - [x] Elapsed-time and calendar-period clock engine with corrections.
-- [x] Provisional, disputed, unadjusted and adjusted deadline displays in the engine/component; complete legal workflow forms remain unresolved in `docs/RELEASE_GATES.md`.
+- [x] Provisional, disputed, unadjusted and adjusted deadline displays in the engine/component, plus complete assessor-owned applicability, deadline-anchor, reporting-route/form-verification and submission/receipt workflow forms for the approved session-only scope.
 - [x] Boundary fixtures and explicit `ASSESSMENT_REQUIRED` behavior.
 
 ## Checkpoint 6 — session storage, journal and evidence
@@ -79,7 +81,7 @@ Current product decision: the encrypted persistent-vault requirement from the or
 - [x] HTTPS-local offline end-to-end verification including reload and blocked backend.
 - [x] Generated-file inspection for external runtime URLs and plaintext incident fixtures.
 - [x] Source mapping coverage across actions, playbooks and legal clocks.
-- [x] Keyboard accessibility check and Narrator-active accessibility-tree review completed; independent speech-output validation remains documented in release gates.
+- [x] Keyboard accessibility check, semantic regression coverage and Narrator-active accessibility-tree review completed for the approved scope; independent speech-output validation is deprecated as a release requirement by explicit product decision.
 
 ## Checkpoint 10 — training isolation and future adapters
 

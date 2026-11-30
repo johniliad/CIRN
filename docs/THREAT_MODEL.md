@@ -32,8 +32,8 @@ Attacker: compromised dependency, injected content or malicious pack data.
 Asset: browser execution integrity and incident confidentiality.
 Boundary: application bundle, generated HTML, methodology data and hosting/CDN layer.
 Abuse path: executable content enters packs or a third-party script gains access to session data.
-Control: data-defined packs, schema validation, executable-key scanning, no analytics/runtime third-party origin in generated entrypoint, strict CSP deployment guidance and digest-verified bundled packs.
-Residual risk: supply-chain compromise before build, browser zero-days and hosting-layer script injection cannot be ruled out.
+Control: data-defined packs, schema validation, executable-key scanning, no analytics/runtime third-party origin in generated entrypoint, strict CSP deployment guidance and digest-verified, Ed25519 publisher-signed bundled packs with trusted-key rotation metadata.
+Residual risk: supply-chain compromise before build, signing-key compromise, malicious or careless trusted-key rotation, browser zero-days and hosting-layer script injection cannot be ruled out.
 Verification: pack verifier, generated static scan, production dependency audit and CSP deployment review.
 
 ## T04 offline cache or hosting-layer modification
@@ -43,8 +43,8 @@ Asset: application integrity and availability.
 Boundary: HTTPS response transformation, service-worker installation and cache population.
 Abuse path: injected HTML/scripts or changed assets alter offline behavior or prevent offline readiness.
 Control: TLS, digest verification for controlled offline assets, service-worker install semantics and failure/incomplete states rather than false readiness claims. The HTML entrypoint is handled by the service worker because hosting platforms such as Cloudflare may inject HTML content; it is not represented as a byte-verified custom offline asset.
-Residual risk: hostile HTML transformation can still alter what is executed before or during service-worker installation. Disable HTML optimization/injection for the CIRN origin where possible.
-Verification: offline e2e incomplete-cache recovery and generated offline-manifest digest verification.
+Residual risk: hostile HTML transformation can still alter what is executed before or during service-worker installation. CDN negative caching, stale service-worker responses and rate limiting can also make a correct origin deployment appear inconsistent. Disable HTML optimization/injection for the CIRN origin, bypass cache for deployment-control files and purge stale objects after upload.
+Verification: offline e2e incomplete-cache recovery, generated offline-manifest digest verification and production deployment verification for byte equality, service-worker freshness, cached 404 detection, cache policy and upload-order consistency.
 
 ## T05 evidence or report misrepresentation
 

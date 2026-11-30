@@ -7,3 +7,6 @@ test-results/
 *.local
 .DS_Store
 .e2e-cert/
+requirements/
+deployment/upload-plan.txt
+deployment/cloudflare-purge-checklist.txt

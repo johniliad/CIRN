@@ -128,6 +128,9 @@ The application uses hash-based routes. The start page is normally available at 
 | Ordered development gate | `npm run check` |
 | Browser end-to-end tests | `npm run test:e2e` |
 | Static release verification | `npm run verify:release` |
+| Ordered deployment artifacts | `npm run prepare:deployment` |
+| Production deployment verification | `npm run verify:deployment` |
+| Production-host browser smoke test | `npm run test:e2e:live` |
 | Full release-oriented gate | `npm run release:check` |
 
 Regenerate schema contracts after changing domain schemas:
@@ -161,7 +164,7 @@ Current detailed gate status and unresolved release items are maintained in [doc
 - No server-side incident database or `/api/` synchronization implementation.
 - No persistent browser database for incident case data.
 - Hash-routing avoids placing incident content in URL paths or query strings.
-- Bundled methodology packs are schema-validated, digest-checked and scanned for executable keys.
+- Bundled methodology packs are schema-validated, digest-checked, Ed25519 publisher-signed and scanned for executable keys.
 - The event journal is hash-chained for local tamper evidence, but this is not proof against an attacker who controls the endpoint.
 
 Read [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) before relying on the product in a sensitive environment. Endpoint compromise, browser extensions, screenshots, clipboard use, operating-system retention and manual copies remain outside the application boundary.
@@ -175,8 +178,7 @@ CIRN is decision support, not a substitute for incident-command authority, quali
 - endpoint and extension risk;
 - the approved manual external-records procedure;
 - legal/regulatory applicability and current reporting routes;
-- accessibility with real assistive technology;
-- current dependency, release and offline verification results.
+- current dependency, release, offline and production-deployment verification results.
 
 ## Attribution
 

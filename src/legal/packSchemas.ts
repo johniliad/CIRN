@@ -38,6 +38,19 @@ export const entityTestsSchema = z.object({
   explicitMismatchMeansNotApplicable: z.boolean(),
 }).strict();
 
+export const reportingRouteSchema = z.object({
+  id: shortTextSchema,
+  authorityLabel: shortTextSchema,
+  channel: shortTextSchema,
+  url: optionalShortTextSchema,
+  routeType: z.enum(['OFFICIAL', 'CONTRACTUAL', 'INTERNAL', 'MANUAL_FALLBACK', 'UNVERIFIED']),
+  officialTerminology: longTextSchema,
+  formVersion: shortTextSchema,
+  lastCheckedAt: shortTextSchema,
+  verificationStatus: verificationSchema,
+  notes: longTextSchema,
+}).strict();
+
 export const legalPackSchema = z.object({
   id: shortTextSchema,
   profileKey: shortTextSchema,
@@ -49,6 +62,7 @@ export const legalPackSchema = z.object({
   verificationStatus: verificationSchema,
   entityTests: entityTestsSchema,
   obligations: z.array(obligationDefinitionSchema).min(1).max(100),
+  reportingRoutes: z.array(reportingRouteSchema).max(20).optional(),
   unresolvedMappings: boundedLongArraySchema,
 }).strict();
 

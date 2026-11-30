@@ -92,7 +92,7 @@ export function MethodologyPage(): React.JSX.Element {
           <li><strong>Dependencies:</strong> an action can depend on completion or another explicitly permitted terminal state. Cancellation, waiver or not-applicable does not satisfy a dependency unless the action definition says so.</li>
           <li><strong>Explainability:</strong> action details expose rule identifier, methodology pack/version, preconditions, evidence expectations, completion proof and source mappings where available.</li>
           <li><strong>Revalidation:</strong> when facts or scope change incompatibly, affected completed work can require review rather than pretending the original result remains valid.</li>
-          <li><strong>Integrity:</strong> bundled packs are schema-validated, digest-checked and scanned for executable content. Publisher signing and controlled external pack distribution remain unresolved release-gate items.</li>
+          <li><strong>Integrity:</strong> bundled packs are schema-validated, digest-checked, publisher-signed and scanned for executable content. External pack distribution remains outside the approved product scope; methodology changes are distributed only through reviewed application releases.</li>
         </ul>
       </section>
 

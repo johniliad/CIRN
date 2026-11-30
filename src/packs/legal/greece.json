@@ -2,7 +2,7 @@
   "id": "legal-greece-nis2",
   "profileKey": "GREECE_NIS2",
   "name": "Greece Law 5160/2024 reporting route",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "effectiveAt": "2026-11-28T00:00:00Z",
   "jurisdiction": "Greece",
   "sourceIds": [
@@ -120,6 +120,20 @@
       "incompleteRules": [
         "Current form version and competent authority must be validated."
       ]
+    }
+  ],
+  "reportingRoutes": [
+    {
+      "id": "GR-NCA-REPORTING-ROUTE",
+      "authorityLabel": "Greek National Cybersecurity Authority route — sector/competent-authority assignment must be verified",
+      "channel": "Authority-published reporting route; use the organization-verified manual fallback if the portal is unavailable",
+      "url": "https://cyber.gov.gr/kyvernoepitheseis/anafora-symvanton/",
+      "routeType": "OFFICIAL",
+      "officialTerminology": "Preserve the NCA local terminology for early-warning, intermediate/72-hour and final forms alongside the separate EU milestone mapping.",
+      "formVersion": "NCA public reporting page; current form version requires reviewer confirmation before reliance",
+      "lastCheckedAt": "2026-11-28",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "notes": "Maintained directory entry only. CIRN must not scrape forms during an incident or treat generic JSON as an official template."
     }
   ],
   "unresolvedMappings": [

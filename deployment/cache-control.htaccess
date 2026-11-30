@@ -1,0 +1,30 @@
+# CIRN static-site cache-control template.
+# Merge with deployment/cloudflare-origin-gate.htaccess when the origin gate is enabled.
+# This template assumes CIRN is served from the document root of its own hostname.
+
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  # Deployment-control files must always be revalidated. A stale sw.js prevents
+  # browsers from discovering a new service worker; a stale offline manifest can
+  # make CIRN verify the wrong controlled asset set.
+  <FilesMatch "^(index\.html|sw\.js|offline-manifest\.json|manifest\.webmanifest|splash\.html)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  # Fingerprinted application assets are safe for long-lived caching because
+  # their filenames change when their contents change.
+  <FilesMatch "^workbox-.+\.js$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/assets/" CIRN_FINGERPRINTED_ASSET
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=CIRN_FINGERPRINTED_ASSET
+</IfModule>

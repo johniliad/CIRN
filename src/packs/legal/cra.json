@@ -2,7 +2,7 @@
   "id": "legal-cra",
   "profileKey": "CRA",
   "name": "Cyber Resilience Act manufacturer reporting",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "effectiveAt": "2026-11-28T00:00:00Z",
   "jurisdiction": "EU",
   "sourceIds": [
@@ -199,6 +199,20 @@
       "organizationConfigured": false,
       "withoutUndueDelayIndependent": false,
       "incompleteRules": []
+    }
+  ],
+  "reportingRoutes": [
+    {
+      "id": "CRA-CURRENT-REPORTING-PROCESS",
+      "authorityLabel": "Current official CRA reporting process — transitional scope and route require review",
+      "channel": "Official process to be confirmed before reliance",
+      "url": null,
+      "routeType": "UNVERIFIED",
+      "officialTerminology": "Actively exploited vulnerability notifications and severe product-security incident notifications are separate tracks with distinct final-report anchors.",
+      "formVersion": "Current official form/process is not embedded and requires verification before production reliance",
+      "lastCheckedAt": "2026-11-28",
+      "verificationStatus": "REVIEW_REQUIRED",
+      "notes": "Directory placeholder only. Do not generate CRA duties or select a reporting channel without product/role and current-process assessment."
     }
   ],
   "unresolvedMappings": [

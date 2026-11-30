@@ -1,9 +1,9 @@
-import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseAction } from '@/domain/schemas';
 import { loadBundledPack, bundledPackManifest } from '@/packs/index';
 import { loadLegalPacks } from '@/legal/packs';
+import { bundledPackPayloadDigest, loadJsonFile, verifyPackManifestSignature, type PackManifestSignature, type TrustedPublisherStore } from './packSigning';
 
 const root = 'src/packs';
 const failures: string[] = [];
@@ -26,9 +26,13 @@ function jsonFiles(directory: string): string[] {
 }
 
 function verifyDigest(): void {
-  const files = [...jsonFiles(join(root, 'actions')), ...jsonFiles(join(root, 'scenarios')), ...jsonFiles(join(root, 'legal')), join(root, 'sources.json')];
-  const digest = createHash('sha256').update(Buffer.concat(files.map((file) => readFileSync(file)))).digest('hex');
+  const digest = bundledPackPayloadDigest(root);
   if (digest !== bundledPackManifest.digest) failures.push(`Manifest digest mismatch: expected ${bundledPackManifest.digest}, calculated ${digest}`);
+  const signature = loadJsonFile<PackManifestSignature>(join(root, 'manifest.signature.json'));
+  const trustStore = loadJsonFile<TrustedPublisherStore>(join(root, 'trusted-publishers.json'));
+  for (const failure of verifyPackManifestSignature({ manifest: bundledPackManifest, signature, trustStore, calculatedDigest: digest })) {
+    failures.push(`Pack signature invalid: ${failure}`);
+  }
 }
 
 function verifyCoverage(ids: ReadonlySet<string>): void {
@@ -104,7 +108,7 @@ try {
     }
   }
   verifyDigest();
-  for (const file of [...jsonFiles(join(root, 'actions')), ...jsonFiles(join(root, 'scenarios')), ...jsonFiles(join(root, 'legal')), join(root, 'sources.json'), join(root, 'manifest.json')]) {
+  for (const file of [...jsonFiles(join(root, 'actions')), ...jsonFiles(join(root, 'scenarios')), ...jsonFiles(join(root, 'legal')), join(root, 'sources.json'), join(root, 'manifest.json'), join(root, 'manifest.signature.json'), join(root, 'trusted-publishers.json')]) {
     inspect(JSON.parse(readFileSync(file, 'utf8')), file);
   }
 } catch (error) {
@@ -116,4 +120,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log(`Pack verification passed (157 actions, ${baselineRuleCount} baseline rules, 8 scenario playbooks, 6 legal packs, digest verified).`);
+console.log(`Pack verification passed (157 actions, ${baselineRuleCount} baseline rules, 8 scenario playbooks, 6 legal packs, digest and publisher signature verified).`);

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "format": "cirn-methodology-pack-signature-v1",
+  "publisherId": "cirn-methodology-owner",
+  "keyId": "cirn-pack-ed25519-2026-11",
+  "algorithm": "Ed25519",
+  "signedAt": "2026-11-30T17:00:29.770Z",
+  "manifestId": "cirn-bundled-methodology",
+  "manifestVersion": "1.1.0",
+  "manifestDigest": "4fe2f41409360bddd4a6b3d0c66d1feae90ece081005a0da69789a43c6c9f7f1",
+  "signature": "FAmCUJqd58nTc1PIR89jAJ5MdgBzb2R2ZfEOFKwDjhY2zkWPy9iF2+K2Ie/w91/VutJjc3YfyAk8Up5Y7QhtBA=="
+}

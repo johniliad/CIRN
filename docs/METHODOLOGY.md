@@ -316,11 +316,11 @@ The Greek profile references the national cybersecurity framework and the Nation
 
 ### 8.5 DORA
 
-DORA support covers financial-entity applicability, major-incident classification inputs, awareness/report timestamps, adjusted-clock concepts and distinct report versions. CIRN does not infer applicability or major status from generic severity or the words “financial services.”
+DORA support covers financial-entity applicability, major-incident classification inputs, awareness/report timestamps, adjusted-clock concepts and distinct report versions. CIRN does not infer applicability or major status from generic severity or the words “financial services.” The pack carries a maintained 2025/302 forms/procedures directory entry, but field-level official mapping remains subject to qualified legal review.
 
 ### 8.6 Cyber Resilience Act
 
-CRA support separates manufacturer/product applicability, actively exploited vulnerability awareness and severe incident awareness. Ordinary enterprise malware does not create CRA duties by itself.
+CRA support separates manufacturer/product applicability, actively exploited vulnerability awareness and severe incident awareness. Ordinary enterprise malware does not create CRA duties by itself. The pack carries an explicitly unverified reporting-process directory placeholder so the missing current route is visible rather than silently invented.
 
 ### 8.7 Contractual and internal obligations
 
@@ -351,7 +351,9 @@ The bundled methodology pack is versioned and digest-verified. Actions and legal
 - digest consistency;
 - executable-key scanning.
 
-Publisher signing, key rotation and controlled external pack update distribution remain unresolved release-gate items. A digest proves consistency with the bundled artifact, not truth or legal adequacy.
+The bundled methodology manifest is additionally Ed25519-signed by a trusted publisher key. `npm run verify:packs` verifies the digest, trusted-key metadata, key validity window and cryptographic signature. Key rotation is represented by active/retired/revoked key states and validity windows. The private signing key must remain outside the repository.
+
+External methodology-pack update distribution is deprecated for the approved product scope. Methodology changes are distributed only through reviewed application releases. Trusted-key additions, retirements and validity-window changes are high-risk release-governance changes that require explicit reviewer scrutiny. Neither a digest nor a publisher signature proves truth, legal adequacy or correct interpretation; they prove integrity and publisher control of the bundled artifact.
 
 ## 11. Session-only operational-record method
 
@@ -383,7 +385,7 @@ Methodology correctness is constrained through multiple layers:
 7. storage/session-boundary tests;
 8. Playwright operational workflow tests;
 9. generated static release inspection;
-10. human legal, accessibility and organizational review.
+10. human legal and organizational review.
 
 Automated validation cannot prove that guidance is operationally correct in every environment. It proves internal consistency, contract conformance and regression behavior.
 

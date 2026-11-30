@@ -2,7 +2,7 @@
   "id": "legal-dora",
   "profileKey": "DORA",
   "name": "DORA major incident reporting",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "effectiveAt": "2026-11-28T00:00:00Z",
   "jurisdiction": "EU",
   "sourceIds": [
@@ -183,6 +183,20 @@
       "incompleteRules": [
         "Voluntary threat notification is distinct from major incident reporting."
       ]
+    }
+  ],
+  "reportingRoutes": [
+    {
+      "id": "DORA-2025-302-FORMS",
+      "authorityLabel": "Competent financial authority — entity- and jurisdiction-specific",
+      "channel": "Authority-specified channel recorded by the regulatory owner",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj",
+      "routeType": "OFFICIAL",
+      "officialTerminology": "Initial, intermediate, updated intermediate and final major-incident reports are distinct; significant cyber-threat voluntary notification is a separate assessment.",
+      "formVersion": "Implementing Regulation (EU) 2025/302; field-level mapping requires qualified legal review before reliance",
+      "lastCheckedAt": "2026-11-28",
+      "verificationStatus": "PARTIALLY_VERIFIED",
+      "notes": "Maintained forms/procedures reference only. Generic incident JSON is not an official submission template and CIRN does not send the report."
     }
   ],
   "unresolvedMappings": [
