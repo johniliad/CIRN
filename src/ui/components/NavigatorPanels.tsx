@@ -24,7 +24,7 @@ export function ResponseJourney({ model, selectedStage, onSelect }: { model: Nav
           </div>
         ))}
       </div>
-      <p className="journey-note">Incident response is iterative. You can inspect or update any area; the journey does not force linear completion. CIRN prioritizes immediate safety, volatile evidence, leadership/declaration and containment ahead of lower-priority analysis and administrative work, consistent with parallel Detect/Respond/Recover activity in NIST SP 800-61r3.</p>
+      <p className="journey-note">Incident response is iterative. The DAIR response actions loop — Scope, Contain, Eradicate and Recover — is repeated as new indicators, incomplete eradication, expanded forensic findings or business/regulatory changes require; it is not a fixed linear sequence. CIRN prioritizes immediate safety, volatile evidence, verification, decision coordination and containment ahead of lower-priority analysis and administrative work, consistent with parallel Detect/Respond/Recover activity in NIST SP 800-61r3.</p>
     </section>
   );
 }
@@ -163,9 +163,9 @@ export function MethodologyPanel({ caseId, actions }: { caseId: string; actions:
   return (
     <section className="navigator-panel methodology-panel" aria-labelledby="methodology-title">
       <h2 id="methodology-title">Methodology and framework alignment</h2>
-      <p><strong>CIRN is designed to support incident-response activities aligned with NIST SP 800-61 Revision 3 and informed by CISSP-oriented incident-response guidance.</strong></p>
+      <p><strong>CIRN is designed to support incident-response activities aligned with NIST SP 800-61 Revision 3 and informed by the SANS Dynamic Approach to Incident Response (DAIR) and CISSP-oriented incident-response guidance.</strong></p>
       <p>CIRN is a deterministic decision-support and navigation tool. It is not NIST-certified, NIST-endorsed, CISSP-certified, ISC2-endorsed, a SIEM, a SOAR, a forensic platform, or the authoritative incident-records system.</p>
-      <p>The seven labels shown in the response journey are CIRN user-facing navigation labels, not a claim that NIST defines those exact lifecycle stages. NIST SP 800-61r3 organizes incident response as a CSF 2.0 Community Profile across Govern, Identify, Protect, Detect, Respond and Recover, with continuous improvement.</p>
+      <p>The response journey now follows the SANS Dynamic Approach to Incident Response (DAIR) activity language: Detect, concurrent Verify & Triage, Scope, Contain, Eradicate, Recover and Debrief. Preparation is continuous organizational readiness outside the active incident journey. The loop among Scope, Contain, Eradicate and Recover is iterative rather than linear. These are topic-aligned navigation labels, not a claim that NIST defines those exact lifecycle stages or that SANS endorses CIRN. NIST SP 800-61r3 organizes incident response as a CSF 2.0 Community Profile across Govern, Identify, Protect, Detect, Respond and Recover, with continuous improvement.</p>
       <div className="traceability-table" role="table" aria-label="CIRN journey to NIST relationship">
         <div role="row" className="traceability-head"><span role="columnheader">CIRN navigation area</span><span role="columnheader">Primary NIST relationship</span></div>
         {NAVIGATOR_STAGES.map((stage) => <div role="row" key={stage.id}><span role="cell">{stage.title}</span><span role="cell">{stage.nistRelationship}</span></div>)}

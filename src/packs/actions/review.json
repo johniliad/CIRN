@@ -7,7 +7,7 @@
     {
       "id": "J01",
       "version": "1.0.0",
-      "title": "Facilitate a factual review",
+      "title": "Facilitate the debrief and after-action review",
       "phase": "POST_INCIDENT_REVIEW",
       "scenarios": [
         "BASELINE"
@@ -32,9 +32,9 @@
         "Is facilitate a factual review required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Facilitate a factual review.",
-        "Perform the vendor-neutral response work needed to produce: Participants, timeline, contributing factors and uncertainties.",
-        "Record the result, actor, time, uncertainty and supporting references for: Participants, timeline, contributing factors and uncertainties."
+        "Determine debrief scope and participants, gather incident documentation, and conduct a factual after-action review without blame.",
+        "Review what happened, what was detected or missed, decision timing, coordination, containment, eradication, recovery and responder effectiveness.",
+        "Separate facts, uncertainty, contributing causes and improvement opportunities."
       ],
       "completionChecks": [
         "Participants, timeline, contributing factors and uncertainties"
@@ -90,6 +90,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "J01: Facilitate the debrief and after-action review",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -331,7 +343,7 @@
     {
       "id": "J05",
       "version": "1.0.0",
-      "title": "Update plans/playbooks/training",
+      "title": "Update plans, playbooks, training and verification workflow",
       "phase": "POST_INCIDENT_REVIEW",
       "scenarios": [
         "BASELINE"
@@ -356,9 +368,9 @@
         "Is update plans/playbooks/training required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Update plans/playbooks/training.",
-        "Perform the vendor-neutral response work needed to produce: Versioned changes and validation/rehearsal references.",
-        "Record the result, actor, time, uncertainty and supporting references for: Versioned changes and validation/rehearsal references."
+        "Feed approved lessons into preparation, detection tuning, verification criteria, playbooks, authority arrangements, contacts, training and exercises.",
+        "Exercise revised verification and triage workflows periodically, including prior stopped or deferred incidents that later reopened.",
+        "Record where the improvement was transferred because CIRN is not the persistent improvement system."
       ],
       "completionChecks": [
         "Versioned changes and validation/rehearsal references"
@@ -414,6 +426,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "J05: Update plans, playbooks, training and verification workflow",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []

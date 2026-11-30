@@ -331,6 +331,16 @@
       "intendedSections": "current media sanitization guidance and disposition caveats.",
       "lastChecked": "2026-11-28",
       "verifiedLevel": "TOPIC_ALIGNMENT"
+    },
+    {
+      "id": "S34",
+      "url": "https://dynamicincidentresponse.com/",
+      "issuer": "Joshua Wright / SANS Institute",
+      "date": "First Edition, 2026",
+      "verificationDepth": "TEXT",
+      "intendedSections": "Dynamic Approach to Incident Response (DAIR) waypoints, concurrent verify and triage, iterative response actions loop, and activity step-by-step guides.",
+      "lastChecked": "2026-11-28",
+      "verifiedLevel": "TOPIC_ALIGNMENT"
     }
   ]
 }

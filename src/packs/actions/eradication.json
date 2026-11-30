@@ -7,7 +7,7 @@
     {
       "id": "E01",
       "version": "1.0.0",
-      "title": "Confirm immediate cause and treatment scope",
+      "title": "Investigate root cause and treatment scope",
       "phase": "ERADICATION",
       "scenarios": [
         "BASELINE"
@@ -32,9 +32,9 @@
         "Is confirm immediate cause and treatment scope required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Confirm immediate cause and treatment scope.",
-        "Perform the vendor-neutral response work needed to produce: Supported cause hypothesis and uncertainty.",
-        "Record the result, actor, time, uncertainty and supporting references for: Supported cause hypothesis and uncertainty."
+        "Conduct focused evidence analysis to answer how access began, what weakness was exploited, what persistence exists and what treatment scope is required.",
+        "Perform root-cause analysis beyond the visible artifact; identify contributing control, process, configuration or supplier causes.",
+        "Record confirmed cause, hypotheses, evidence gaps and indicators that require another scoping pass."
       ],
       "completionChecks": [
         "Supported cause hypothesis and uncertainty"
@@ -90,6 +90,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "E01: Investigate root cause and treatment scope",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -175,7 +187,7 @@
     {
       "id": "E03",
       "version": "1.0.0",
-      "title": "Remove persistence and unauthorized access paths",
+      "title": "Remove persistence, access paths and identity exposure",
       "phase": "ERADICATION",
       "scenarios": [
         "BASELINE"
@@ -200,9 +212,9 @@
         "Is remove persistence and unauthorized access paths required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Remove persistence and unauthorized access paths.",
-        "Perform the vendor-neutral response work needed to produce: External treatment records and independent verification.",
-        "Record the result, actor, time, uncertainty and supporting references for: External treatment records and independent verification."
+        "Remove persistence mechanisms, unauthorized accounts, malware, malicious configuration, exposed credentials, tokens, sessions, remote access and command/control paths.",
+        "Expand remediation to the blast-radius accounts and identity primitives identified during scoping; include cloud, hybrid and service-principal trust where relevant.",
+        "Recheck alternate access paths after each removal and preserve evidence before removal where lawful and possible."
       ],
       "completionChecks": [
         "External treatment records and independent verification"
@@ -246,6 +258,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "E03: Remove persistence, access paths and identity exposure",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -409,7 +433,7 @@
     {
       "id": "E06",
       "version": "1.0.0",
-      "title": "Hunt across related scope",
+      "title": "Hunt for incomplete eradication and related compromise",
       "phase": "ERADICATION",
       "scenarios": [
         "BASELINE"
@@ -434,9 +458,9 @@
         "Is hunt across related scope required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Hunt across related scope.",
-        "Perform the vendor-neutral response work needed to produce: Search plan, coverage, limitations and findings.",
-        "Record the result, actor, time, uncertainty and supporting references for: Search plan, coverage, limitations and findings."
+        "Hunt across related assets, identity activity, network telemetry, cloud control planes and supplier scope using revised indicators and access hypotheses.",
+        "Treat negative results as bounded by telemetry quality and time coverage, not proof of absence.",
+        "If new indicators, reinfection or incomplete eradication appear, trigger another response-loop iteration instead of forcing linear completion."
       ],
       "completionChecks": [
         "Search plan, coverage, limitations and findings"
@@ -480,6 +504,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "E06: Hunt for incomplete eradication and related compromise",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -487,7 +523,7 @@
     {
       "id": "E07",
       "version": "1.0.0",
-      "title": "Verify eradication for recovery scope",
+      "title": "Verify eradication before recovery",
       "phase": "ERADICATION",
       "scenarios": [
         "BASELINE"
@@ -512,9 +548,9 @@
         "Is verify eradication for recovery scope required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Verify eradication for recovery scope.",
-        "Perform the vendor-neutral response work needed to produce: Cleanliness/trust assessment and unresolved risks.",
-        "Record the result, actor, time, uncertainty and supporting references for: Cleanliness/trust assessment and unresolved risks."
+        "Verify for each recovery scope that persistence and unauthorized access are removed or isolated, exploited weaknesses are treated and enhanced monitoring is ready.",
+        "Obtain technical validation before business recovery acceptance.",
+        "Record residual uncertainty, monitoring requirements and any decision to accept risk before restoration."
       ],
       "completionChecks": [
         "Cleanliness/trust assessment and unresolved risks"
@@ -558,6 +594,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "E07: Verify eradication before recovery",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []

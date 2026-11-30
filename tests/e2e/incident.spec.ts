@@ -106,7 +106,7 @@ test.describe('stress-first incident navigator', () => {
   test('supports stress-friendly operational panels, service acceptance gates and accessible form structure', async ({ page }) => {
     await createCase(page, 'Operational workflow incident');
 
-    await page.getByRole('button', { name: /Recognize/ }).click();
+    await page.getByRole('button', { name: /Detect/ }).click();
     const impactPanel = page.getByTestId('incident-impact-editor');
     await impactPanel.locator('summary').click();
     await impactPanel.getByLabel('Affected services — count or estimate').fill('2');

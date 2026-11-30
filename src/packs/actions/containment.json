@@ -7,7 +7,7 @@
     {
       "id": "C01",
       "version": "1.0.0",
-      "title": "Compare containment options",
+      "title": "Assess containment urgency and strategy",
       "phase": "CONTAINMENT",
       "scenarios": [
         "BASELINE"
@@ -32,9 +32,9 @@
         "Is compare containment options required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Compare containment options.",
-        "Perform the vendor-neutral response work needed to produce: Scope, benefit, business impact, evidence risk, reversibility.",
-        "Record the result, actor, time, uncertainty and supporting references for: Scope, benefit, business impact, evidence risk, reversibility."
+        "Assess urgency triggers: active destruction or encryption, ongoing exfiltration, critical operations or safety impact and regulatory time pressure.",
+        "Compare passive, active, adaptive and deceptive containment approaches, balancing evidence preservation, intelligence value, business disruption and attacker awareness.",
+        "Plan coordinated timing across network, endpoint, identity, application, cloud and supplier teams; simultaneous action may be needed to prevent pivoting."
       ],
       "completionChecks": [
         "Scope, benefit, business impact, evidence risk, reversibility"
@@ -90,6 +90,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "C01: Assess containment urgency and strategy",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -97,7 +109,7 @@
     {
       "id": "C02",
       "version": "1.0.0",
-      "title": "Authorize containment",
+      "title": "Authorize coordinated containment",
       "phase": "CONTAINMENT",
       "scenarios": [
         "BASELINE"
@@ -131,9 +143,9 @@
         "Is authorize containment required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Authorize containment.",
-        "Perform the vendor-neutral response work needed to produce: Decision within authority or executive escalation.",
-        "Record the result, actor, time, uncertainty and supporting references for: Decision within authority or executive escalation."
+        "Record the accountable authority, affected scope, expected harm reduction, business impact, evidence impact, rollback path and review time before execution.",
+        "Use an explicit emergency-deviation record when urgent action cannot wait for normal approval.",
+        "Coordinate credential, session, network, host, cloud and supplier actions so partial containment does not merely displace attacker activity."
       ],
       "completionChecks": [
         "Decision within authority or executive escalation"
@@ -177,6 +189,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "C02: Authorize coordinated containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -184,7 +208,7 @@
     {
       "id": "C03",
       "version": "1.0.0",
-      "title": "Coordinate scoped isolation",
+      "title": "Coordinate network, host, identity and cloud containment",
       "phase": "CONTAINMENT",
       "scenarios": [
         "BASELINE"
@@ -209,9 +233,9 @@
         "Is coordinate scoped isolation required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Coordinate scoped isolation.",
-        "Perform the vendor-neutral response work needed to produce: External execution record, time, scope and responsible operator.",
-        "Record the result, actor, time, uncertainty and supporting references for: External execution record, time, scope and responsible operator."
+        "Implement scoped controls appropriate to the environment: quarantine or segmentation, firewall or DNS controls, EDR isolation, application restrictions, cloud security groups, load-balancer removal or SaaS account freeze.",
+        "Invalidate compromised credentials, active sessions, refresh tokens, API keys, OAuth grants, automation tokens and third-party integrations in dependency order.",
+        "Preserve investigative access and evidence where possible, and record exact control changes, operators, times, impact and rollback."
       ],
       "completionChecks": [
         "External execution record, time, scope and responsible operator"
@@ -255,6 +279,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "C03: Coordinate network, host, identity and cloud containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -545,9 +581,9 @@
         "Is validate containment effectiveness required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Validate containment effectiveness.",
-        "Perform the vendor-neutral response work needed to produce: Measured indicators, residual paths and recheck time.",
-        "Record the result, actor, time, uncertainty and supporting references for: Measured indicators, residual paths and recheck time."
+        "Test whether harmful activity, spread, command/control, unauthorized access and exposure have stopped or diminished; do not equate a requested control with effective containment.",
+        "Monitor for bypasses, attacker adaptation, incomplete scope, token reuse, hidden persistence and new affected services.",
+        "Mark containment effective, partial or ineffective with evidence, then trigger another scope/contain/eradicate/recover iteration when needed."
       ],
       "completionChecks": [
         "Measured indicators, residual paths and recheck time"
@@ -591,6 +627,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "C07: Validate containment effectiveness",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -688,7 +736,7 @@
     {
       "id": "C09",
       "version": "1.0.0",
-      "title": "Refresh scope after containment",
+      "title": "Re-scope after containment",
       "phase": "CONTAINMENT",
       "scenarios": [
         "BASELINE"
@@ -713,9 +761,9 @@
         "Is refresh scope after containment required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Refresh scope after containment.",
-        "Perform the vendor-neutral response work needed to produce: New affected assets and updated hypotheses.",
-        "Record the result, actor, time, uncertainty and supporting references for: New affected assets and updated hypotheses."
+        "Refresh scope after containment using new indicators, telemetry and control outcomes rather than assuming the original scope remains accurate.",
+        "Add newly discovered systems, accounts, services, suppliers and data; preserve new short-lived evidence before it expires.",
+        "Update severity, recovery order, communications and playbooks, then decide whether another response-loop iteration is required."
       ],
       "completionChecks": [
         "New affected assets and updated hypotheses"
@@ -759,6 +807,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "C09: Re-scope after containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []

@@ -12,7 +12,7 @@ CIRN is not a monitoring platform, forensic platform, authoritative incident-rec
 
 There is no basis for describing CIRN as “NIST compliant,” “NIST certified,” or “NIST endorsed.” NIST SP 800-61r3 is guidance for organizational cybersecurity risk management, not a software-certification standard. Compliance or conformance depends on the organization's governance, authority, staffing, suppliers, telemetry, evidence handling, records retention, training, legal processes, and operational decisions.
 
-CIRN can support activities that are consistent with SP 800-61r3 concepts, but the organization remains responsible for determining whether its overall incident-response capability is adequate and compliant with its obligations. The product's seven Navigator stages — Recognize, Triage, Understand, Contain, Eradicate, Recover, and Learn — are stress-oriented navigation labels. They are not represented as the NIST lifecycle or as a replacement for the CSF Functions.
+CIRN can support activities that are consistent with SP 800-61r3 concepts, but the organization remains responsible for determining whether its overall incident-response capability is adequate and compliant with its obligations. The product's Navigator stages use activity language informed by the SANS Dynamic Approach to Incident Response (DAIR): Detect, Verify & Triage, Scope, Contain, Eradicate, Recover, and Debrief. Preparation is represented as continuous organizational readiness outside the active incident journey. Scope, Contain, Eradicate, and Recover form an iterative response-actions loop rather than a fixed linear sequence. These are stress-oriented navigation labels. They are not represented as the NIST lifecycle, as a replacement for the CSF Functions, or as a SANS-endorsed implementation.
 
 ## 3. Summary alignment mapping
 
@@ -31,26 +31,39 @@ CIRN can support activities that are consistent with SP 800-61r3 concepts, but t
 
 The detailed Methodology view in the application includes an action-level topic-alignment table and machine-readable JSON. That traceability identifies the CSF Functions, categories, and SP 800-61r3 relationships used as design context for CIRN actions. It is **topic alignment**, not a claim of validated element-by-element conformance or certification.
 
-## 4. CISSP-informed design
+
+## 4. DAIR-informed activity structure
+
+CIRN's active-incident workflow is informed by Joshua Wright's *Dynamic Incident Response: A Framework for Security Teams* (SANS, First Edition 2026), licensed CC BY 4.0. The principal adaptations are:
+
+- **Detect** captures the event of interest and immediate harm context; CIRN does not itself perform continuous monitoring.
+- **Verify & Triage** is concurrent: verify whether the event warrants response, enrich indicators, assess initial risk, choose continue/stop/defer, and coordinate priority/resources with decision-makers.
+- **Scope** owns the canonical indicator inventory, progressive enterprise hunting, attack timeline, and visibility-gap record.
+- **Contain, Eradicate, and Recover** are iterative response-loop activities, not one-way gates. New IOCs, incomplete eradication, expanded forensic findings, or changing business/regulatory needs trigger reassessment.
+- **Debrief** consolidates documentation and metrics, manages temporary assets, conducts after-action review, and drives improvement back into preparation and detection.
+
+This is topic-level alignment and adaptation only. It is not a verbatim reproduction, certification, endorsement, or claim that use of CIRN makes an organization compliant with SANS guidance.
+
+## 5. CISSP-informed design
 
 The workflow was also informed by user-supplied CISSP-oriented incident-response guidance. Concepts reflected in the design include early detection and triage, disciplined documentation, coordinated communication, distinct containment and eradication decisions, controlled service restoration, remediation of root causes, and facilitated lessons learned.
 
 CISSP is a professional certification body of knowledge rather than a software-compliance standard. In addition, the supplied extract has incomplete publication provenance. CIRN therefore claims only that its operational workflow is **informed by user-supplied CISSP-oriented incident-response guidance**. It is not CISSP certified and is not endorsed by ISC2.
 
-## 5. Session-only data limitation
+## 6. Session-only data limitation
 
 CIRN intentionally stores live incident data only in the current browser tab session. It does not maintain a persistent local vault, synchronize incident data, create export files, or act as the authoritative incident-records repository. Data is normally lost when the tab or browser session ends.
 
 SP 800-61r3 emphasizes the preservation, provenance, confidentiality, and retention of incident information. Organizations using CIRN must therefore transfer approved records to their authorized incident-records system before ending the session, normally by copying or printing the generated status report and manually recording required operational details. Failure to do so may result in loss of the incident record.
 
-## 6. Continuous-monitoring limitation
+## 7. Continuous-monitoring limitation
 
 CIRN does not collect telemetry, continuously monitor networks or systems, correlate alerts, or detect incidents autonomously. Initial signals and subsequent observations must be supplied by people or by processes outside CIRN. Continuous monitoring, detection engineering, and alert validation remain organizational and technical responsibilities outside the product.
 
-## 7. Human judgment and decision support
+## 8. Human judgment and decision support
 
 CIRN's recommendations are deterministic outputs from documented actions, rules, scenario playbooks, incident facts, and recorded execution state. They are intended to reduce cognitive burden and improve consistency under stress. They are not commands, automated response actions, legal advice, or substitutes for qualified human judgment. Respondents remain responsible for validating applicability, authority, safety, business impact, legal obligations, and technical correctness.
 
-## 8. Certification and endorsement statement
+## 9. Certification and endorsement statement
 
-CIRN is not NIST-certified, NIST-endorsed, CSF-certified, CISSP-certified, ISC2-certified, or ISC2-endorsed. Use of NIST or CISSP terminology describes design alignment and source-informed practice only. The authoritative statement of traceability is the Methodology view's action-level topic-alignment matrix, together with the documented source register and pack provenance.
+CIRN is not NIST-certified, NIST-endorsed, CSF-certified, SANS-endorsed, CISSP-certified, ISC2-certified, or ISC2-endorsed. Use of NIST or CISSP terminology describes design alignment and source-informed practice only. The authoritative statement of traceability is the Methodology view's action-level topic-alignment matrix, together with the documented source register and pack provenance.

@@ -23,9 +23,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Record role assignments as local/self-asserted unless verified through the organization’s roster.'
   ],
   D04: [
-    'Compare the signal with independent evidence: source logs, user report, EDR/identity/cloud events, supplier notice or another sensor.',
-    'Do not dismiss merely because evidence is incomplete; classify as confirmed, suspected, refuted or still unknown.',
-    'Record the evidence reference and the exact reason the signal is trusted or doubted.'
+    'Corroborate or refute the event of interest using independent evidence, then enrich technical indicators with threat intelligence and local false-positive knowledge.',
+    'Pivot only enough to inform verification; enterprise-wide IOC hunting belongs to the scope activity after verification.',
+    'Record attribution confidence, relevance, attacker capability, time window, data sources examined and the evidence reference.'
   ],
   D05: [
     'Record separate times for first occurrence, first detection, organizational awareness, escalation and each external notification trigger.',
@@ -33,9 +33,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Flag disputed or missing anchors because they may affect reporting clocks.'
   ],
   D06: [
-    'List affected and potentially affected services, identities, endpoints, cloud tenants, data stores, suppliers and dependencies as hypotheses.',
-    'Separate confirmed scope from suspected scope and explicitly record what has been ruled out.',
-    'Identify the next observation or action most likely to reduce the largest scope uncertainty.'
+    'Build the canonical IOC inventory from verification: file, network, process, configuration, account and behavioral indicators.',
+    'Hunt progressively: prioritize critical assets, expand laterally from confirmed systems, then sweep the wider environment as evidence and capacity allow.',
+    'Separate confirmed, suspected, ruled-out and unknown scope; document visibility gaps and blind spots.'
   ],
   D07: [
     'Assess functional impact, data impact, affected asset criticality, attacker control, recovery difficulty and uncertainty.',
@@ -43,9 +43,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Reassess when scope, control-plane trust, personal-data exposure or safety impact changes.'
   ],
   D08: [
-    'Decide explicitly whether to declare an incident, continue triage with a review time, or dismiss as false positive/benign.',
-    'Record the decision owner, rationale, review time and escalation route; silence or inactivity is not a dismissal decision.',
-    'If declared, activate coordination, scribing, communication and evidence-preservation workstreams.'
+    'Choose one explicit DAIR verification outcome: continue with response, stop as benign or false positive, or defer pending defined additional information.',
+    'For continue, present risk, impact and recommended actions to decision-makers so they can allocate resources and engage legal, business or specialist support.',
+    'For stop or defer, document evidence, time window, rationale, reviewer, review time and stakeholder notification; silence is not a dismissal decision.'
   ],
   D09: [
     'Identify short-lived evidence first: volatile memory, authentication/session logs, cloud audit trails, DHCP/VPN logs, ephemeral containers, CCTV or supplier-held events.',
@@ -68,9 +68,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Record recovery priorities and any emergency continuity decision or escalation.'
   ],
   D13: [
-    'Build a working timeline from independent sources, including earliest evidence, detection, awareness, containment, communications and recovery events.',
-    'Mark uncertain or disputed times rather than forcing false precision.',
-    'Use the timeline to expose gaps, recurrence, attacker actions and deadline anchors.'
+    'Maintain the canonical attack-progression timeline: initial compromise, patient zero where knowable, lateral movement, persistence, data access or exfiltration and response milestones.',
+    'Mark uncertain and disputed times rather than forcing false precision; annotate the same timeline as eradication and recovery evidence appears.',
+    'Use timeline gaps to drive the next scoping iteration and the final debrief narrative.'
   ],
   D14: [
     'Check previous incidents, repeat alerts, open corrective actions and similar affected assets for recurrence or common root cause.',
@@ -83,9 +83,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Record what evidence would confirm or refute each access hypothesis before recovery depends on it.'
   ],
   C01: [
-    'Compare isolation, account/session control, network restriction, application disablement, supplier action, monitoring-only and continuity workarounds.',
-    'For each option record scope, benefit, business impact, evidence impact, reversibility, required authority and execution risk.',
-    'Choose the least disruptive option that actually interrupts attacker control or harm; document why alternatives were rejected.'
+    'Assess urgency triggers first: active destruction or encryption, ongoing exfiltration, critical operations or safety impact, and regulatory time pressure.',
+    'Compare passive, active, adaptive and deceptive containment approaches, balancing evidence preservation, intelligence value, business disruption and attacker awareness.',
+    'Plan coordinated timing across identity, endpoint, network, application, cloud and supplier teams; simultaneous action may be necessary to prevent pivoting.'
   ],
   C02: [
     'Confirm who is authorized to approve the containment action and whether executive/emergency authority is required.',
@@ -93,9 +93,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'If emergency action occurred first, record the deviation, urgent reason, evidence impact and review deadline immediately afterward.'
   ],
   C03: [
-    'Isolate the smallest scope that interrupts spread or attacker control while preserving dependencies needed for safety and evidence.',
-    'Have the executing team record exact start/finish time, assets, method, operator and unexpected effects externally.',
-    'Validate whether isolation actually worked; do not equate a requested firewall/EDR action with effective containment.'
+    'Implement scoped network, host, identity, application, cloud or SaaS controls appropriate to the environment rather than defaulting to total shutdown.',
+    'Invalidate compromised credentials, sessions, refresh tokens, API keys, OAuth grants, automation tokens and third-party integrations in dependency order.',
+    'Preserve investigative access and evidence where possible; record exact changes, operators, times, business impact and rollback.'
   ],
   C04: [
     'Identify compromised or potentially compromised users, service accounts, tokens, sessions, API keys, devices and administrative roles.',
@@ -113,9 +113,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Track contractual or regulatory notification duties separately from operational coordination.'
   ],
   C07: [
-    'Test whether harmful activity, spread, command/control, unauthorized access or data exposure has actually stopped or diminished.',
-    'Look for bypasses, incomplete scope, attacker adaptation and new affected services.',
-    'Record evidence for effectiveness or explicitly mark containment ineffective/partial and choose the next mitigation.'
+    'Validate whether harmful activity, spread, command/control, unauthorized access and exposure have actually stopped or diminished.',
+    'Monitor for bypasses, attacker adaptation, incomplete scope, token reuse, hidden persistence and new affected services.',
+    'Mark containment effective, partial or ineffective with evidence; trigger another response-loop iteration when needed.'
   ],
   C08: [
     'Assess continuity/workaround impact, data consistency, security exposure and dependency risk before activation.',
@@ -123,9 +123,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Monitor whether the workaround preserves essential service without expanding attacker access.'
   ],
   C09: [
-    'Reassess affected services, identities, data and control planes after containment rather than assuming the original scope remains accurate.',
-    'Add newly discovered scope and preserve new evidence before it expires.',
-    'Update severity, recovery order, communications and scenario playbooks based on the revised scope.'
+    'Re-scope after containment using new indicators, telemetry and control outcomes rather than assuming the original scope remains accurate.',
+    'Add newly discovered systems, accounts, services, suppliers and data; preserve new short-lived evidence before expiry.',
+    'Update severity, recovery order, communications and playbooks, then decide whether another scope, contain, eradicate or recover iteration is required.'
   ],
   C10: [
     'Identify conflicts among business continuity, evidence preservation, privacy/legal constraints and attacker observation.',
@@ -133,9 +133,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Record the chosen balance, review time and conditions that would change the decision.'
   ],
   E01: [
-    'Determine the most likely initial access vector, exploited weakness, malware/persistence mechanism and affected treatment scope.',
-    'Separate confirmed cause from hypotheses; do not eradicate only the visible symptom if the access path remains unknown.',
-    'Record what evidence confirms, refutes or leaves the cause uncertain.'
+    'Conduct focused evidence analysis to determine initial access, exploited weakness, persistence and required treatment scope.',
+    'Perform root-cause analysis beyond the visible artifact, including contributing control, process, configuration or supplier causes.',
+    'Record confirmed cause, hypotheses, evidence gaps and indicators requiring another scoping pass.'
   ],
   E02: [
     'Choose rebuild, clean, replace, restore, revoke or monitor approaches per asset class and trust level.',
@@ -143,9 +143,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Obtain the correct technical/system-owner approval before destructive or disruptive treatment.'
   ],
   E03: [
-    'Remove unauthorized accounts, tokens, persistence, malware, malicious configuration, command/control access and exposed credentials in dependency order.',
-    'Re-check for alternate access paths after each removal; do not assume one artifact represents the whole intrusion.',
-    'Preserve evidence references before removal where lawful and operationally possible.'
+    'Remove persistence, unauthorized access, malware, malicious configuration, exposed credentials, tokens, sessions, remote access and command/control paths.',
+    'Expand remediation to blast-radius accounts and identity primitives found during scoping, including cloud, hybrid and service-principal trust.',
+    'Recheck alternate access paths after each removal; preserve evidence before removal where lawful and operationally possible.'
   ],
   E04: [
     'Remediate the exploited weakness in the affected scope: patch, configuration correction, exposure reduction, credential control or compensating measure.',
@@ -158,9 +158,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Record residual identity risk and monitoring requirements.'
   ],
   E06: [
-    'Hunt across related assets, identity activity, network telemetry and supplier scope using the revised access hypotheses and indicators.',
-    'Treat negative hunt results as bounded by telemetry quality and time coverage, not proof of absence.',
-    'Record scope searched, blind spots, new findings and remaining uncertainty.'
+    'Hunt across related assets, identity activity, network telemetry, cloud control planes and supplier scope using revised indicators and access hypotheses.',
+    'Treat negative results as bounded by telemetry quality and time coverage, not proof of absence.',
+    'If new indicators, reinfection or incomplete eradication appear, trigger another response-loop iteration instead of forcing linear completion.'
   ],
   E07: [
     'Verify for each recovery scope that attacker access/persistence is removed or isolated, exploited weakness is treated and monitoring is in place.',
@@ -188,9 +188,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Record failures honestly and choose remediation rather than hiding unsuccessful restoration.'
   ],
   V05: [
-    'Test business functionality, authentication, logging, security controls, endpoint/EDR coverage, backup protection and network restrictions.',
-    'Use independent verification where practical; capture test results externally.',
-    'Do not reconnect solely because the system boots or users can sign in.'
+    'Conduct functional and security testing: business function, authentication, logging, security coverage, backup protection, network restrictions and integrations.',
+    'Use independent verification where practical and capture test results externally.',
+    'Do not reconnect merely because the system boots or users can sign in.'
   ],
   V06: [
     'Reconcile transactions, files, queues, identities, configuration and data changes created during outage or attacker control.',
@@ -213,9 +213,9 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Convert systemic recovery weaknesses into corrective actions.'
   ],
   V10: [
-    'Confirm services are validated, accepted, monitored and recovery communication has occurred.',
-    'Record recovery completion criteria, residual risks, open monitoring and who accepts ongoing ownership.',
-    'Do not treat recovery completion as incident closure; evidence, communication and learning may continue.'
+    'Confirm restoration is validated, accepted, monitored and communicated; record residual risks and ongoing operational ownership.',
+    'Remove or relax containment only deliberately: inventory each control and document why it is retained, reversed or transferred.',
+    'Do not treat recovery completion as incident closure; debrief, evidence, communication and improvement may continue.'
   ],
   H01: [
     'Register evidence as metadata only: source, owner, location/reference, purpose, collection method, sensitivity and preservation authority.',
@@ -251,6 +251,11 @@ const OVERRIDES: Readonly<Record<string, readonly string[]>> = {
     'Record material decisions with owner, authority, rationale, options considered, impact, risk and review time.',
     'Do not bury irreversible containment, notification, recovery or closure decisions in free-form notes.',
     'Correct decisions through superseding decisions rather than rewriting history.'
+  ],
+  X05: [
+    'Check DAIR iteration triggers: new IOCs, incomplete eradication or reinfection, forensic findings that expand scope, changed business priorities or changed regulatory obligations.',
+    'Reassess facts, severity, scope, containment, eradication, recovery order, legal relevance and resources with decision-makers.',
+    'Record whether another response-loop iteration is required, who approved loop exit, residual uncertainty and monitoring plans.'
   ],
   X06: [
     'At handover, brief current objective, active/blocked work, evidence risk, legal clocks, recovery state, communications due and decisions pending.',

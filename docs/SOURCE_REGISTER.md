@@ -214,3 +214,10 @@ Intended sections: coordination, exercises, documentation, reporting, recovery a
 URL: user-supplied CIRN coding specification v1.0
 Issuer: user. Date: superseded product baseline. Verification depth: SUPPLIED.
 Intended sections: retained product propositions where confirmed by the current specification.
+
+## S34
+
+URL: https://dynamicincidentresponse.com/
+Issuer: Joshua Wright / SANS Institute. Date: First Edition, 2026. Verification depth: TEXT.
+Intended sections: Dynamic Approach to Incident Response (DAIR) waypoints, concurrent verify and triage, iterative response actions loop, and activity step-by-step guides.
+Attribution: Dynamic Incident Response: A Framework for Security Teams by Joshua Wright, © 2026 The Escal Institute of Advanced Technologies, Inc. d/b/a SANS Institute, licensed under CC BY 4.0. CIRN adapts concepts at topic level and does not reproduce the work or claim SANS endorsement.

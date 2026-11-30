@@ -319,7 +319,7 @@
     {
       "id": "X05",
       "version": "1.0.0",
-      "title": "Reassess facts, severity and legal relevance",
+      "title": "Review response-loop triggers and reassess",
       "phase": "EVIDENCE_RETENTION",
       "scenarios": [
         "BASELINE"
@@ -344,9 +344,9 @@
         "Is reassess facts, severity and legal relevance required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Reassess facts, severity and legal relevance.",
-        "Perform the vendor-neutral response work needed to produce: Changed inputs, decisions and next review.",
-        "Record the result, actor, time, uncertainty and supporting references for: Changed inputs, decisions and next review."
+        "Check iteration triggers: new indicators, incomplete eradication or reinfection, forensic findings expanding scope, changed business priorities, or changed regulatory obligations.",
+        "Reassess facts, severity, scope, containment, eradication, recovery order, legal relevance and resource allocation with decision-makers.",
+        "Record whether another scope, contain, eradicate or recover iteration is required, who approved loop exit, residual uncertainty and monitoring plans."
       ],
       "completionChecks": [
         "Changed inputs, decisions and next review"
@@ -390,6 +390,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "X05: Review response-loop triggers and reassess",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []

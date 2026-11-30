@@ -7,7 +7,7 @@
     {
       "id": "L01",
       "version": "1.0.0",
-      "title": "Review scope and recovery acceptance",
+      "title": "Review loop exit, scope and recovery acceptance",
       "phase": "CLOSURE",
       "scenarios": [
         "BASELINE"
@@ -32,9 +32,9 @@
         "Is review scope and recovery acceptance required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Review scope and recovery acceptance.",
-        "Perform the vendor-neutral response work needed to produce: All active scopes resolved or expressly handed over.",
-        "Record the result, actor, time, uncertainty and supporting references for: All active scopes resolved or expressly handed over."
+        "Review technical indicators of resolution: no new indicators, no attacker activity, verified eradication and normal post-recovery operation.",
+        "Review business indicators: operational objectives, acceptable residual risk, regulatory closure needs, resources and decision-maker approval for loop exit.",
+        "Confirm unresolved services, monitoring, residual uncertainty and ownership before closure."
       ],
       "completionChecks": [
         "All active scopes resolved or expressly handed over"
@@ -78,6 +78,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "L01: Review loop exit, scope and recovery acceptance",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -241,7 +253,7 @@
     {
       "id": "L04",
       "version": "1.0.0",
-      "title": "Finalize incident summary",
+      "title": "Finalize incident narrative, documentation and metrics",
       "phase": "CLOSURE",
       "scenarios": [
         "BASELINE"
@@ -266,9 +278,9 @@
         "Is finalize incident summary required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Finalize incident summary.",
-        "Perform the vendor-neutral response work needed to produce: Versioned factual narrative with limitations.",
-        "Record the result, actor, time, uncertainty and supporting references for: Versioned factual narrative with limitations."
+        "Consolidate the canonical timeline, scope, decisions, containment, eradication, recovery, communications, evidence state and unresolved uncertainty into the final incident narrative.",
+        "Include appropriate detection, response, recovery and iteration metrics without hiding limitations or gaps.",
+        "Prepare the factual final report while preserving correction provenance and avoiding invented certainty."
       ],
       "completionChecks": [
         "Versioned factual narrative with limitations"
@@ -312,6 +324,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "L04: Finalize incident narrative, documentation and metrics",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -397,7 +421,7 @@
     {
       "id": "L06",
       "version": "1.0.0",
-      "title": "Schedule review and operational handover",
+      "title": "Schedule debrief and operational improvement handover",
       "phase": "CLOSURE",
       "scenarios": [
         "BASELINE"
@@ -422,9 +446,9 @@
         "Is schedule review and operational handover required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Schedule review and operational handover.",
-        "Perform the vendor-neutral response work needed to produce: Review date, participants, monitoring and duty transfer.",
-        "Record the result, actor, time, uncertainty and supporting references for: Review date, participants, monitoring and duty transfer."
+        "Schedule or confirm the debrief/after-action review, improvement ownership, evidence retention review and follow-up checkpoints.",
+        "Transfer corrective actions and monitoring duties to the organization’s persistent systems because CIRN does not retain them after the session.",
+        "Record who owns each continuing obligation and when it will be reviewed."
       ],
       "completionChecks": [
         "Review date, participants, monitoring and duty transfer"
@@ -468,6 +492,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "L06: Schedule debrief and operational improvement handover",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []

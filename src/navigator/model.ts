@@ -17,19 +17,19 @@ export interface NavigatorStageDefinition {
 }
 
 export const NAVIGATOR_STAGES: readonly NavigatorStageDefinition[] = [
-  { id: 'recognize', title: 'Recognize', shortTitle: 'Recognize', description: 'Validate the signal, protect people, assign leadership and decide whether this is an incident.', nistRelationship: 'Supports DE.AE adverse-event analysis and RS.MA incident management.' },
-  { id: 'triage', title: 'Triage', shortTitle: 'Triage', description: 'Prioritize the incident, estimate impact, activate the right expertise and start coordination.', nistRelationship: 'Supports RS.MA triage, categorization, prioritization, escalation and recovery initiation criteria.' },
-  { id: 'understand', title: 'Understand', shortTitle: 'Understand', description: 'Establish scope, preserve evidence, reconstruct events and separate facts from uncertainty.', nistRelationship: 'Supports DE.AE analysis and RS.AN investigation, records, evidence and magnitude estimation.' },
-  { id: 'contain', title: 'Contain', shortTitle: 'Contain', description: 'Limit expansion and immediate harm while preserving evidence and business continuity options.', nistRelationship: 'Supports RS.MI-01 containment and mitigation of expansion.' },
-  { id: 'eradicate', title: 'Eradicate', shortTitle: 'Eradicate', description: 'Remove unauthorized access, persistence, malware, exploited weaknesses and other causes.', nistRelationship: 'Supports RS.MI-02 eradication.' },
-  { id: 'recover', title: 'Recover', shortTitle: 'Recover', description: 'Restore services in priority order, validate integrity, monitor outcomes and communicate recovery.', nistRelationship: 'Supports RC.RP recovery execution and RC.CO recovery communication.' },
-  { id: 'learn', title: 'Learn & Improve', shortTitle: 'Learn', description: 'Close accountably, convert lessons into corrective actions and improve future readiness.', nistRelationship: 'Supports ID.IM continuous improvement and completion of incident documentation.' }
+  { id: 'recognize', title: 'Detect', shortTitle: 'Detect', description: 'Capture the event of interest, preserve the original signal and assess immediate harm. Detection remains continuous outside CIRN.', nistRelationship: 'DAIR Detect waypoint; supports DE.AE adverse-event analysis. CIRN does not itself monitor telemetry.' },
+  { id: 'triage', title: 'Verify & triage', shortTitle: 'Verify/Triage', description: 'Validate the event, enrich indicators, assess initial risk, choose continue/stop/defer and prioritize resources with decision-makers.', nistRelationship: 'DAIR concurrent verify and triage waypoint; supports RS.AN investigation and RS.MA prioritization.' },
+  { id: 'understand', title: 'Scope', shortTitle: 'Scope', description: 'Build the indicator inventory, hunt progressively, reconstruct the canonical attack timeline and expose visibility gaps.', nistRelationship: 'DAIR Scope activity; supports RS.AN incident analysis and magnitude estimation.' },
+  { id: 'contain', title: 'Contain', shortTitle: 'Contain', description: 'Select an urgency-appropriate containment strategy, coordinate controls across planes and validate effectiveness.', nistRelationship: 'DAIR Contain activity in the iterative response actions loop; supports RS.MI mitigation.' },
+  { id: 'eradicate', title: 'Eradicate', shortTitle: 'Eradicate', description: 'Investigate root cause, remove persistence and access, remediate exploited weaknesses and verify expanded scope.', nistRelationship: 'DAIR Eradicate activity in the iterative response actions loop; supports RS.MI eradication.' },
+  { id: 'recover', title: 'Recover', shortTitle: 'Recover', description: 'Validate restoration assets, restore dependencies, obtain acceptance, monitor recurrence and remove containment deliberately.', nistRelationship: 'DAIR Recover activity in the iterative response actions loop; supports RC.RP recovery execution.' },
+  { id: 'learn', title: 'Debrief', shortTitle: 'Debrief', description: 'Consolidate documentation and metrics, conduct after-action review, manage temporary assets and drive improvement.', nistRelationship: 'DAIR Debrief activity; supports ID.IM continuous improvement and incident documentation completion.' }
 ];
 
 export const NAVIGATOR_STAGE_ORDER = Object.fromEntries(NAVIGATOR_STAGES.map((stage, index) => [stage.id, index])) as Record<NavigatorStageId, number>;
 
-const RECOGNIZE_ACTIONS = new Set(['D01', 'D02', 'D03', 'D04', 'D05', 'D08', 'X01']);
-const TRIAGE_ACTIONS = new Set(['D07', 'D10', 'D11', 'D12', 'D14']);
+const RECOGNIZE_ACTIONS = new Set(['D01', 'D05']);
+const TRIAGE_ACTIONS = new Set(['D02', 'D03', 'D04', 'D07', 'D08', 'D10', 'D11', 'D12', 'D14', 'X01']);
 const UNDERSTAND_ACTIONS = new Set(['D06', 'D09', 'D13', 'D15']);
 const TERMINAL_ACTION_STATES = new Set<ActionState>(['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED']);
 const ACTIVE_ACTION_STATES = new Set<ActionState>(['PROPOSED', 'READY', 'IN_PROGRESS']);

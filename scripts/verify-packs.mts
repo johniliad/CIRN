@@ -91,7 +91,7 @@ try {
     if (!ruleIds.has(id)) failures.push(`Missing baseline rule ${id}`);
   }
   baselineRuleCount = pack.rules.filter((rule) => /^R-/u.test(rule.id)).length;
-  if (baselineRuleCount !== 21) failures.push(`Expected 21 curated baseline rules, found ${baselineRuleCount}.`);
+  if (baselineRuleCount !== 22) failures.push(`Expected 22 curated baseline rules, found ${baselineRuleCount}.`);
   const legalPacks = loadLegalPacks();
   if (legalPacks.length !== 6) failures.push(`Expected 6 legal packs, found ${legalPacks.length}.`);
   const obligationIds = new Set<string>();

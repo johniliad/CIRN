@@ -36,9 +36,9 @@ describe('bundled methodology packs', () => {
     expect(insider.tasks[0]?.caution).toContain('due process');
   });
 
-  it('declares exactly S01-S33 with no licensed ISO clause inventions', () => {
-    expect(sources.sources).toHaveLength(33);
-    expect(sources.sources.map((source) => source.id)).toEqual(Array.from({ length: 33 }, (_, index) => `S${(index + 1).toString().padStart(2, '0')}`));
+  it('declares exactly S01-S34 with no licensed ISO clause inventions', () => {
+    expect(sources.sources).toHaveLength(34);
+    expect(sources.sources.map((source) => source.id)).toEqual(Array.from({ length: 34 }, (_, index) => `S${(index + 1).toString().padStart(2, '0')}`));
     const isoRows = sources.sources.filter((source) => source.issuer.includes('ISO'));
     expect(isoRows.length).toBeGreaterThan(0);
     for (const row of isoRows) expect(row.verificationDepth).toBe('ABSTRACT');

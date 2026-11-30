@@ -110,9 +110,9 @@
         "Is validate restoration assets before use required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Validate restoration assets before use.",
-        "Perform the vendor-neutral response work needed to produce: Integrity/trust checks for backup/image/configuration.",
-        "Record the result, actor, time, uncertainty and supporting references for: Integrity/trust checks for backup/image/configuration."
+        "Revalidate root-cause remediation and inspect backups, images, configurations and restoration media for compromise, persistence, vulnerable configuration and provenance.",
+        "Check completeness, integrity and time relevance before use; unvalidated availability is not recovery readiness.",
+        "Record validation evidence, contamination concerns and items excluded from use."
       ],
       "completionChecks": [
         "Integrity/trust checks for backup/image/configuration"
@@ -156,6 +156,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "V02: Validate restoration assets before use",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -319,7 +331,7 @@
     {
       "id": "V05",
       "version": "1.0.0",
-      "title": "Test technical controls and functionality",
+      "title": "Validate restored function and security controls",
       "phase": "RECOVERY",
       "scenarios": [
         "BASELINE"
@@ -344,9 +356,9 @@
         "Is test technical controls and functionality required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Test technical controls and functionality.",
-        "Perform the vendor-neutral response work needed to produce: Auth, logging, protection and functional test results.",
-        "Record the result, actor, time, uncertainty and supporting references for: Auth, logging, protection and functional test results."
+        "Conduct functional and security testing: business function, authentication, logging, EDR/security coverage, backup protection, network restrictions and integration behavior.",
+        "Use independent verification where practical and capture results externally.",
+        "Do not reconnect merely because the system boots or users can sign in."
       ],
       "completionChecks": [
         "Auth, logging, protection and functional test results"
@@ -390,6 +402,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "V05: Validate restored function and security controls",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -475,7 +499,7 @@
     {
       "id": "V07",
       "version": "1.0.0",
-      "title": "Accept service for reconnection",
+      "title": "Obtain technical and service-owner acceptance",
       "phase": "RECOVERY",
       "scenarios": [
         "BASELINE"
@@ -500,9 +524,9 @@
         "Is accept service for reconnection required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Accept service for reconnection.",
-        "Perform the vendor-neutral response work needed to produce: Technical approval, business acceptance and residual risk.",
-        "Record the result, actor, time, uncertainty and supporting references for: Technical approval, business acceptance and residual risk."
+        "Obtain technical acceptance and business/service-owner acceptance separately before reconnection or production use.",
+        "Record residual risk, monitoring requirements, rollback criteria and accountable authority.",
+        "Do not mark service accepted in CIRN unless both acceptance decisions exist."
       ],
       "completionChecks": [
         "Technical approval, business acceptance and residual risk"
@@ -546,6 +570,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "V07: Obtain technical and service-owner acceptance",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -553,7 +589,7 @@
     {
       "id": "V08",
       "version": "1.0.0",
-      "title": "Monitor restored service",
+      "title": "Monitor restored service for recurrence",
       "phase": "RECOVERY",
       "scenarios": [
         "BASELINE"
@@ -578,9 +614,9 @@
         "Is monitor restored service required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Monitor restored service.",
-        "Perform the vendor-neutral response work needed to produce: Monitoring window, indicators, owner and escalation triggers.",
-        "Record the result, actor, time, uncertainty and supporting references for: Monitoring window, indicators, owner and escalation triggers."
+        "Configure enhanced monitoring for recurrence, unauthorized access, performance/data anomalies and control failures.",
+        "Define owner, duration, indicators, escalation thresholds and review time.",
+        "Escalate recurrence immediately and reassess scope/eradication rather than treating recovery as complete."
       ],
       "completionChecks": [
         "Monitoring window, indicators, owner and escalation triggers"
@@ -624,6 +660,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "V08: Monitor restored service for recurrence",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -709,7 +757,7 @@
     {
       "id": "V10",
       "version": "1.0.0",
-      "title": "Declare service recovery complete",
+      "title": "Confirm service recovery and ongoing monitoring",
       "phase": "RECOVERY",
       "scenarios": [
         "BASELINE"
@@ -767,9 +815,9 @@
         "Is declare service recovery complete required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Declare service recovery complete.",
-        "Perform the vendor-neutral response work needed to produce: Scope-specific acceptance after V05–V08.",
-        "Record the result, actor, time, uncertainty and supporting references for: Scope-specific acceptance after V05–V08."
+        "Confirm restoration is validated, accepted, monitored and communicated; record residual risks and ongoing operational ownership.",
+        "Remove or relax containment measures only deliberately, inventorying each control and documenting why it is retained, reversed or transferred.",
+        "Do not treat service recovery completion as incident closure; debrief, evidence, communication and improvement may continue."
       ],
       "completionChecks": [
         "Scope-specific acceptance after V05–V08"
@@ -813,6 +861,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "V10: Confirm service recovery and ongoing monitoring",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []

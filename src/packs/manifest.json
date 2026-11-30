@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "schemaVersion": 1,
   "effectiveAt": "2026-11-28T00:00:00Z",
-  "digest": "1c3506eeaa8ab9246385c5e4bcd24731f98e45a637f7740f1684d4ece4da1cc7",
+  "digest": "5a4de7796939320a7933e26b19220f36ad431927a25529da36be5f543bb04305",
   "sourceIds": [
     "S01",
     "S02",
@@ -37,6 +37,7 @@
     "S30",
     "S31",
     "S32",
-    "S33"
+    "S33",
+    "S34"
   ]
 }

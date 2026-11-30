@@ -7,7 +7,7 @@
     {
       "id": "D01",
       "version": "1.0.0",
-      "title": "Record initial signal faithfully",
+      "title": "Record event of interest faithfully",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -32,9 +32,9 @@
         "Is record initial signal faithfully required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Record initial signal faithfully.",
-        "Perform the vendor-neutral response work needed to produce: Original observation, source, observed/recorded times.",
-        "Record the result, actor, time, uncertainty and supporting references for: Original observation, source, observed/recorded times."
+        "Capture the event of interest exactly as received: source, reporter or sensor, first observed time, affected asset or service, alert identifier and original wording.",
+        "Preserve the original observation externally and separate confirmed details, reported claims and unknowns before interpreting them.",
+        "Record the incident identifier, handler, summary, classification and evidence references in the tracking record."
       ],
       "completionChecks": [
         "Original observation, source, observed/recorded times"
@@ -78,6 +78,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D01: Record event of interest faithfully",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -85,7 +97,7 @@
     {
       "id": "D02",
       "version": "1.0.0",
-      "title": "Assess immediate harm and safety",
+      "title": "Assess immediate harm, safety and urgency",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -110,9 +122,9 @@
         "Is assess immediate harm and safety required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Assess immediate harm and safety.",
-        "Perform the vendor-neutral response work needed to produce: Safety/continuity decision and urgent escalation if relevant.",
-        "Record the result, actor, time, uncertainty and supporting references for: Safety/continuity decision and urgent escalation if relevant."
+        "Assess immediate containment triggers and harm: active destruction or encryption, ongoing exfiltration, threats to critical operations or safety, and urgent legal or regulatory timeframes.",
+        "Escalate credible safety or essential-continuity harm through the organization’s protective route before routine cyber triage.",
+        "Record who was informed, when, immediate protective action and the uncertainty that remains."
       ],
       "completionChecks": [
         "Safety/continuity decision and urgent escalation if relevant"
@@ -156,6 +168,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D02: Assess immediate harm, safety and urgency",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -163,7 +187,7 @@
     {
       "id": "D03",
       "version": "1.0.0",
-      "title": "Assign provisional lead and scribe",
+      "title": "Establish incident leadership and decision coordination",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -188,9 +212,9 @@
         "Is assign provisional lead and scribe required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Assign provisional lead and scribe.",
-        "Perform the vendor-neutral response work needed to produce: Named owners, start time and next briefing.",
-        "Record the result, actor, time, uncertainty and supporting references for: Named owners, start time and next briefing."
+        "Name the incident lead, scribe and decision-making route; identify business, data-owner, legal/privacy, communications and service-owner participants needed for this incident.",
+        "Agree immediate objectives, decision authority, out-of-band coordination channel and next briefing time.",
+        "Record role assignments and whether they are self-asserted or verified through the organization’s roster."
       ],
       "completionChecks": [
         "Named owners, start time and next briefing"
@@ -234,6 +258,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D03: Establish incident leadership and decision coordination",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -241,7 +277,7 @@
     {
       "id": "D04",
       "version": "1.0.0",
-      "title": "Validate signal against available evidence",
+      "title": "Verify the event with evidence and intelligence",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -266,9 +302,9 @@
         "Is validate signal against available evidence required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Validate signal against available evidence.",
-        "Perform the vendor-neutral response work needed to produce: Confirmed/refuted/uncertain assessment with rationale.",
-        "Record the result, actor, time, uncertainty and supporting references for: Confirmed/refuted/uncertain assessment with rationale."
+        "Corroborate or refute the event of interest using independent evidence and enrich technical indicators with available threat intelligence and local false-positive knowledge.",
+        "Use pivoting only enough to inform verification; enterprise-wide hunting belongs to the scope activity after verification.",
+        "Record attribution confidence, relevance, attacker capability, data sources examined, time window and the evidence reference."
       ],
       "completionChecks": [
         "Confirmed/refuted/uncertain assessment with rationale"
@@ -324,6 +360,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D04: Verify the event with evidence and intelligence",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -409,7 +457,7 @@
     {
       "id": "D06",
       "version": "1.0.0",
-      "title": "Build scope and dependency hypotheses",
+      "title": "Scope progressively from indicators and dependencies",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -434,9 +482,9 @@
         "Is build scope and dependency hypotheses required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Build scope and dependency hypotheses.",
-        "Perform the vendor-neutral response work needed to produce: Known/suspected/unaffected/unknown assets with evidence.",
-        "Record the result, actor, time, uncertainty and supporting references for: Known/suspected/unaffected/unknown assets with evidence."
+        "Build the canonical indicator inventory from verification: file, network, process, configuration, account and behavioral indicators.",
+        "Hunt progressively: prioritize critical assets, expand laterally from confirmed systems, then sweep the wider environment as evidence and capacity allow.",
+        "Separate confirmed, suspected, ruled-out and unknown assets/services/identities/data, and document visibility gaps or blind spots."
       ],
       "completionChecks": [
         "Known/suspected/unaffected/unknown assets with evidence"
@@ -480,6 +528,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D06: Scope progressively from indicators and dependencies",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -487,7 +547,7 @@
     {
       "id": "D07",
       "version": "1.0.0",
-      "title": "Assess severity and uncertainty",
+      "title": "Assess initial risk, severity and uncertainty",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -512,9 +572,9 @@
         "Is assess severity and uncertainty required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Assess severity and uncertainty.",
-        "Perform the vendor-neutral response work needed to produce: Recommended/accepted severity and next review.",
-        "Record the result, actor, time, uncertainty and supporting references for: Recommended/accepted severity and next review."
+        "Perform an initial risk assessment using impact, affected-service criticality, attacker capability/control, attribution confidence, recovery difficulty and uncertainty.",
+        "Accept or override the deterministic severity recommendation only with an accountable rationale.",
+        "Set the next reassessment time because absence of intelligence or incomplete evidence is not absence of threat."
       ],
       "completionChecks": [
         "Recommended/accepted severity and next review"
@@ -558,6 +618,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D07: Assess initial risk, severity and uncertainty",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -565,7 +637,7 @@
     {
       "id": "D08",
       "version": "1.0.0",
-      "title": "Declare, dismiss or continue triage",
+      "title": "Choose verification outcome: continue, stop or defer",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -590,9 +662,9 @@
         "Is declare, dismiss or continue triage required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Declare, dismiss or continue triage.",
-        "Perform the vendor-neutral response work needed to produce: Decision, rationale and unresolved questions.",
-        "Record the result, actor, time, uncertainty and supporting references for: Decision, rationale and unresolved questions."
+        "Choose one explicit verification outcome: continue with response, stop as benign/false positive, or defer pending defined additional information.",
+        "For continue, engage the broader response team and present risk, impact and recommended actions to decision-makers for resource allocation.",
+        "For stop or defer, document the evidence, time window, reviewer, review time and stakeholder notification; do not close by silence or inactivity."
       ],
       "completionChecks": [
         "Decision, rationale and unresolved questions"
@@ -648,6 +720,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D08: Choose verification outcome: continue, stop or defer",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -655,7 +739,7 @@
     {
       "id": "D09",
       "version": "1.0.0",
-      "title": "Preserve short-lived observations",
+      "title": "Preserve short-lived observations and evidence",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -680,9 +764,9 @@
         "Is preserve short-lived observations required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Preserve short-lived observations.",
-        "Perform the vendor-neutral response work needed to produce: Preservation requests, completion or loss/deviation record.",
-        "Record the result, actor, time, uncertainty and supporting references for: Preservation requests, completion or loss/deviation record."
+        "Identify volatile or short-retention evidence first: memory, sessions, authentication and cloud audit logs, VPN/DHCP data, ephemeral containers, supplier-held telemetry and sensor output.",
+        "Determine evidence-collection timing with business and investigative trade-offs explicit, then ask the responsible custodian to preserve it externally.",
+        "Record location/reference, custodian, preservation state, expiry risk, acquisition limitation and verification status."
       ],
       "completionChecks": [
         "Preservation requests, completion or loss/deviation record"
@@ -726,6 +810,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D09: Preserve short-lived observations and evidence",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -901,7 +997,7 @@
     {
       "id": "D12",
       "version": "1.0.0",
-      "title": "Establish business impact and BC route",
+      "title": "Establish business impact, priorities and continuity route",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -926,9 +1022,9 @@
         "Is establish business impact and bc route required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Establish business impact and BC route.",
-        "Perform the vendor-neutral response work needed to produce: Impact estimate, workaround and continuity decision.",
-        "Record the result, actor, time, uncertainty and supporting references for: Impact estimate, workaround and continuity decision."
+        "Coordinate with decision-makers to identify critical services, data sensitivity, acceptable disruption, recovery priorities and resource constraints.",
+        "Assess workaround quality, continuity ownership and whether business-continuity invocation is needed without transferring incident command implicitly.",
+        "Record approved priorities and the operational impact response actions may create."
       ],
       "completionChecks": [
         "Impact estimate, workaround and continuity decision"
@@ -984,6 +1080,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D12: Establish business impact, priorities and continuity route",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -991,7 +1099,7 @@
     {
       "id": "D13",
       "version": "1.0.0",
-      "title": "Reconstruct a working event timeline",
+      "title": "Maintain the canonical attack timeline",
       "phase": "DETECTION",
       "scenarios": [
         "BASELINE"
@@ -1016,9 +1124,9 @@
         "Is reconstruct a working event timeline required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Reconstruct a working event timeline.",
-        "Perform the vendor-neutral response work needed to produce: Attributed events, uncertainties and supporting references.",
-        "Record the result, actor, time, uncertainty and supporting references for: Attributed events, uncertainties and supporting references."
+        "Reconstruct initial compromise, patient zero where knowable, lateral movement, persistence deployment, data access or exfiltration, detection, containment, eradication and recovery events.",
+        "Mark uncertain and disputed times; link new evidence and response annotations to the canonical timeline rather than maintaining disconnected copies.",
+        "Use gaps in the timeline to drive the next scoping iteration and later debrief narrative."
       ],
       "completionChecks": [
         "Attributed events, uncertainties and supporting references"
@@ -1062,6 +1170,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D13: Maintain the canonical attack timeline",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []
@@ -1172,9 +1292,9 @@
         "Is establish attacker access and persistence hypotheses required for the current scope, and what facts remain uncertain?"
       ],
       "steps": [
-        "Confirm scope, authority, dependencies and evidence constraints for: Establish attacker access and persistence hypotheses.",
-        "Perform the vendor-neutral response work needed to produce: Entry vectors, privileges, persistence and unknowns.",
-        "Record the result, actor, time, uncertainty and supporting references for: Entry vectors, privileges, persistence and unknowns."
+        "Hypothesize initial access, privilege use, persistence, command/control, lateral movement and data access separately.",
+        "Assess trust in identity, endpoint, backup, administration and cloud control planes before depending on them for eradication or recovery.",
+        "Record evidence that would confirm or refute each hypothesis and feed confirmed indicators back into scoping."
       ],
       "completionChecks": [
         "Entry vectors, privileges, persistence and unknowns"
@@ -1218,6 +1338,18 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S34",
+          "sourceVersion": "First Edition topic-level review 2026-11-28",
+          "articleOrSection": "DAIR activity step-by-step guides",
+          "interpretation": "Curated topic alignment only; CIRN adapts DAIR concepts and does not reproduce the work, claim certification, endorsement or organizational compliance.",
+          "scope": "D15: Establish attacker access and persistence hypotheses",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "dair-activities"
         }
       ],
       "supersedes": []

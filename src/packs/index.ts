@@ -99,6 +99,10 @@ const BASELINE_RULES: readonly BaselineRuleSpec[] = [
   ['R-HOLD-01', 'H05', { op: 'eq', path: 'facts.activeHoldIntersectsEvidenceScope', value: true }, 'ASSUME_FALSE', 'LEGAL_OR_EVIDENCE_URGENT'],
   ['R-OFF-01', 'X07', { op: 'eq', path: 'facts.sessionLossRisk', value: true }, 'ASSUME_FALSE', 'NORMAL'],
   ['R-CLOCK-01', 'X03', { op: 'eq', path: 'facts.deadlineAnchorMissingOrDisputed', value: true }, 'ASSUME_FALSE', 'LEGAL_OR_EVIDENCE_URGENT'],
+  ['R-LOOP-01', 'X05', { op: 'any', operands: [
+    { op: 'eq', path: 'facts.confirmedNewAffectedService', value: true },
+    { op: 'eq', path: 'facts.postRestoreCompromiseFound', value: true }
+  ] }, 'ASSUME_FALSE', 'CRITICAL_QUESTION'],
   ['R-UPDATE-01', 'X05', { op: 'eq', path: 'facts.newMethodologyAvailable', value: true }, 'ASSUME_FALSE', 'NORMAL']
 ]
 

@@ -4,12 +4,21 @@ import { buildNavigatorModel } from '@/navigator/model';
 import { evaluate } from '@/rules/engine';
 import { completeAction, instantiateAction } from '@/rules/instances';
 import { FixedClock } from '@/time/clock';
-import { ids, makeSnapshot } from '../domain/fixtures';
+import { ids, makeFact, makeSnapshot } from '../domain/fixtures';
 
 const NOW = '2026-01-02T00:00:00.000Z';
 const clock = new FixedClock(NOW);
 
 describe('baseline response sequencing', () => {
+  it('uses DAIR activity labels and exposes iterative loop reassessment only when triggered', async () => {
+    const { NAVIGATOR_STAGES } = await import('@/navigator/model');
+    expect(NAVIGATOR_STAGES.map((stage) => stage.title)).toEqual(['Detect', 'Verify & triage', 'Scope', 'Contain', 'Eradicate', 'Recover', 'Debrief']);
+    const pack = loadBundledPack();
+    expect(evaluate(makeSnapshot(), pack, undefined, clock).recommendations.map((item) => item.actionDefinition.id)).not.toContain('X05');
+    const loopSnapshot = makeSnapshot({ facts: [makeFact({ key: 'confirmedNewAffectedService', value: true })] });
+    expect(evaluate(loopSnapshot, pack, undefined, clock).recommendations.map((item) => item.actionDefinition.id)).toContain('X05');
+  });
+
   it('starts with essential response foundations rather than conditional recovery, closure or administrative work', () => {
     const pack = loadBundledPack();
     const result = evaluate(makeSnapshot(), pack, undefined, clock);
@@ -59,6 +68,6 @@ describe('baseline response sequencing', () => {
     const evaluation = evaluate(snapshot, pack, undefined, clock);
     const model = buildNavigatorModel(snapshot, evaluation, pack.actions);
     expect(model.currentAction?.actionDefinitionId).toBe('D02');
-    expect(model.currentAction?.title).toBe('Assess immediate harm and safety');
+    expect(model.currentAction?.title).toBe('Assess immediate harm, safety and urgency');
   });
 });
