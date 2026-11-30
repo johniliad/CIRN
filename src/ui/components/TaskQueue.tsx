@@ -6,9 +6,8 @@ function stageLabel(item: NavigatorActionItem): string {
   return item.stage === 'parallel' ? 'parallel work' : `${item.stage} area`;
 }
 
-export function TaskQueue({ items, onOpenWorkspace, emptyMessage = 'No tasks are currently visible in this queue.', numbered = true }: {
+export function TaskQueue({ items, emptyMessage = 'No tasks are currently visible in this queue.', numbered = true }: {
   readonly items: readonly NavigatorActionItem[];
-  readonly onOpenWorkspace: (item: NavigatorActionItem) => void;
   readonly emptyMessage?: string;
   readonly numbered?: boolean;
 }): React.JSX.Element {
@@ -20,7 +19,7 @@ export function TaskQueue({ items, onOpenWorkspace, emptyMessage = 'No tasks are
         const waiting = item.preconditions.length > 0;
         return (
           <li key={item.key} className={`task-queue-row ${terminal ? 'task-queue-terminal' : ''}`} data-testid="task-queue-row">
-            <button type="button" className="task-queue-open" onClick={() => onOpenWorkspace(item)} aria-label={`Open task workspace for ${item.title}`}>
+            <div className="task-queue-row-content">
               <span className={`task-queue-order ${numbered ? '' : 'task-queue-order-empty'}`} aria-hidden="true">{numbered ? index + 1 : ''}</span>
               <span className="task-queue-copy">
                 <span className="task-queue-title">{item.title}</span>
@@ -30,7 +29,7 @@ export function TaskQueue({ items, onOpenWorkspace, emptyMessage = 'No tasks are
                 </span>
               </span>
               <span className={`status-label status-${item.state.toLowerCase()}`}>{item.statusLabel}</span>
-            </button>
+            </div>
           </li>
         );
       })}

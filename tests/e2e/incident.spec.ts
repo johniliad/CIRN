@@ -43,26 +43,21 @@ test.describe('stress-first incident navigator', () => {
   });
 
 
-  test('separates starting work from opening an explicit task workspace', async ({ page }) => {
-    await createCase(page, 'Task workspace incident');
+  test('uses the Navigator command panel as the only task workspace', async ({ page }) => {
+    await createCase(page, 'Unified task workspace incident');
 
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
+    await expect(card.getByRole('button', { name: 'Start working' })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Record result' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /task workspace/ })).toHaveCount(0);
+    await expect(page.locator('[data-testid="task-queue-row"] button')).toHaveCount(0);
+
     await card.getByRole('button', { name: 'Start working' }).click();
-    await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
-    await expect(page.getByTestId('task-workspace')).toHaveCount(0);
-
-    await page.getByRole('button', { name: 'Continue in task workspace' }).click();
-    await expect(page.getByTestId('task-workspace')).toBeVisible();
-    await expect(page.getByText('You are in the task workspace.')).toBeVisible();
-    await expect(page.getByText(/Other incident information is temporarily hidden/)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Response journey' })).toHaveCount(0);
-    await expect(page.locator('.open-items-summary')).toHaveCount(0);
-    await expect(page.locator('.navigator-main [data-testid="action-card"]')).toHaveCount(1);
-
-    await page.getByRole('button', { name: 'Back to Navigator' }).click();
     await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Coming up' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Response journey' })).toBeVisible();
+    await expect(page.locator('.navigator-main [data-testid="action-card"]')).toHaveCount(1);
+    await expect(page.getByRole('button', { name: /task workspace|Back to Navigator/ })).toHaveCount(0);
   });
 
   test('records incident work already performed elsewhere, recalculates position and exposes blockers', async ({ page }) => {

@@ -989,8 +989,7 @@ pre {
   font-weight: 700;
 }
 
-.upcoming-panel,
-.task-workspace {
+.upcoming-panel {
   margin-block: 1rem;
   padding: clamp(0.85rem, 2vw, 1.15rem);
   border: 1px solid var(--border);
@@ -998,59 +997,23 @@ pre {
   background: white;
 }
 
-.section-heading-row,
-.task-workspace-heading {
+.section-heading-row {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   align-items: flex-start;
 }
 
-.section-heading-row h2,
-.task-workspace-heading h2 {
+.section-heading-row h2 {
   margin: 0;
   color: var(--heading);
   line-height: 1.18;
 }
 
-.section-heading-row p,
-.task-workspace-heading p {
+.section-heading-row p {
   margin-block: 0.2rem;
   color: var(--muted);
   font-size: 0.92rem;
-}
-
-.task-workspace {
-  border: 2px solid var(--accent-strong);
-  background: linear-gradient(135deg, var(--accent-soft), white 30%);
-}
-
-.task-workspace-heading h2 {
-  font-size: clamp(1.35rem, 2.7vw, 1.8rem);
-}
-
-.workspace-explanation {
-  display: grid;
-  gap: 0.15rem;
-  margin-block: 0.8rem;
-  padding: 0.7rem 0.85rem;
-  border-left: 0.3rem solid var(--accent);
-  border-radius: 0.25rem;
-  background: white;
-}
-
-.workspace-explanation strong {
-  color: var(--heading);
-}
-
-.workspace-explanation span,
-.workspace-state-note {
-  color: var(--muted);
-}
-
-.workspace-state-note {
-  margin-block: 0.45rem 0.8rem;
-  font-size: 0.95rem;
 }
 
 .task-queue {
@@ -1066,7 +1029,7 @@ pre {
   border-bottom: 1px solid var(--border);
 }
 
-.task-queue-open {
+.task-queue-row-content {
   display: grid;
   width: 100%;
   min-height: 3.25rem;
@@ -1079,10 +1042,6 @@ pre {
   color: inherit;
   background: transparent;
   text-align: left;
-}
-
-.task-queue-open:hover {
-  background: var(--subtle);
 }
 
 .task-queue-order {
@@ -1321,13 +1280,12 @@ pre {
   .stage-inspector-heading,
   .action-card-heading,
   .section-heading-row,
-  .task-workspace-heading,
   .navigator-footer {
     align-items: stretch;
     flex-direction: column;
   }
 
-  .task-queue-open {
+  .task-queue-row-content {
     grid-template-columns: auto minmax(0, 1fr);
     row-gap: 0.25rem;
   }

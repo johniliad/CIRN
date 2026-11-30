@@ -45,12 +45,10 @@ function outcomeFollowUp(outcome: string): boolean {
   return outcome === 'Done — follow-up required';
 }
 
-export function ActionCard({ item, prominent = false, focused = false, onSave, onOpenWorkspace }: {
+export function ActionCard({ item, prominent = false, onSave }: {
   readonly item: NavigatorActionItem;
   readonly prominent?: boolean;
-  readonly focused?: boolean;
   readonly onSave: (item: NavigatorActionItem, input: ActionUpdateInput) => Promise<void>;
-  readonly onOpenWorkspace?: ((item: NavigatorActionItem) => void) | undefined;
 }): React.JSX.Element {
   const [mode, setMode] = useState<'none' | 'complete' | 'blocked' | 'deferred' | 'waived'>('none');
   const [outcome, setOutcome] = useState('Done successfully');
@@ -98,7 +96,7 @@ export function ActionCard({ item, prominent = false, focused = false, onSave, o
   const terminal = ['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED'].includes(item.state);
   const recordIsPrimary = item.state === 'IN_PROGRESS';
   return (
-    <article className={`action-card ${prominent ? 'action-card-prominent' : ''} ${focused ? 'action-card-focused' : ''}`} data-testid="action-card">
+    <article className={`action-card ${prominent ? 'action-card-prominent' : ''}`} data-testid="action-card">
       <div className="action-card-heading">
         <div>
           <p className="action-kicker">{item.urgency.toLowerCase()} priority · {item.ownerRole.replaceAll('_', ' ').toLowerCase()}</p>
@@ -111,16 +109,15 @@ export function ActionCard({ item, prominent = false, focused = false, onSave, o
       {item.completionProof.length > 0 ? <p><strong>Completion proof:</strong> {item.completionProof.join('; ')}</p> : null}
       {item.cautions.length > 0 ? <p className="attention-text"><strong>Caution:</strong> {item.cautions.join(' ')}</p> : null}
       {item.preconditions.length > 0 ? <p className="attention-text"><strong>Before starting:</strong> {item.preconditions.join(' ')}</p> : null}
-      {(prominent || focused) && item.steps.length > 0 ? (
+      {prominent && item.steps.length > 0 ? (
         <div className="action-steps-inline">
           <strong>Do this:</strong>
-          <ol>{item.steps.slice(0, focused ? item.steps.length : 3).map((step) => <li key={step}>{step}</li>)}</ol>
+          <ol>{item.steps.slice(0, 3).map((step) => <li key={step}>{step}</li>)}</ol>
         </div>
       ) : null}
 
       <div className="action-buttons" aria-label={`Update ${item.title}`}>
         {!terminal && item.state !== 'IN_PROGRESS' ? <button type="button" disabled={saving} onClick={() => void save({ state: 'IN_PROGRESS', outcome: 'Started' })}>Start working</button> : null}
-        {onOpenWorkspace && !focused ? <button type="button" className="button-secondary" disabled={saving} onClick={() => onOpenWorkspace(item)}>{item.state === 'IN_PROGRESS' ? 'Continue in task workspace' : 'Open task workspace'}</button> : null}
         {!terminal ? <button type="button" className={recordIsPrimary ? '' : 'button-secondary'} disabled={saving} onClick={() => setMode(mode === 'complete' ? 'none' : 'complete')}>Record result</button> : null}
         {!terminal ? <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'blocked' ? 'none' : 'blocked')}>Blocked</button> : null}
         {item.state === 'COMPLETED' ? <button type="button" className="button-secondary" disabled={saving} onClick={() => void save({ state: 'REVALIDATION_REQUIRED', outcome: 'Needs review', note: 'New information requires this action to be reviewed.' })}>Needs review</button> : null}
