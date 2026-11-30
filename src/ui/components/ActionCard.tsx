@@ -45,13 +45,23 @@ function outcomeFollowUp(outcome: string): boolean {
   return outcome === 'Done — follow-up required';
 }
 
+const BLOCKED_REASONS = [
+  'Missing information',
+  'Waiting for approval',
+  'Waiting for another team',
+  'Lack of access',
+  'Vendor dependency',
+  'Legal/regulatory decision',
+  'Technical limitation',
+  'Other'
+];
+
 export function ActionCard({ item, prominent = false, onSave }: {
   readonly item: NavigatorActionItem;
   readonly prominent?: boolean;
   readonly onSave: (item: NavigatorActionItem, input: ActionUpdateInput) => Promise<void>;
 }): React.JSX.Element {
-  const [mode, setMode] = useState<'none' | 'complete' | 'blocked' | 'deferred' | 'waived'>('none');
-  const [outcome, setOutcome] = useState('Done successfully');
+  const [mode, setMode] = useState<'none' | 'blocked' | 'deferred' | 'waived'>('none');
   const [note, setNote] = useState('');
   const [evidenceReference, setEvidenceReference] = useState('');
   const [performedAt, setPerformedAt] = useState(nowForInput());
@@ -79,9 +89,9 @@ export function ActionCard({ item, prominent = false, onSave }: {
     }
   }
 
-  function saveCompletion(): Promise<void> {
+  function completionInput(outcome: string): Partial<ActionUpdateInput> {
     const state = completionState(outcome);
-    return save({
+    return {
       state,
       outcome,
       note,
@@ -90,11 +100,21 @@ export function ActionCard({ item, prominent = false, onSave }: {
       performedBy,
       blockedReason: state === 'BLOCKED' ? blockedReason : '',
       followUpRequired: outcomeFollowUp(outcome)
-    });
+    };
   }
 
   const terminal = ['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED'].includes(item.state);
-  const recordIsPrimary = item.state === 'IN_PROGRESS';
+  const inProgress = item.state === 'IN_PROGRESS';
+  const statusText = prominent && !terminal && !inProgress ? 'Current' : item.statusLabel;
+  const resultButtons = !terminal ? (
+    <div className="action-buttons" aria-label={`Record result for ${item.title}`}>
+      {!inProgress ? <button type="button" disabled={saving} onClick={() => void save({ state: 'IN_PROGRESS', outcome: 'Started', note: '', evidenceReference: '', performedAt: new Date().toISOString(), performedBy: '', blockedReason: '', followUpRequired: false })}>Start working</button> : null}
+      <button type="button" className={inProgress ? '' : 'button-secondary'} disabled={saving} onClick={() => void save(completionInput('Done successfully'))}>Complete and move on</button>
+      <button type="button" className="button-secondary" disabled={saving} onClick={() => void save(completionInput('Partially done'))}>Partially done — keep current</button>
+      <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'blocked' ? 'none' : 'blocked')}>Blocked</button>
+    </div>
+  ) : null;
+
   return (
     <article className={`action-card ${prominent ? 'action-card-prominent' : ''}`} data-testid="action-card">
       <div className="action-card-heading">
@@ -102,13 +122,13 @@ export function ActionCard({ item, prominent = false, onSave }: {
           <p className="action-kicker">{item.urgency.toLowerCase()} priority · {item.ownerRole.replaceAll('_', ' ').toLowerCase()}</p>
           <h3>{item.title}</h3>
         </div>
-        <span className={`status-label status-${item.state.toLowerCase()}`}>{item.statusLabel}</span>
+        <span className={`status-label status-${item.state.toLowerCase()}`}>{statusText}</span>
       </div>
-      <p className="action-why"><strong>Why:</strong> {item.staleReason ?? item.why}</p>
-      <p><strong>Expected result:</strong> {item.expectedOutcome}</p>
-      {item.completionProof.length > 0 ? <p><strong>Completion proof:</strong> {item.completionProof.join('; ')}</p> : null}
-      {item.cautions.length > 0 ? <p className="attention-text"><strong>Caution:</strong> {item.cautions.join(' ')}</p> : null}
-      {item.preconditions.length > 0 ? <p className="attention-text"><strong>Before starting:</strong> {item.preconditions.join(' ')}</p> : null}
+
+      <p className="action-why"><strong>Why now:</strong> {item.staleReason ?? item.why}</p>
+      {item.cautions.length > 0 ? <p className="attention-text"><strong>Caution:</strong> {item.cautions[0]}</p> : null}
+      {!terminal ? <p className="completion-contract"><strong>Done means:</strong> {item.expectedOutcome}</p> : null}
+
       {prominent && item.steps.length > 0 ? (
         <div className="action-steps-inline">
           <strong>Do this:</strong>
@@ -116,75 +136,42 @@ export function ActionCard({ item, prominent = false, onSave }: {
         </div>
       ) : null}
 
-      <div className="action-buttons" aria-label={`Update ${item.title}`}>
-        {!terminal && item.state !== 'IN_PROGRESS' ? <button type="button" disabled={saving} onClick={() => void save({ state: 'IN_PROGRESS', outcome: 'Started' })}>Start working</button> : null}
-        {!terminal ? <button type="button" className={recordIsPrimary ? '' : 'button-secondary'} disabled={saving} onClick={() => setMode(mode === 'complete' ? 'none' : 'complete')}>Record result</button> : null}
-        {!terminal ? <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'blocked' ? 'none' : 'blocked')}>Blocked</button> : null}
-        {item.state === 'COMPLETED' ? <button type="button" className="button-secondary" disabled={saving} onClick={() => void save({ state: 'REVALIDATION_REQUIRED', outcome: 'Needs review', note: 'New information requires this action to be reviewed.' })}>Needs review</button> : null}
-      </div>
+      {!terminal ? (
+        <div className="result-capture" data-testid="result-capture">
+          <label className="result-note">Short note — optional
+            <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2} placeholder="Result, uncertainty, follow-up, or reason" />
+          </label>
+          {resultButtons}
+          <details className="completion-metadata">
+            <summary>Optional evidence, time and performer</summary>
+            <label>Evidence or reference — optional<input value={evidenceReference} onChange={(event) => setEvidenceReference(event.target.value)} placeholder="Ticket, evidence repository item, or test result location" /></label>
+            <div className="form-grid">
+              <label>Time<input type="datetime-local" value={performedAt} onChange={(event) => setPerformedAt(event.target.value)} /></label>
+              <label>Who performed it? — optional<input value={performedBy} onChange={(event) => setPerformedBy(event.target.value)} placeholder="Role or name" /></label>
+            </div>
+          </details>
+        </div>
+      ) : null}
 
       {!terminal ? (
         <details className="secondary-outcomes">
           <summary>Other outcomes</summary>
+          <p className="muted">Use the note above for required rationale or follow-up detail before selecting one of these less common outcomes.</p>
           <div className="action-buttons">
+            <button type="button" className="button-muted" disabled={saving || !note.trim()} onClick={() => void save(completionInput('Done — follow-up required'))}>Done — follow-up required</button>
+            <button type="button" className="button-muted" disabled={saving || !note.trim()} onClick={() => void save(completionInput('Not applicable'))}>Not applicable</button>
             <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'deferred' ? 'none' : 'deferred')}>Defer</button>
             <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'waived' ? 'none' : 'waived')}>Waive</button>
           </div>
         </details>
       ) : null}
 
-      {mode === 'complete' ? (
-        <form className="quick-update" onSubmit={(event) => { event.preventDefault(); void saveCompletion(); }}>
-          <label>What happened?
-            <select value={outcome} onChange={(event) => setOutcome(event.target.value)}>
-              <option>Done successfully</option>
-              <option>Partially done</option>
-              <option>Done — follow-up required</option>
-              <option>Could not complete</option>
-              <option>Not applicable</option>
-            </select>
-          </label>
-          {outcome === 'Could not complete' ? (
-            <label>Why is it blocked?
-              <select value={blockedReason} onChange={(event) => setBlockedReason(event.target.value)}>
-                <option>Missing information</option>
-                <option>Waiting for approval</option>
-                <option>Waiting for another team</option>
-                <option>Lack of access</option>
-                <option>Vendor dependency</option>
-                <option>Legal/regulatory decision</option>
-                <option>Technical limitation</option>
-                <option>Other</option>
-              </select>
-            </label>
-          ) : null}
-          {outcome === 'Done — follow-up required' ? <p className="attention-text">CIRN will record this action complete and create a visible follow-up marker. Describe what still needs attention.</p> : null}
-          {outcome === 'Not applicable' ? <p className="attention-text">Explain why this action does not apply to this incident or scope.</p> : null}
-          <label>Short note — optional<textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder="Result, uncertainty, or follow-up" /></label>
-          <label>Evidence or reference — optional<input value={evidenceReference} onChange={(event) => setEvidenceReference(event.target.value)} placeholder="Ticket, evidence repository item, or test result location" /></label>
-          <div className="form-grid">
-            <label>Time<input type="datetime-local" value={performedAt} onChange={(event) => setPerformedAt(event.target.value)} /></label>
-            <label>Who performed it? — optional<input value={performedBy} onChange={(event) => setPerformedBy(event.target.value)} placeholder="Role or name" /></label>
-          </div>
-          <button type="submit" disabled={saving}>Save update</button>
-        </form>
-      ) : null}
-
       {mode === 'blocked' ? (
         <form className="quick-update" onSubmit={(event) => { event.preventDefault(); void save({ state: 'BLOCKED', outcome: 'Blocked', note, blockedReason, evidenceReference, performedAt: null, performedBy }); }}>
           <label>What is blocking this?
-            <select value={blockedReason} onChange={(event) => setBlockedReason(event.target.value)}>
-              <option>Missing information</option>
-              <option>Waiting for approval</option>
-              <option>Waiting for another team</option>
-              <option>Lack of access</option>
-              <option>Vendor dependency</option>
-              <option>Legal/regulatory decision</option>
-              <option>Technical limitation</option>
-              <option>Other</option>
-            </select>
+            <select value={blockedReason} onChange={(event) => setBlockedReason(event.target.value)}>{BLOCKED_REASONS.map((reason) => <option key={reason}>{reason}</option>)}</select>
           </label>
-          <label>What would unblock it? — optional<textarea value={note} onChange={(event) => setNote(event.target.value)} /></label>
+          <p className="muted">Use the note above to record what would unblock it.</p>
           <button type="submit" disabled={saving}>Save blocker</button>
         </form>
       ) : null}
@@ -207,8 +194,13 @@ export function ActionCard({ item, prominent = false, onSave }: {
         </form>
       ) : null}
 
+      {item.state === 'COMPLETED' ? <div className="action-buttons"><button type="button" className="button-secondary" disabled={saving} onClick={() => void save({ state: 'REVALIDATION_REQUIRED', outcome: 'Needs review', note: 'New information requires this action to be reviewed.' })}>Needs review</button></div> : null}
+
       <details className="action-details">
         <summary>Details and methodology</summary>
+        <p><strong>Expected result:</strong> {item.expectedOutcome}</p>
+        {item.completionProof.length > 0 ? <p><strong>Completion proof:</strong> {item.completionProof.join('; ')}</p> : null}
+        {item.preconditions.length > 0 ? <p className="attention-text"><strong>Before starting:</strong> {item.preconditions.join(' ')}</p> : null}
         {item.steps.length > 0 ? <ol>{item.steps.map((step) => <li key={step}>{step}</li>)}</ol> : null}
         {item.evidenceRequirements.length > 0 ? <p><strong>Evidence expected:</strong> {item.evidenceRequirements.join(', ').replaceAll('_', ' ').toLowerCase()}</p> : null}
         {item.cautions.length > 0 ? <ul>{item.cautions.map((caution) => <li key={caution}>{caution}</li>)}</ul> : null}

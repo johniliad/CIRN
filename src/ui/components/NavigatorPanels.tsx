@@ -56,15 +56,18 @@ function currentAnswer(snapshot: CaseSnapshot, key: string): FactAnswer | '' {
   return fact.value === false ? 'false' : 'true';
 }
 
-export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [] }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void>; priorityKeys?: readonly string[] }): React.JSX.Element {
+export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [], visibleCount = 1 }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void>; priorityKeys?: readonly string[]; visibleCount?: number }): React.JSX.Element | null {
   const ordered = [...CORE_FACT_QUESTIONS].sort((left, right) => {
     const leftIndex = priorityKeys.indexOf(left.key);
     const rightIndex = priorityKeys.indexOf(right.key);
     return (leftIndex === -1 ? 999 : leftIndex) - (rightIndex === -1 ? 999 : rightIndex);
   });
-  const priorityCount = Math.max(1, Math.min(3, priorityKeys.length || 3));
-  const primary = ordered.slice(0, priorityCount);
-  const secondary = ordered.slice(priorityCount);
+  const prioritySet = new Set(priorityKeys);
+  const prioritized = ordered.filter((question) => prioritySet.has(question.key));
+  if (!prioritized.length) return null;
+  const priorityCount = Math.max(1, Math.min(3, visibleCount));
+  const primary = prioritized.slice(0, priorityCount);
+  const secondary = [...prioritized.slice(priorityCount), ...ordered.filter((question) => !prioritySet.has(question.key))];
   const renderQuestion = (question: (typeof CORE_FACT_QUESTIONS)[number]): React.JSX.Element => {
     const current = currentAnswer(snapshot, question.key);
     return (
@@ -80,9 +83,9 @@ export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [] }: { snap
     );
   };
   return (
-    <section className="navigator-panel" aria-labelledby="quick-facts-title">
-      <h2 id="quick-facts-title">Most important unknowns</h2>
-      <p>Answer only what you know. “Suspected” and “I don’t know yet” are safe answers; CIRN does not treat unknown as “no”.</p>
+    <section className="navigator-panel quick-facts-panel" aria-labelledby="quick-facts-title">
+      <h2 id="quick-facts-title">Decide now</h2>
+      <p>Answer only what you know. “Unknown” is safe and is never treated as “no”; “suspected” keeps the question open.</p>
       <div className="quick-fact-list">{primary.map(renderQuestion)}</div>
       {secondary.length ? <details className="all-questions"><summary>Show all critical questions ({secondary.length} more)</summary><div className="quick-fact-list">{secondary.map(renderQuestion)}</div></details> : null}
     </section>

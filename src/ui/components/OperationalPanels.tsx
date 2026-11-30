@@ -541,19 +541,18 @@ export function RegulatorySummaryPanel({ snapshot, evaluation }: { snapshot: Cas
 
 export function BlockerResolutionPanel({ model }: { model: NavigatorModel }): React.JSX.Element | null {
   if (!model.blockedActions.length) return null;
-  const alternatives = model.outstandingActions.filter((item) => item.state !== 'BLOCKED').slice(0, 3);
   return (
     <section className="navigator-panel blocker-panel" aria-labelledby="blocker-title" data-testid="blocker-panel">
       <h2 id="blocker-title">Resolve blockers</h2>
-      {model.blockedActions.map((item) => (
-        <article className="blocker-card" key={item.key}>
-          <h3>{item.title}</h3>
-          <p><strong>Why blocked:</strong> {item.instance?.deferredReason ?? 'No reason recorded.'}</p>
-          <p><strong>Owner role:</strong> {item.ownerRole.replaceAll('_', ' ').toLowerCase()}</p>
-          <p><strong>Next useful step:</strong> identify who can remove the blocker, what information/approval/access is required, and when it will be reviewed.</p>
-        </article>
-      ))}
-      {alternatives.length ? <div><h3>Safe parallel work while blocked</h3><ul>{alternatives.map((item) => <li key={item.key}>{item.title}</li>)}</ul></div> : null}
+      <div className="blocker-list">
+        {model.blockedActions.map((item) => (
+          <div className="blocker-row" key={item.key}>
+            <strong>{item.title}</strong>
+            <span>{item.instance?.deferredReason ?? 'No reason recorded.'}</span>
+            <small>Owner role: {item.ownerRole.replaceAll('_', ' ').toLowerCase()} · identify who can remove the blocker and when it will be reviewed.</small>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

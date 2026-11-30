@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { HashRouter, Link, Route, Routes } from 'react-router';
+import { HashRouter, Link, Navigate, Route, Routes } from 'react-router';
 import { APP_NAME, OFFLINE_STATUS_LABELS } from '@/app/constants';
 import type { OfflineManifest } from '@/offline/manifest';
 import { checkOfflineReadiness, installOfflineBundle, type OfflineReadiness } from '@/offline/readiness';
@@ -64,7 +64,7 @@ export function App(): React.JSX.Element {
               <Link to="/prepare">Prepare</Link>
               <Link to="/training">Training</Link>
               <Link to="/settings">Settings</Link>
-              <span className="cirn-status" data-testid="offline-status" title={OFFLINE_STATUS_HELP[offlineState]}>{OFFLINE_STATUS_LABELS[offlineState]}</span>
+              <Link className="cirn-status" data-testid="offline-status" title={OFFLINE_STATUS_HELP[offlineState]} to="/settings">{OFFLINE_STATUS_LABELS[offlineState]}</Link>
             </nav>
           </div>
         </header>
@@ -73,10 +73,12 @@ export function App(): React.JSX.Element {
           <Route path="/" element={<StartPage />} />
           <Route path="/start" element={<StartPage />} />
           <Route path="/prepare" element={<PreparationPage />} />
+          <Route path="/preparation" element={<Navigate to="/prepare" replace />} />
           <Route path="/training" element={<TrainingPage />} />
           <Route path="/case/:id" element={<IncidentPage />} />
           <Route path="/case/:id/legal" element={<LegalPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="*" element={<main className="cirn-main"><h1>Page not found</h1><p>The requested CIRN page does not exist in this session.</p><p><Link to="/start">Return to start</Link></p></main>} />
         </Routes>
         </Suspense>
       </div>

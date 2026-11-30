@@ -15,26 +15,31 @@ test.describe('stress-first incident navigator', () => {
 
     await expect(page.getByRole('heading', { name: 'Do this now' })).toBeVisible();
     await expect(page.locator('.command-context')).toContainText('Current response area');
-    await expect(page.getByRole('heading', { name: 'Response journey' })).toBeVisible();
-    await expect(page.getByText(/not a fixed linear sequence/)).toBeVisible();
-    await expect(page.locator('.open-items-summary')).toContainText(/outstanding/);
-    await expect(page.locator('.open-items-summary')).toContainText(/blocked/);
+    await expect(page.getByTestId('navigator-orientation')).toBeVisible();
+    await expect(page.locator('.journey-strip')).toBeVisible();
+    await expect(page.locator('.orientation-counts')).toContainText('open');
+    await expect(page.getByRole('heading', { name: 'Decide now' })).toBeVisible();
+    await expect(page.getByText('Could anyone be physically harmed')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Up next' })).toBeVisible();
     await expect(page.locator('.next-best-section')).not.toContainText('Predicate result');
     await expect(page.locator('.navigator-main [data-testid="action-card"]')).toHaveCount(1);
     await expect(page.locator('[data-testid="task-queue-row"]').first()).toBeVisible();
     await expect(page.locator('[data-testid="task-queue-row"]').first()).not.toContainText('Completion proof');
-    await expect(page.locator('.up-next')).toContainText('Next after this:');
 
     await page.keyboard.press('Tab');
     await expect(page.locator(':focus')).toBeVisible();
 
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
     const actionTitle = await card.locator('h3').innerText();
-    await card.getByRole('button', { name: 'Record result' }).click();
+    await expect(card).toContainText('Done means:');
+    await card.getByRole('button', { name: 'Start working' }).click();
+    await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
     await card.getByLabel('Short note — optional').fill('Initial preservation request sent; follow-up verification required.');
+    await card.getByText('Optional evidence, time and performer').click();
     await card.getByLabel('Evidence or reference — optional').fill('Ticket IR-1001');
     await card.getByLabel('Who performed it? — optional').fill('SOC analyst');
-    await card.getByRole('button', { name: 'Save update' }).click();
+    await card.getByRole('button', { name: 'Complete and move on' }).click();
+    await expect(page.locator('.next-best-section [data-testid="action-card"] h3')).not.toHaveText(actionTitle);
 
     await page.getByRole('button', { name: 'Timeline' }).click();
     await expect(page.getByRole('heading', { name: 'Incident timeline' })).toBeVisible();
@@ -43,19 +48,19 @@ test.describe('stress-first incident navigator', () => {
   });
 
 
-  test('uses the Navigator command panel as the only task workspace', async ({ page }) => {
+  test('uses the Navigator command panel as the only task workspace with an explicit start state', async ({ page }) => {
     await createCase(page, 'Unified task workspace incident');
 
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
     await expect(card.getByRole('button', { name: 'Start working' })).toBeVisible();
-    await expect(card.getByRole('button', { name: 'Record result' })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Complete and move on' })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Partially done — keep current' })).toBeVisible();
     await expect(page.getByRole('button', { name: /task workspace/ })).toHaveCount(0);
     await expect(page.locator('[data-testid="task-queue-row"] button')).toHaveCount(0);
 
     await card.getByRole('button', { name: 'Start working' }).click();
     await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Coming up' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Response journey' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Up next' })).toBeVisible();
     await expect(page.locator('.navigator-main [data-testid="action-card"]')).toHaveCount(1);
     await expect(page.getByRole('button', { name: /task workspace|Back to Navigator/ })).toHaveCount(0);
   });
@@ -63,7 +68,7 @@ test.describe('stress-first incident navigator', () => {
   test('records incident work already performed elsewhere, recalculates position and exposes blockers', async ({ page }) => {
     await createCase(page, 'Ransomware already underway');
 
-    await page.getByRole('button', { name: 'Actions' }).click();
+    await page.getByRole('button', { name: 'Record' }).click();
     await expect(page.getByRole('heading', { name: 'Record what has already happened' })).toBeVisible();
     await page.getByLabel('Response area').selectOption({ label: 'Contain' });
     await page.getByLabel('Action or work performed').selectOption({ label: 'Coordinate network, host, identity and cloud containment' });
@@ -75,9 +80,9 @@ test.describe('stress-first incident navigator', () => {
 
     await page.getByRole('button', { name: 'Navigator' }).click();
     await expect(page.locator('.command-context')).toContainText(/Contain/i);
-    await expect(page.getByRole('heading', { name: 'Active parallel work' })).toBeVisible();
+    await expect(page.getByTestId('context-details').getByRole('heading', { name: 'Active parallel work' })).toBeHidden();
 
-    await page.getByRole('button', { name: 'Actions' }).click();
+    await page.getByRole('button', { name: 'Record' }).click();
     await page.getByLabel('Response area').selectOption({ label: 'Eradicate' });
     await page.getByLabel('Action or work performed').selectOption({ label: 'Investigate root cause and treatment scope' });
     await page.getByLabel('What happened?').selectOption('Could not complete');
@@ -87,6 +92,7 @@ test.describe('stress-first incident navigator', () => {
     await expect(page.getByText('Saved. CIRN recalculated the current position.')).toBeVisible();
 
     await page.getByRole('button', { name: 'Navigator' }).click();
+    await page.getByTestId('journey-details').locator('summary').first().click();
     await expect(page.locator('.open-items-summary > div').nth(1)).toContainText('1');
     await expect(page.locator('.open-items-summary > div').nth(1)).toContainText('blocked');
 
@@ -101,7 +107,10 @@ test.describe('stress-first incident navigator', () => {
     await expect(report).toContainText('Investigate root cause and treatment scope');
     await expect(page.getByText(/never emails, uploads, publishes or transmits/)).toBeVisible();
 
+    await expect(page).toHaveURL(/view=report/);
     await page.reload();
+    await expect(page.getByRole('heading', { name: 'Status report' })).toBeVisible();
+    await page.getByRole('button', { name: 'Navigator' }).click();
     await expect(page.getByRole('heading', { name: 'Ransomware already underway' })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Do this now|Continue current task/ })).toBeVisible();
   });
@@ -110,6 +119,7 @@ test.describe('stress-first incident navigator', () => {
   test('supports stress-friendly operational panels, service acceptance gates and accessible form structure', async ({ page }) => {
     await createCase(page, 'Operational workflow incident');
 
+    await page.getByTestId('journey-details').locator('summary').first().click();
     await page.getByRole('button', { name: /Detect/ }).click();
     await page.locator('.operational-records > summary').first().click();
     const impactPanel = page.getByTestId('incident-impact-editor');
@@ -155,7 +165,7 @@ test.describe('stress-first incident navigator', () => {
   test('keeps methodology precise, traceable and separate from the operational workflow', async ({ page }) => {
     await createCase(page, 'Methodology review incident');
 
-    await page.getByRole('button', { name: 'Methodology' }).click();
+    await page.getByRole('button', { name: 'Reference' }).click();
     await expect(page.getByText(/designed to support incident-response activities aligned with NIST SP 800-61 Revision 3/)).toBeVisible();
     await expect(page.getByText(/not NIST-certified/)).toBeVisible();
     await expect(page.getByText(/not a claim that NIST defines those exact lifecycle stages/)).toBeVisible();
@@ -168,5 +178,31 @@ test.describe('stress-first incident navigator', () => {
     await page.getByRole('link', { name: 'Open detailed regulatory worksheet' }).click();
     await expect(page.getByRole('heading', { name: 'Regulatory applicability and clocks' })).toBeVisible();
     await expect(page.getByText('not automated legal conclusions')).toBeVisible();
+    await expect(page.getByRole('link', { name: '← Back to incident workspace' })).toBeVisible();
+  });
+
+  test('updates decision questions as uncertainty is answered', async ({ page }) => {
+    await createCase(page, 'Adaptive decision incident');
+
+    const facts = page.locator('.command-side .quick-facts-panel');
+    await expect(facts).toBeVisible();
+    await expect(facts).toContainText('Could anyone be physically harmed');
+    await facts.locator('.quick-fact').first().getByRole('button', { name: 'No', exact: true }).click();
+    await expect(facts.locator('.quick-fact-list').first()).not.toContainText('Could anyone be physically harmed');
+    await expect(page.getByTestId('navigator-orientation')).toBeVisible();
+  });
+
+  test('keeps the primary workflow usable on a narrow mobile viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await createCase(page, 'Mobile response incident');
+
+    await expect(page.getByTestId('navigator-orientation')).toBeVisible();
+    await expect(page.locator('.incident-status-grid')).toHaveCSS('grid-template-columns', /px/);
+    await expect(page.locator('.navigator-footer')).toHaveCSS('position', 'static');
+    await page.locator('.next-best-section').scrollIntoViewIfNeeded();
+    const card = page.locator('.next-best-section [data-testid="action-card"]').first();
+    await expect(card.getByRole('button', { name: 'Start working' })).toBeVisible();
+    await card.getByRole('button', { name: 'Start working' }).click();
+    await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
   });
 });

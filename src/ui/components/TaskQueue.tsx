@@ -1,9 +1,10 @@
-import type { NavigatorActionItem } from '@/navigator/model';
+import { NAVIGATOR_STAGES, type NavigatorActionItem } from '@/navigator/model';
 
 const TERMINAL_STATES = new Set(['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED']);
 
 function stageLabel(item: NavigatorActionItem): string {
-  return item.stage === 'parallel' ? 'parallel work' : `${item.stage} area`;
+  if (item.stage === 'parallel') return 'parallel work';
+  return NAVIGATOR_STAGES.find((stage) => stage.id === item.stage)?.title ?? item.stage;
 }
 
 export function TaskQueue({ items, emptyMessage = 'No tasks are currently visible in this queue.', numbered = true }: {

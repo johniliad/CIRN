@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import type { CaseSnapshot, Fact } from '@/domain/types';
 import { actionStatusLabel, actionWorkArea, buildNavigatorModel, buildTimeline, CORE_FACT_QUESTIONS, NAVIGATOR_STAGES, type FactAnswer, type NavigatorActionItem, type NavigatorStageId, type NavigatorStageStatus } from '@/navigator/model';
 import { loadBundledPack } from '@/packs';
@@ -21,7 +21,16 @@ import { makeFact } from '@/ui/facts';
 import { guidanceForAction } from '@/navigator/guidance';
 
 const pack = loadBundledPack();
-type CaseView = 'navigator' | 'timeline' | 'actions' | 'report' | 'methodology';
+const CASE_VIEWS = ['navigator', 'timeline', 'actions', 'report', 'methodology'] as const;
+const CASE_VIEW_ORDER = ['navigator', 'actions', 'timeline', 'report', 'methodology'] as const;
+const CASE_VIEW_LABELS: Record<CaseView, string> = {
+  navigator: 'Navigator',
+  actions: 'Record',
+  timeline: 'Timeline',
+  report: 'Status Report',
+  methodology: 'Reference'
+};
+type CaseView = typeof CASE_VIEWS[number];
 
 function localTimeInput(): string {
   const now = new Date();
@@ -184,13 +193,52 @@ function OperationalRecords({ stage, snapshot, evaluation, onSaved }: { stage: N
   );
 }
 
+function NavigatorOrientation({ model, decisionCount }: { readonly model: NonNullable<ReturnType<typeof buildNavigatorModel>>; readonly decisionCount: number }): React.JSX.Element {
+  const currentIndex = NAVIGATOR_STAGES.findIndex((stage) => stage.id === model.currentStage.id);
+  return (
+    <section className="navigator-orientation" aria-labelledby="orientation-title" data-testid="navigator-orientation">
+      <div className="orientation-summary">
+        <p className="orientation-kicker" id="orientation-title">Current position</p>
+        <strong>{currentIndex + 1} of {NAVIGATOR_STAGES.length} · {model.currentStage.title}</strong>
+        <span>{model.currentStageStatus.replaceAll('_', ' ').toLowerCase()}</span>
+      </div>
+      <dl className="orientation-counts" aria-label="Open work summary">
+        <div><dt>open</dt><dd>{model.openCount}</dd></div>
+        <div><dt>blocked</dt><dd>{model.blockedCount}</dd></div>
+        <div><dt>decisions</dt><dd>{decisionCount}</dd></div>
+      </dl>
+      <ol className="journey-strip" aria-label="Response journey summary">
+        {model.stages.map((stage, index) => (
+          <li key={stage.definition.id} className={`journey-strip-step ${stage.definition.id === model.currentStage.id ? 'current' : ''} ${stage.status === 'COMPLETE' ? 'complete' : ''}`} aria-current={stage.definition.id === model.currentStage.id ? 'step' : undefined}>
+            <span className="journey-strip-index">{stage.status === 'COMPLETE' ? '✓' : index + 1}</span>
+            <span>{stage.definition.shortTitle}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function NeedsAttentionPanel({ model }: { readonly model: NonNullable<ReturnType<typeof buildNavigatorModel>> }): React.JSX.Element | null {
+  const items = model.parallelWork.filter((item) => item.attention).slice(0, 3);
+  if (!items.length) return null;
+  return (
+    <section className="attention-queue" aria-labelledby="attention-queue-title" data-testid="attention-queue">
+      <h2 id="attention-queue-title">Needs attention</h2>
+      <ul>
+        {items.map((item) => <li key={item.id}><strong>{item.title}</strong><span>{item.status}</span><p>{item.detail}</p></li>)}
+      </ul>
+    </section>
+  );
+}
+
 function priorityQuestionKeys(evaluation: EvaluationResult | null, snapshot: CaseSnapshot): readonly string[] {
   const coreKeys = new Set<string>(CORE_FACT_QUESTIONS.map((question) => question.key));
-  const activeKeys = new Set(snapshot.facts.filter((fact) => fact.status !== 'SUPERSEDED').map((fact) => fact.key));
+  const answeredKeys = new Set(snapshot.facts.filter((fact) => fact.status !== 'SUPERSEDED').map((fact) => fact.key));
   const fromEngine = (evaluation?.questions ?? []).flatMap((question) => question.factPaths)
     .map((path) => path.replace(/^facts\./, ''))
     .filter((key) => coreKeys.has(key));
-  const unansweredCore = CORE_FACT_QUESTIONS.map((question) => question.key).filter((key) => !activeKeys.has(key));
+  const unansweredCore = CORE_FACT_QUESTIONS.map((question) => question.key).filter((key) => !answeredKeys.has(key));
   return [...new Set([...fromEngine, ...unansweredCore])].slice(0, 3);
 }
 
@@ -202,16 +250,60 @@ function markdownToPlain(markdown: string): string {
     .replace(/^- /gm, '• ');
 }
 
+function inlineMarkdown(text: string): string {
+  return text.replace(/\*\*([^*]+)\*\*/g, '$1');
+}
+
+function ReportPreview({ markdown }: { readonly markdown: string }): React.JSX.Element {
+  const blocks: React.JSX.Element[] = [];
+  let listItems: string[] = [];
+  const flushList = (): void => {
+    if (!listItems.length) return;
+    const items = listItems;
+    blocks.push(<ul key={`list-${blocks.length}`}>{items.map((item, index) => <li key={`${index}-${item.slice(0, 24)}`}>{inlineMarkdown(item)}</li>)}</ul>);
+    listItems = [];
+  };
+  markdown.split('\n').forEach((line) => {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      flushList();
+      return;
+    }
+    if (trimmed.startsWith('- ')) {
+      listItems.push(trimmed.slice(2));
+      return;
+    }
+    flushList();
+    if (trimmed.startsWith('> ')) blocks.push(<p className="report-warning" key={`quote-${blocks.length}`}>{inlineMarkdown(trimmed.slice(2))}</p>);
+    else if (trimmed.startsWith('# ')) blocks.push(<h3 key={`h1-${blocks.length}`}>{inlineMarkdown(trimmed.slice(2))}</h3>);
+    else if (trimmed.startsWith('## ')) blocks.push(<h4 key={`h2-${blocks.length}`}>{inlineMarkdown(trimmed.slice(3))}</h4>);
+    else if (trimmed.startsWith('### ')) blocks.push(<h5 key={`h3-${blocks.length}`}>{inlineMarkdown(trimmed.slice(4))}</h5>);
+    else blocks.push(<p key={`p-${blocks.length}`}>{inlineMarkdown(trimmed)}</p>);
+  });
+  flushList();
+  return <div className="report-preview" data-testid="markdown-report">{blocks}</div>;
+}
+
 export function IncidentPage(): React.JSX.Element {
   const { id = '' } = useParams();
   const [snapshot, setSnapshot] = useState<CaseSnapshot | null>(null);
   const [evaluation, setEvaluation] = useState<EvaluationResult | null>(null);
   const [events, setEvents] = useState<Awaited<ReturnType<typeof loadLocalJournalEvents>>>([]);
   const [message, setMessage] = useState('');
-  const [activeView, setActiveView] = useState<CaseView>('navigator');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const viewParam = searchParams.get('view');
+  const activeView: CaseView = CASE_VIEWS.includes(viewParam as CaseView) ? viewParam as CaseView : 'navigator';
   const [selectedStage, setSelectedStage] = useState<NavigatorStageId>('recognize');
   const [report, setReport] = useState('');
   const [reportGeneratedAt, setReportGeneratedAt] = useState<string | null>(null);
+  const [reportMode, setReportMode] = useState<'preview' | 'edit'>('preview');
+
+  function setActiveView(view: CaseView): void {
+    const next = new URLSearchParams(searchParams);
+    if (view === 'navigator') next.delete('view');
+    else next.set('view', view);
+    setSearchParams(next);
+  }
 
   async function refresh(caseId: string): Promise<void> {
     const service = makeCaseService(pack);
@@ -288,6 +380,7 @@ export function IncidentPage(): React.JSX.Element {
     if (!snapshot || !model) return;
     setReport(renderMarkdownReport(snapshot, evaluation, model, pack.actions, timeline));
     setReportGeneratedAt(new Date().toISOString());
+    setReportMode('preview');
     setActiveView('report');
   }
 
@@ -307,7 +400,6 @@ export function IncidentPage(): React.JSX.Element {
   const selectedFinished = selectedActions.filter((item) => !selectedOpen.includes(item));
   const primaryAction = model.currentAction ?? model.nextBestAction;
   const upcomingActions = model.outstandingActions.filter((item) => item.key !== primaryAction?.key);
-  const nextAfterPrimary = upcomingActions[0] ?? null;
   const prioritizedFacts = priorityQuestionKeys(evaluation, snapshot);
   const meaningfulWork = snapshot.actionInstances.length + snapshot.facts.length + snapshot.decisions.length;
 
@@ -328,51 +420,57 @@ export function IncidentPage(): React.JSX.Element {
         </dl>
       </header>
 
-      <p className="session-strip"><strong>Session-only:</strong> incident data exists only in this browser tab session. {meaningfulWork > 1 && !reportGeneratedAt ? 'You have recorded incident work but have not generated a fresh report in this session.' : 'Generate and copy or print a status report before ending the session if retention is required.'} <button type="button" className="button-muted" onClick={generateReport}>Prepare report now</button></p>
+      <NavigatorOrientation model={model} decisionCount={prioritizedFacts.length} />
+
+      <p className="session-strip"><strong>Session-only:</strong> copy or print a report before closing this tab. {meaningfulWork > 1 && !reportGeneratedAt ? 'Recorded work does not have a fresh report yet.' : 'CIRN cannot recover the session later.'} <button type="button" className="button-muted" onClick={generateReport}>Prepare report</button></p>
 
       <nav className="case-nav" aria-label="Incident workspace">
-        {(['navigator', 'timeline', 'actions', 'report', 'methodology'] as const).map((view) => <button type="button" key={view} className={activeView === view ? 'current' : ''} onClick={() => setActiveView(view)}>{view === 'report' ? 'Status Report' : view[0]!.toUpperCase() + view.slice(1)}</button>)}
+        {CASE_VIEW_ORDER.map((view) => <button type="button" key={view} className={activeView === view ? 'current' : ''} onClick={() => setActiveView(view)}>{CASE_VIEW_LABELS[view]}</button>)}
       </nav>
 
       {activeView === 'navigator' ? (
         <>
-          <section className="next-best-section command-panel" aria-labelledby="next-best-title">
-            <div className="next-best-heading command-heading">
-              <div>
-                <p className="command-kicker">{model.currentAction ? 'Now' : 'Next'}</p>
-                <h2 id="next-best-title">{model.currentAction ? 'Continue current task' : 'Do this now'}</h2>
-                <p className="command-context">Current response area: {model.currentStage.title} · stage status {model.currentStageStatus.replaceAll('_', ' ').toLowerCase()}</p>
-              </div>
-              <button type="button" className="button-muted" onClick={() => setActiveView('actions')}>Record work already done</button>
+          <div className="command-layout">
+            <div className="command-main">
+              <section className="next-best-section command-panel" aria-labelledby="next-best-title">
+                <div className="next-best-heading command-heading">
+                  <div>
+                    <p className="command-kicker">Now</p>
+                    <h2 id="next-best-title">{model.currentAction ? 'Continue current task' : 'Do this now'}</h2>
+                    <p className="command-context">Current response area: {model.currentStage.title}</p>
+                  </div>
+                </div>
+                {primaryAction ? <ActionCard item={primaryAction} prominent onSave={saveAction} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
+              </section>
+              <BlockerResolutionPanel model={model} />
             </div>
-            {primaryAction ? <ActionCard item={primaryAction} prominent onSave={saveAction} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
-            {nextAfterPrimary ? <p className="up-next">Next after this: {nextAfterPrimary.title}</p> : null}
-          </section>
 
-          <BlockerResolutionPanel model={model} />
-          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} />
+            <aside className="command-side" aria-label="Decisions and upcoming response work">
+              <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} visibleCount={2} />
+              <section className="upcoming-panel" aria-labelledby="upcoming-title">
+                <div className="section-heading-row">
+                  <div>
+                    <h2 id="upcoming-title">Up next</h2>
+                    <p>The next few tasks after the current one.</p>
+                  </div>
+                </div>
+                <TaskQueue items={upcomingActions.slice(0, 3)} emptyMessage="No further deterministic work is currently queued." />
+                {upcomingActions.length > 3 ? (
+                  <details className="more-upcoming">
+                    <summary>Show remaining queued work ({upcomingActions.length - 3})</summary>
+                    <TaskQueue items={upcomingActions.slice(3)} numbered={false} />
+                  </details>
+                ) : null}
+              </section>
+              <NeedsAttentionPanel model={model} />
+            </aside>
+          </div>
 
-          <section className="upcoming-panel" aria-labelledby="upcoming-title">
-            <div className="section-heading-row">
-              <div>
-                <h2 id="upcoming-title">Coming up</h2>
-                <p>Only the queue is shown here. Execute the current task above; use Actions to record work performed out of order.</p>
-              </div>
-            </div>
-            <TaskQueue items={upcomingActions.slice(0, 5)} emptyMessage="No further deterministic work is currently queued." />
-            {upcomingActions.length > 5 ? (
-              <details className="more-upcoming">
-                <summary>Show remaining queued work ({upcomingActions.length - 5})</summary>
-                <TaskQueue items={upcomingActions.slice(5)} numbered={false} />
-              </details>
-            ) : null}
-          </section>
-
-          <OpenItemsSummary model={model} />
-          <ResponseJourney model={model} selectedStage={selectedStage} onSelect={setSelectedStage} />
-          <IncidentSnapshotPanel model={model} />
-          <TrainingExercisePanel snapshot={snapshot} onSaved={saved} />
-          <ParallelWorkPanel model={model} />
+          <details className="secondary-navigation" data-testid="journey-details">
+            <summary>Response journey, stage detail and specialist tools</summary>
+            <p className="muted">Open this only when you need the DAIR journey, stage controls or specialist records. It is not required to complete the current task.</p>
+            <OpenItemsSummary model={model} />
+            <ResponseJourney model={model} selectedStage={selectedStage} onSelect={setSelectedStage} />
 
           <section className="stage-inspector" aria-labelledby="stage-inspector-title">
             <div className="stage-inspector-heading">
@@ -396,6 +494,15 @@ export function IncidentPage(): React.JSX.Element {
               <OperationalRecords stage={selected.definition.id} snapshot={snapshot} evaluation={evaluation} onSaved={saved} />
             </details>
           </section>
+          </details>
+
+          <details className="secondary-navigation" data-testid="context-details">
+            <summary>Incident context, parallel work and exercise controls</summary>
+            <p className="muted">Background information stays available without competing with the current task.</p>
+            <IncidentSnapshotPanel model={model} />
+            <TrainingExercisePanel snapshot={snapshot} onSaved={saved} />
+            <ParallelWorkPanel model={model} />
+          </details>
         </>
       ) : null}
 
@@ -408,12 +515,12 @@ export function IncidentPage(): React.JSX.Element {
 
       {activeView === 'actions' ? (
         <section className="navigator-panel" aria-labelledby="actions-title">
-          <h2 id="actions-title">Actions and rapid recording</h2>
-          <p>Record work performed before opening CIRN, update active work, or mark uncertainty. Completed work immediately recalculates the Navigator.</p>
+          <h2 id="actions-title">Record and correct work</h2>
+          <p>Record work performed before opening CIRN, update active work, or correct earlier information. Completed work immediately recalculates the Navigator.</p>
           <BulkWorkRecorder snapshot={snapshot} definitions={pack.actions} onSaved={saved} />
           <RapidActionRecorder snapshot={snapshot} onSave={saveAction} />
           <CorrectionPanel snapshot={snapshot} onSaved={saved} />
-          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} />
+          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} visibleCount={3} />
           <h3>Outstanding work queue</h3>
           <p className="muted">Compact rows intentionally omit instructions and forms. Execute the current task in Navigator, or use rapid recording above for work already performed.</p>
           <TaskQueue items={model.outstandingActions.slice(0, 8)} emptyMessage="No outstanding deterministic actions are currently visible." />
@@ -439,9 +546,22 @@ export function IncidentPage(): React.JSX.Element {
           </div>
           {report ? (
             <>
-              {reportGeneratedAt ? <p className="muted">Generated at {new Date(reportGeneratedAt).toLocaleString()}. Review and edit before copying if needed.</p> : null}
-              <label className="report-editor">Editable report text<textarea value={report} onChange={(event) => setReport(event.target.value)} rows={18} /></label>
-              <pre data-testid="markdown-report">{report}</pre>
+              {reportGeneratedAt ? <p className="muted">Generated at {new Date(reportGeneratedAt).toLocaleString()}. Review before copying; use edit mode only when the wording itself needs correction.</p> : null}
+              <div className="report-mode" role="group" aria-label="Report display mode">
+                <button type="button" className={reportMode === 'preview' ? 'button-secondary report-mode-current' : 'button-secondary'} onClick={() => setReportMode('preview')}>Preview</button>
+                <button type="button" className={reportMode === 'edit' ? 'button-secondary report-mode-current' : 'button-secondary'} onClick={() => setReportMode('edit')}>Edit text</button>
+              </div>
+              {reportMode === 'edit' ? (
+                <label className="report-editor">Editable report text<textarea value={report} onChange={(event) => setReport(event.target.value)} rows={18} /></label>
+              ) : <ReportPreview markdown={report} />}
+              <section className="session-handoff-checklist" aria-labelledby="session-handoff-title">
+                <h3 id="session-handoff-title">Before closing this tab</h3>
+                <ul>
+                  <li>Copy or print this report into the organization’s authorized records system.</li>
+                  <li>Confirm evidence references, decisions and open questions are preserved externally.</li>
+                  <li>Confirm the receiving person or system for any remaining incident work.</li>
+                </ul>
+              </section>
             </>
           ) : <p className="muted-panel">No report generated yet. Generate one whenever you need a current status summary.</p>}
         </section>

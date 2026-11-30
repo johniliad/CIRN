@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { loadBundledPack } from '@/packs';
 import { makeCaseService } from '@/services/caseService';
 import { SystemClock } from '@/time/clock';
@@ -134,6 +134,7 @@ export function LegalPage(): React.JSX.Element {
 
   if (!snapshot) return <main className="cirn-main"><h1>Loading legal assessment</h1><p role="status">{message}</p></main>;
   return <main className="cirn-main">
+    <p><Link to={`/case/${id}`}>← Back to incident workspace</Link></p>
     <p className="cirn-eyebrow">Explicit legal assessment</p><h1>Regulatory applicability and clocks</h1>
     <p>Profiles are assessment inputs, not automated legal conclusions. Anchors, original input, timezone, uncertainty, sent versions and receipts must be verified.</p>
     <section className="card attention-panel" aria-labelledby="legal-quick-title">

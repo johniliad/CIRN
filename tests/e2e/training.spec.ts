@@ -9,6 +9,7 @@ test.describe('isolated synthetic training mode', () => {
     await expect(page).toHaveURL(/#\/case\//);
     await expect(page.getByRole('heading', { name: 'Synthetic ransomware exercise' })).toBeVisible();
 
+    await page.getByTestId('context-details').locator('summary').first().click();
     const panel = page.locator('.training-exercise');
     await expect(panel.getByRole('heading', { name: 'Timed exercise injects' })).toBeVisible();
     await expect(panel.getByText('T+10m — Possible backup administrator compromise')).toBeVisible();
