@@ -12,7 +12,8 @@ export function actionResultText(input: ActionUpdateInput): string {
     input.note ? `Note: ${input.note}` : '',
     input.evidenceReference ? `Reference: ${input.evidenceReference}` : '',
     input.performedBy ? `Performed by: ${input.performedBy}` : '',
-    input.followUpRequired ? 'Follow-up required: yes' : ''
+    input.followUpRequired ? 'Follow-up required: yes' : '',
+    input.explicitUncertainties?.length ? `Explicit uncertainty at completion: ${input.explicitUncertainties.join('; ')}.` : ''
   ].filter(Boolean).join('\n');
 }
 

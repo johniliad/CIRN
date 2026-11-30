@@ -1,6 +1,8 @@
+import { OFFLINE_STATUS_HELP, OFFLINE_STATUS_LABELS } from '@/app/constants';
+import type { OfflineReadiness } from '@/offline/readiness';
 import manifest from '@/packs/manifest.json';
 
-export function SettingsPage(): React.JSX.Element {
+export function SettingsPage({ offlineState }: { readonly offlineState: OfflineReadiness }): React.JSX.Element {
   return (
     <main className="cirn-main">
       <p className="cirn-eyebrow">Session data and trust</p>
@@ -15,9 +17,15 @@ export function SettingsPage(): React.JSX.Element {
         <p>{manifest.id} version {manifest.version}, effective {manifest.effectiveAt}</p>
         <p>Digest: <code>{manifest.digest}</code></p>
       </section>
-      <section className="card">
-        <h2>Offline rehearsal</h2>
-        <p>Verify offline setup, reload without network access and rehearse session-end data handling before a live incident.</p>
+      <section className="card" aria-labelledby="offline-readiness-title">
+        <h2 id="offline-readiness-title">Offline readiness</h2>
+        <p><strong>{OFFLINE_STATUS_LABELS[offlineState]}.</strong> {OFFLINE_STATUS_HELP[offlineState]}</p>
+        {offlineState === 'READY' ? (
+          <p>Before relying on this device during a live incident, reload CIRN once while disconnected or with the network blocked. Confirm that the incident workspace and status report still open.</p>
+        ) : (
+          <p>Keep this tab open while CIRN downloads and verifies the controlled offline assets. If setup does not complete, check that the hosting environment serves the static files without modifying them and that browser cache storage is available.</p>
+        )}
+        <p>Offline readiness does not preserve incident case data after the tab session ends. Copy or print the status report before closing the incident.</p>
       </section>
     </main>
   );

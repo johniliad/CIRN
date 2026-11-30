@@ -1,6 +1,6 @@
 import type { CaseSnapshot } from '@/domain/types';
 import type { ActionDefinition } from '@/domain/actionTypes';
-import { buildNavigatorModel, factPresentation, type NavigatorModel, type TimelineEntry } from '@/navigator/model';
+import { buildNavigatorModel, factPresentation, incidentLifecycleLabel, type NavigatorModel, type TimelineEntry } from '@/navigator/model';
 import type { EvaluationResult } from '@/rules/engine';
 import { watermarkTrainingReport } from '@/training/exercise';
 
@@ -14,7 +14,9 @@ function humanFactKey(key: string): string {
 }
 
 function actionLine(item: NavigatorModel['actions'][number]): string {
-  return `${item.title} — ${item.statusLabel}${item.instance?.completionResult ? `; ${item.instance.completionResult.split('\n')[0]}` : ''}`;
+  const result = item.instance?.completionResult ?? '';
+  const uncertainty = result.split('\n').map((line) => line.replace(/^Note: /, '')).find((line) => line.startsWith('Explicit uncertainty at completion:'));
+  return `${item.title} — ${item.statusLabel}${result ? `; ${result.split('\n')[0]}` : ''}${uncertainty ? `; ${uncertainty}` : ''}`;
 }
 
 export function renderMarkdownReport(
@@ -43,7 +45,7 @@ Session-only source: this report was generated from data present in the current 
 ## Incident overview
 
 - Incident: ${incident.title}
-- Status: ${model.incidentStatus.toLowerCase()}
+- Activation state: ${incidentLifecycleLabel(model.incidentStatus)}
 - Working type(s): ${incident.workingTypes.join(', ').replaceAll('_', ' ').toLowerCase()}
 - Severity: ${String(model.severity).toLowerCase()} (${model.severityConfidence.toLowerCase()} confidence)
 - Current response position: ${model.currentStage.title}

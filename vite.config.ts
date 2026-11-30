@@ -1,6 +1,6 @@
 import { fileURLToPath, URL } from 'node:url';
 import process from 'node:process';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 

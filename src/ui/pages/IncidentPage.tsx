@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import type { CaseSnapshot, Fact } from '@/domain/types';
-import { actionStatusLabel, actionWorkArea, buildNavigatorModel, buildTimeline, CORE_FACT_QUESTIONS, NAVIGATOR_STAGES, type FactAnswer, type NavigatorActionItem, type NavigatorStageId, type NavigatorStageStatus } from '@/navigator/model';
+import { actionFactInputKeys, actionStatusLabel, actionWorkArea, buildNavigatorModel, buildTimeline, CORE_FACT_QUESTIONS, factLabel, incidentLifecycleLabel, latestFact, NAVIGATOR_STAGES, type FactAnswer, type NavigatorActionItem, type NavigatorModel, type NavigatorStageId, type NavigatorStageStatus } from '@/navigator/model';
 import { loadBundledPack } from '@/packs';
 import { renderMarkdownReport } from '@/reports/render';
-import type { EvaluationResult } from '@/rules/engine';
+import { evaluate as evaluateCase, type EvaluationResult } from '@/rules/engine';
 import { makeCaseService } from '@/services/caseService';
 import { recordActionUpdate } from '@/services/actionUpdates';
 import { loadLocalJournalEvents } from '@/storage/cases';
@@ -13,7 +13,7 @@ import { exerciseClock } from '@/training/session';
 import { ActionCard, completionState, type ActionUpdateInput } from '@/ui/components/ActionCard';
 import { BulkWorkRecorder } from '@/ui/components/BulkWorkRecorder';
 import { TaskQueue } from '@/ui/components/TaskQueue';
-import { IncidentSnapshotPanel, MethodologyPanel, OpenItemsSummary, ParallelWorkPanel, QuickFactPanel, ResponseJourney, StageStatusControl, TimelineList, factAnswerLabel } from '@/ui/components/NavigatorPanels';
+import { EmbeddedFactAssessment, IncidentSnapshotPanel, MethodologyPanel, OpenItemsSummary, ParallelWorkPanel, QuickFactPanel, ResponseJourney, StageStatusControl, TimelineList, factAnswerLabel } from '@/ui/components/NavigatorPanels';
 import { BlockerResolutionPanel, ClosureLearningPanel, CommunicationsPanel, CorrectionPanel, EvidencePanel, IncidentImpactEditor, RegulatorySummaryPanel, ServiceRecoveryPanel, TeamHandoverPanel, TimelineNotePanel, TrainingExercisePanel } from '@/ui/components/OperationalPanels';
 import { DecisionRecorder } from '@/ui/components/WorkflowForms';
 import { appendEntity } from '@/ui/journal';
@@ -232,14 +232,85 @@ function NeedsAttentionPanel({ model }: { readonly model: NonNullable<ReturnType
   );
 }
 
-function priorityQuestionKeys(evaluation: EvaluationResult | null, snapshot: CaseSnapshot): readonly string[] {
+function declarationDivergence(snapshot: CaseSnapshot, model: NavigatorModel): boolean {
+  return snapshot.incident.status === 'TRIAGE' && ['contain', 'eradicate', 'recover'].includes(model.currentStage.id);
+}
+
+function priorityQuestionKeys(evaluation: EvaluationResult | null, snapshot: CaseSnapshot, model: NavigatorModel): readonly string[] {
   const coreKeys = new Set<string>(CORE_FACT_QUESTIONS.map((question) => question.key));
   const answeredKeys = new Set(snapshot.facts.filter((fact) => fact.status !== 'SUPERSEDED').map((fact) => fact.key));
-  const fromEngine = (evaluation?.questions ?? []).flatMap((question) => question.factPaths)
-    .map((path) => path.replace(/^facts\./, ''))
-    .filter((key) => coreKeys.has(key));
-  const unansweredCore = CORE_FACT_QUESTIONS.map((question) => question.key).filter((key) => !answeredKeys.has(key));
-  return [...new Set([...fromEngine, ...unansweredCore])].slice(0, 3);
+  const candidates = CORE_FACT_QUESTIONS.map((question) => question.key).filter((key) => !answeredKeys.has(key));
+  const candidateSet = new Set<string>(candidates);
+  const terminal = new Set(['COMPLETED', 'WAIVED', 'NOT_APPLICABLE', 'CANCELLED']);
+  const isOpen = (actionId: string): boolean => model.actions.some((item) => item.actionDefinitionId === actionId && !terminal.has(item.state));
+  const scores = new Map<string, number>();
+  const add = (key: string, score: number): void => {
+    if (coreKeys.has(key) && candidateSet.has(key)) scores.set(key, (scores.get(key) ?? 0) + score);
+  };
+
+  for (const question of evaluation?.questions ?? []) {
+    for (const path of question.factPaths) add(path.replace(/^facts\./, ''), 100);
+  }
+  for (const key of evaluation?.severity.unknownInputs ?? []) add(key, 24);
+
+  add('safetyConsequenceCredible', 28);
+  add('criticalServiceAffected', 22);
+  add('controlPlaneCompromised', 18);
+  add('relevantLogsNearExpiry', 16);
+  add('possibleSignificantIncident', 14);
+  if (isOpen('D02')) add('safetyConsequenceCredible', 40);
+  if (isOpen('D09')) add('relevantLogsNearExpiry', 36);
+  if (isOpen('D12')) add('criticalServiceAffected', 28);
+  if (isOpen('D08')) add('possibleSignificantIncident', 24);
+  if (isOpen('D03')) add('leadAssigned', 10);
+  if (model.currentStage.id === 'recover') add('recoveryRequested', 50);
+  if (model.currentStage.id === 'learn') add('closureRequested', 50);
+  const primaryAction = model.currentAction ?? model.nextBestAction;
+  for (const key of actionFactInputKeys(primaryAction?.actionDefinitionId)) add(key, 80);
+
+  const order = new Map(CORE_FACT_QUESTIONS.map((question, index) => [question.key, index]));
+  return candidates
+    .filter((key) => (scores.get(key) ?? 0) > 0)
+    .toSorted((left, right) => (scores.get(right) ?? 0) - (scores.get(left) ?? 0) || (order.get(left) ?? 99) - (order.get(right) ?? 99));
+}
+
+function recommendationSignature(evaluation: EvaluationResult | null): string {
+  return (evaluation?.recommendations ?? []).slice(0, 5).map((recommendation) => recommendation.occurrenceKey).join('|');
+}
+
+function describeAnswerConsequence(beforeEvaluation: EvaluationResult | null, afterEvaluation: EvaluationResult, beforePrimaryKey: string | null, afterPrimaryKey: string | null, factKey?: string, answer?: FactAnswer): string {
+  const consequences: string[] = [];
+  const beforeClocks = new Map((beforeEvaluation?.clocks ?? []).map((clock) => [clock.clockId, clock]));
+  const legalChanged = afterEvaluation.clocks.length !== (beforeEvaluation?.clocks.length ?? 0) || afterEvaluation.clocks.some((clock) => {
+    const before = beforeClocks.get(clock.clockId);
+    return !before || before.currentState !== clock.currentState || before.reviewRequired !== clock.reviewRequired;
+  });
+  if (legalChanged || (factKey === 'personalDataExposureCredible' && answer !== 'false')) consequences.push('legal/regulatory review indicated');
+
+  const beforeSeverity = beforeEvaluation?.severity.severity;
+  if (beforeSeverity && beforeSeverity !== afterEvaluation.severity.severity) {
+    consequences.push(`severity affected: ${beforeSeverity.toLowerCase()} → ${afterEvaluation.severity.severity.toLowerCase()}`);
+  }
+
+  const beforeRecommendations = new Set((beforeEvaluation?.recommendations ?? []).map((recommendation) => recommendation.occurrenceKey));
+  const unlocked = afterEvaluation.recommendations.filter((recommendation) => !beforeRecommendations.has(recommendation.occurrenceKey));
+  if (unlocked.length > 0) consequences.push(`${unlocked.length} new work item${unlocked.length === 1 ? '' : 's'} unlocked`);
+
+  if (beforePrimaryKey !== afterPrimaryKey || recommendationSignature(beforeEvaluation) !== recommendationSignature(afterEvaluation)) {
+    consequences.push('existing work reprioritized');
+  }
+
+  return consequences.length ? `Assessment recorded: ${consequences.join('; ')}.` : 'Assessment recorded: no immediate plan change.';
+}
+
+function withCompletionUncertainty(snapshot: CaseSnapshot, item: NavigatorActionItem, input: ActionUpdateInput): ActionUpdateInput {
+  if (input.state !== 'COMPLETED') return input;
+  const explicitUnknowns = actionFactInputKeys(item.actionDefinitionId)
+    .map((key) => ({ key, fact: latestFact(snapshot, key) }))
+    .filter(({ fact }) => fact && (fact.status === 'UNKNOWN' || fact.value === null))
+    .map(({ key }) => factLabel(key).toLowerCase());
+  if (!explicitUnknowns.length || input.explicitUncertainties?.length) return input;
+  return { ...input, explicitUncertainties: explicitUnknowns };
 }
 
 function markdownToPlain(markdown: string): string {
@@ -297,6 +368,7 @@ export function IncidentPage(): React.JSX.Element {
   const [report, setReport] = useState('');
   const [reportGeneratedAt, setReportGeneratedAt] = useState<string | null>(null);
   const [reportMode, setReportMode] = useState<'preview' | 'edit'>('preview');
+  const [answerFeedback, setAnswerFeedback] = useState('');
 
   function setActiveView(view: CaseView): void {
     const next = new URLSearchParams(searchParams);
@@ -337,7 +409,7 @@ export function IncidentPage(): React.JSX.Element {
 
   async function saveAction(item: NavigatorActionItem, input: ActionUpdateInput): Promise<void> {
     if (!snapshot) throw new Error('Incident is not loaded.');
-    const next = await recordActionUpdate(snapshot, item, input, pack.actions);
+    const next = await recordActionUpdate(snapshot, item, withCompletionUncertainty(snapshot, item, input), pack.actions);
     saved(next);
   }
 
@@ -354,7 +426,13 @@ export function IncidentPage(): React.JSX.Element {
       observation: `${question?.label ?? key}: ${factAnswerLabel(answer)}.`,
       now
     });
+    const beforePrimaryKey = model ? (model.currentAction ?? model.nextBestAction)?.key ?? null : null;
     const next = await appendEntity(snapshot, { eventType: 'FACT_RECORDED', key: 'fact', entity: fact });
+    const clock = next.incident.caseMode === 'TRAINING' ? exerciseClock : new SystemClock();
+    const nextEvaluation = evaluateCase(next, pack, undefined, clock);
+    const nextModel = buildNavigatorModel(next, nextEvaluation, pack.actions);
+    const afterPrimaryKey = (nextModel.currentAction ?? nextModel.nextBestAction)?.key ?? null;
+    setAnswerFeedback(describeAnswerConsequence(evaluation, nextEvaluation, beforePrimaryKey, afterPrimaryKey, key, answer));
     saved(next);
   }
 
@@ -395,13 +473,18 @@ export function IncidentPage(): React.JSX.Element {
   }
 
   const selected = model.stages.find((stage) => stage.definition.id === selectedStage) ?? model.stages[0]!;
+  const currentStageIndex = NAVIGATOR_STAGES.findIndex((stage) => stage.id === model.currentStage.id);
   const selectedActions = model.actions.filter((item) => item.stage === selected.definition.id);
   const selectedOpen = selectedActions.filter((item) => !['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED', 'DEFERRED'].includes(item.state));
   const selectedFinished = selectedActions.filter((item) => !selectedOpen.includes(item));
   const primaryAction = model.currentAction ?? model.nextBestAction;
   const upcomingActions = model.outstandingActions.filter((item) => item.key !== primaryAction?.key);
-  const prioritizedFacts = priorityQuestionKeys(evaluation, snapshot);
+  const prioritizedFacts = priorityQuestionKeys(evaluation, snapshot, model);
+  const embeddedFactKeys = primaryAction ? actionFactInputKeys(primaryAction.actionDefinitionId).filter((key) => prioritizedFacts.includes(key)) : [];
+  const sidebarFactKeys = prioritizedFacts.filter((key) => !embeddedFactKeys.includes(key));
   const meaningfulWork = snapshot.actionInstances.length + snapshot.facts.length + snapshot.decisions.length;
+  const reportStale = reportGeneratedAt !== null && Date.parse(snapshot.incident.updatedAt) > Date.parse(reportGeneratedAt);
+  const showDeclarationWarning = declarationDivergence(snapshot, model);
 
   return (
     <main className="cirn-main navigator-main" aria-labelledby="case-title">
@@ -413,16 +496,30 @@ export function IncidentPage(): React.JSX.Element {
           <p className="incident-observation">{snapshot.incident.shortObservation}</p>
         </div>
         <dl className="incident-status-grid" aria-label="Incident status">
-          <div><dt>Status</dt><dd>{model.incidentStatus.toLowerCase()}</dd></div>
+          <div aria-describedby="activation-state-note"><dt>Activation state</dt><dd>{incidentLifecycleLabel(snapshot.incident.status)}</dd></div>
           <div><dt>Severity</dt><dd>{model.severity.toString().toLowerCase()}</dd></div>
           <div><dt>Confidence</dt><dd>{model.severityConfidence.toLowerCase()}</dd></div>
           <div><dt>Updated</dt><dd>{new Date(snapshot.incident.updatedAt).toLocaleTimeString()}</dd></div>
         </dl>
+        <p className="activation-state-caption" id="activation-state-note">Activation state is the formal incident lifecycle; it may differ from the current response area.</p>
       </header>
+
+      {showDeclarationWarning ? (
+        <section className="activation-warning" aria-labelledby="activation-warning-title" data-testid="activation-warning">
+          <div>
+            <strong id="activation-warning-title">{model.currentStage.title} work is underway, but the incident is not formally declared active.</strong>
+            <p>Operational work can legitimately begin before formal activation. Record the incident declaration if coordinated response is underway, or correct the operational record if this work was recorded prematurely.</p>
+          </div>
+          <details className="activation-declaration">
+            <summary>Record incident declaration</summary>
+            <DecisionRecorder snapshot={snapshot} kind="DECLARATION" title="Declare the incident" help="A declaration starts coordinated response and activates the incident when the required triage conditions are met." onSaved={saved} />
+          </details>
+        </section>
+      ) : null}
 
       <NavigatorOrientation model={model} decisionCount={prioritizedFacts.length} />
 
-      <p className="session-strip"><strong>Session-only:</strong> copy or print a report before closing this tab. {meaningfulWork > 1 && !reportGeneratedAt ? 'Recorded work does not have a fresh report yet.' : 'CIRN cannot recover the session later.'} <button type="button" className="button-muted" onClick={generateReport}>Prepare report</button></p>
+      <p className="session-strip"><strong>Session-only:</strong> copy or print a report before closing this tab. {reportStale ? 'Recorded work is newer than the current report.' : meaningfulWork > 1 && !reportGeneratedAt ? 'Recorded work does not have a fresh report yet.' : 'CIRN cannot recover the session later.'} <button type="button" className="button-muted" onClick={generateReport}>{reportStale ? 'Refresh report' : 'Prepare report'}</button></p>
 
       <nav className="case-nav" aria-label="Incident workspace">
         {CASE_VIEW_ORDER.map((view) => <button type="button" key={view} className={activeView === view ? 'current' : ''} onClick={() => setActiveView(view)}>{CASE_VIEW_LABELS[view]}</button>)}
@@ -437,16 +534,17 @@ export function IncidentPage(): React.JSX.Element {
                   <div>
                     <p className="command-kicker">Now</p>
                     <h2 id="next-best-title">{model.currentAction ? 'Continue current task' : 'Do this now'}</h2>
-                    <p className="command-context">Current response area: {model.currentStage.title}</p>
+                    <p className="command-context"><span className="response-area-label">Current response area</span><strong>{model.currentStage.title}</strong><span className="response-area-count">{currentStageIndex + 1} of {NAVIGATOR_STAGES.length}</span></p>
                   </div>
                 </div>
-                {primaryAction ? <ActionCard item={primaryAction} prominent onSave={saveAction} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
+                {answerFeedback ? <p className="answer-consequence" role="status">{answerFeedback}</p> : null}
+                {primaryAction ? <ActionCard item={primaryAction} prominent assessment={<EmbeddedFactAssessment snapshot={snapshot} onAnswer={answerFact} questionKeys={embeddedFactKeys} />} onSave={saveAction} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
               </section>
               <BlockerResolutionPanel model={model} />
             </div>
 
             <aside className="command-side" aria-label="Decisions and upcoming response work">
-              <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} visibleCount={2} />
+              <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={sidebarFactKeys} visibleCount={2} excludeKeys={embeddedFactKeys} />
               <section className="upcoming-panel" aria-labelledby="upcoming-title">
                 <div className="section-heading-row">
                   <div>
@@ -480,7 +578,7 @@ export function IncidentPage(): React.JSX.Element {
               </div>
               <StageStatusControl snapshot={snapshot} stage={selected.definition.id} onSetStatus={setStageStatus} />
             </div>
-            <TaskQueue items={selectedOpen.slice(0, 4)} emptyMessage="No open actions are currently shown for this area. If work has already been performed, use Actions to record it." />
+            <TaskQueue items={selectedOpen.slice(0, 4)} emptyMessage="No open actions are currently shown for this area. If work has already been performed, use Record to record it." />
             {selectedOpen.length > 4 ? (
               <details className="more-upcoming">
                 <summary>Show remaining open work in this area ({selectedOpen.length - 4})</summary>
@@ -539,7 +637,7 @@ export function IncidentPage(): React.JSX.Element {
           <h2 id="report-title">Status report</h2>
           <p>The report is generated only from this session. Copying or printing is controlled by you; CIRN never emails, uploads, publishes or transmits it automatically.</p>
           <div className="action-buttons">
-            <button type="button" onClick={generateReport}>Generate status report</button>
+            <button type="button" onClick={generateReport}>{report ? 'Regenerate status report' : 'Generate status report'}</button>
             <button type="button" className="button-secondary" disabled={!report} onClick={() => void copyReport(false).catch((error: Error) => setMessage(error.message))}>Copy Markdown</button>
             <button type="button" className="button-secondary" disabled={!report} onClick={() => void copyReport(true).catch((error: Error) => setMessage(error.message))}>Copy plain text</button>
             <button type="button" className="button-secondary" disabled={!report} onClick={() => window.print()}>Print</button>
@@ -547,6 +645,7 @@ export function IncidentPage(): React.JSX.Element {
           {report ? (
             <>
               {reportGeneratedAt ? <p className="muted">Generated at {new Date(reportGeneratedAt).toLocaleString()}. Review before copying; use edit mode only when the wording itself needs correction.</p> : null}
+              {reportStale ? <p className="report-warning" role="status">New incident work was recorded after this report was generated. Regenerate before using it as a handoff.</p> : null}
               <div className="report-mode" role="group" aria-label="Report display mode">
                 <button type="button" className={reportMode === 'preview' ? 'button-secondary report-mode-current' : 'button-secondary'} onClick={() => setReportMode('preview')}>Preview</button>
                 <button type="button" className={reportMode === 'edit' ? 'button-secondary report-mode-current' : 'button-secondary'} onClick={() => setReportMode('edit')}>Edit text</button>
@@ -570,7 +669,7 @@ export function IncidentPage(): React.JSX.Element {
       {activeView === 'methodology' ? <MethodologyPanel caseId={snapshot.incident.id} actions={pack.actions} /> : null}
 
       <div className="navigator-footer">
-        {activeView !== 'report' ? <button type="button" onClick={generateReport}>Generate status report</button> : <span />}
+        {activeView !== 'report' ? <button type="button" className="button-secondary" onClick={() => setActiveView('report')}>Open status report</button> : <span />}
         <Link className="link-button" to="/start">Start / session list</Link>
       </div>
       <p role="status" className="save-status">{message}</p>

@@ -23,8 +23,11 @@ for (const forbidden of ['Synthetic incident', 'Test Responder', 'correct horse 
 }
 
 const index = existsSync(join(dist, 'index.html')) ? readFileSync(join(dist, 'index.html'), 'utf8') : '';
-if (/<script[^>]+src=["']https?:\/\//u.test(index) || /<link[^>]+href=["']https?:\/\//u.test(index)) failures.push('index.html references an external runtime resource');
-if (/https?:\/\/[^\s"']+/u.test(index)) failures.push('index.html contains an external URL');
+const externalUrl = (tag: string, attribute: string): boolean => new RegExp(`${attribute}=["']https?://`, 'u').test(tag);
+const linkTags = index.match(/<link\b[^>]*>/giu) ?? [];
+const runtimeLink = linkTags.some((tag) => externalUrl(tag, 'href') && /rel=["'](?:stylesheet|preload|modulepreload|prefetch|manifest)["']/u.test(tag));
+const runtimeEmbed = /<(?:script|img|iframe|form)\b[^>]*(?:src|action)=["']https?:\/\//u.test(index);
+if (runtimeLink || runtimeEmbed) failures.push('index.html references an external runtime resource');
 
 const manifestPath = join(dist, 'offline-manifest.json');
 if (!existsSync(manifestPath)) {

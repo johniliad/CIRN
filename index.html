@@ -2,18 +2,91 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#075e65" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Cyber Incident Response Navigator | CIRN</title>
     <meta
       name="description"
-      content="Cyber Incident Response Navigator: client-first incident response guidance and records."
+      content="CIRN helps cyber incident responders decide what to do now, record uncertainty explicitly and preserve operational records in a local-first, session-only browser workspace."
     />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#075e65" />
+    <meta name="author" content="Dr. John ILIADIS" />
+    <link rel="author" href="https://www.iliadis.net/#john-iliadis" />
+    <link rel="canonical" href="https://cirn.iliadis.net/" />
     <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-    <title>CIRN</title>
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cyber Incident Response Navigator" />
+    <meta
+      property="og:title"
+      content="Cyber Incident Response Navigator | CIRN"
+    />
+    <meta
+      property="og:description"
+      content="CIRN helps cyber incident responders decide what to do now, record uncertainty explicitly and preserve operational records in a local-first, session-only browser workspace."
+    />
+    <meta property="og:url" content="https://cirn.iliadis.net/" />
+    <meta
+      property="og:image"
+      content="https://cirn.iliadis.net/og-image.png?v=1"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cyber Incident Response Navigator — session-only operational guidance for cyber incident response"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Cyber Incident Response Navigator | CIRN"
+    />
+    <meta
+      name="twitter:description"
+      content="CIRN helps cyber incident responders decide what to do now, record uncertainty explicitly and preserve operational records in a local-first, session-only browser workspace."
+    />
+    <meta
+      name="twitter:image"
+      content="https://cirn.iliadis.net/og-image.png?v=1"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://cirn.iliadis.net/#webapplication",
+        "name": "Cyber Incident Response Navigator",
+        "alternateName": "CIRN",
+        "url": "https://cirn.iliadis.net/",
+        "applicationCategory": "SecurityApplication",
+        "applicationSubCategory": "Incident response navigation · operational decision support",
+        "applicationSuite": "Iliadis Executive Cyber Intelligence Suite",
+        "operatingSystem": "Web",
+        "browserRequirements": "A modern web browser with JavaScript enabled",
+        "description": "An independently developed, local-first cyber incident response navigator that helps responders understand their current response position, prioritize the next operational action, record uncertainty explicitly, coordinate evidence and legal considerations, and preserve a session-only operational record before the browser session ends.",
+        "author": { "@type": "Person", "@id": "https://www.iliadis.net/#john-iliadis" },
+        "creator": { "@type": "Person", "@id": "https://www.iliadis.net/#john-iliadis" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://cirn.iliadis.net/#webpage", "url": "https://cirn.iliadis.net/" }
+      }
+    </script>
   </head>
   <body>
-    <noscript>CIRN requires JavaScript for its session-only incident workspace.</noscript>
+    <noscript>
+      <div class="noscript-notice">
+        <h1>Cyber Incident Response Navigator</h1>
+        <p>
+          CIRN is a local-first, session-only operational navigator that helps
+          cyber incident responders understand where they are, what remains
+          uncertain, what to do now and what must be recorded before the
+          browser session ends.
+        </p>
+        <p>CIRN requires JavaScript for its session-only incident workspace.</p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

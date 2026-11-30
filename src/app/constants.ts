@@ -14,6 +14,13 @@ export const OFFLINE_STATUS_LABELS = {
   READY: 'Offline-ready',
   FAILED: 'Offline setup needs attention'
 } as const;
+export const OFFLINE_STATUS_HELP = {
+  NOT_INSTALLED: 'The offline bundle has not been completely downloaded and verified yet.',
+  DOWNLOADING: 'CIRN is downloading controlled offline assets.',
+  VERIFYING: 'CIRN is verifying offline asset integrity.',
+  READY: 'The application shell and controlled offline assets are available for offline reload.',
+  FAILED: 'Offline setup could not verify controlled assets. Check hosting/CDN modification, missing static files and browser cache support.'
+} as const;
 export const INCIDENT_MODE_LABELS = {
   LIVE: 'LIVE INCIDENT',
   TRAINING: 'TRAINING — SYNTHETIC DATA'

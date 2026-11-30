@@ -28,6 +28,22 @@ export const NAVIGATOR_STAGES: readonly NavigatorStageDefinition[] = [
 
 export const NAVIGATOR_STAGE_ORDER = Object.fromEntries(NAVIGATOR_STAGES.map((stage, index) => [stage.id, index])) as Record<NavigatorStageId, number>;
 
+export const INCIDENT_LIFECYCLE_LABELS: Readonly<Record<string, string>> = {
+  DRAFT: 'Draft',
+  TRIAGE: 'Not yet declared',
+  ACTIVE: 'Active',
+  MONITORING: 'Monitoring',
+  OPERATIONALLY_CLOSED: 'Operationally closed',
+  DISMISSED: 'Dismissed',
+  MERGED: 'Merged',
+  ARCHIVED: 'Archived'
+};
+
+export function incidentLifecycleLabel(status: string): string {
+  return INCIDENT_LIFECYCLE_LABELS[status] ?? status.replaceAll('_', ' ').toLowerCase();
+}
+
+
 const RECOGNIZE_ACTIONS = new Set(['D01', 'D05']);
 const TRIAGE_ACTIONS = new Set(['D02', 'D03', 'D04', 'D07', 'D08', 'D10', 'D11', 'D12', 'D14', 'X01']);
 const UNDERSTAND_ACTIONS = new Set(['D06', 'D09', 'D13', 'D15']);
@@ -70,6 +86,26 @@ export const CORE_FACT_QUESTIONS = [
   { key: 'recoveryRequested', label: 'Has service recovery been requested or started?' },
   { key: 'closureRequested', label: 'Is the team ready to consider closure?' }
 ] as const;
+
+const ACTION_FACT_INPUTS: Readonly<Record<string, readonly string[]>> = {
+  D02: ['safetyConsequenceCredible', 'criticalServiceAffected'],
+  D03: ['leadAssigned'],
+  D08: ['possibleSignificantIncident'],
+  D09: ['relevantEvidenceIdentified', 'relevantLogsNearExpiry'],
+  D12: ['criticalServiceAffected'],
+  C01: ['containmentActionRecorded'],
+  C04: ['controlPlaneCompromised'],
+  V01: ['recoveryRequested'],
+  L01: ['closureRequested'],
+  X03: ['personalDataExposureCredible'],
+  X05: ['confirmedNewAffectedService']
+};
+
+export function actionFactInputKeys(actionDefinitionId: string | null | undefined): readonly string[] {
+  if (!actionDefinitionId) return [];
+  const coreKeys = new Set<string>(CORE_FACT_QUESTIONS.map((question) => question.key));
+  return (ACTION_FACT_INPUTS[actionDefinitionId] ?? []).filter((key) => coreKeys.has(key));
+}
 
 export type FactAnswer = 'true' | 'false' | 'unknown' | 'suspected';
 
@@ -383,7 +419,7 @@ export function buildNavigatorModel(snapshot: CaseSnapshot, evaluation: Evaluati
     ...facts,
     severity: snapshot.incident.severityAccepted ?? evaluation?.severity.severity ?? 'Not yet assessed',
     severityConfidence: evaluation?.candidateClassifications.find((item) => item.kind === 'SEVERITY')?.confidence ?? 'UNKNOWN',
-    incidentStatus: snapshot.incident.status.replaceAll('_', ' '),
+    incidentStatus: snapshot.incident.status,
     openCount: outstanding.length,
     blockedCount: blocked.length,
     needsReviewCount: items.filter((item) => item.state === 'REVALIDATION_REQUIRED').length

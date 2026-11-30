@@ -56,8 +56,37 @@ function currentAnswer(snapshot: CaseSnapshot, key: string): FactAnswer | '' {
   return fact.value === false ? 'false' : 'true';
 }
 
-export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [], visibleCount = 1 }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void>; priorityKeys?: readonly string[]; visibleCount?: number }): React.JSX.Element | null {
-  const ordered = [...CORE_FACT_QUESTIONS].sort((left, right) => {
+export function FactQuestionControl({ snapshot, question, onAnswer }: { snapshot: CaseSnapshot; question: (typeof CORE_FACT_QUESTIONS)[number]; onAnswer: (key: string, answer: FactAnswer) => Promise<void> }): React.JSX.Element {
+  const current = currentAnswer(snapshot, question.key);
+  return (
+    <div className="quick-fact">
+      <span>{question.label}</span>
+      <div className="answer-buttons" aria-label={question.label}>
+        <button type="button" className={current === 'true' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'true')}>Yes</button>
+        <button type="button" className={current === 'false' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'false')}>No</button>
+        <button type="button" className={current === 'suspected' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'suspected')}>Suspected</button>
+        <button type="button" className={current === 'unknown' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'unknown')}>I don’t know yet</button>
+      </div>
+    </div>
+  );
+}
+
+export function EmbeddedFactAssessment({ snapshot, onAnswer, questionKeys }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void>; questionKeys: readonly string[] }): React.JSX.Element | null {
+  const wanted = new Set(questionKeys);
+  const questions = CORE_FACT_QUESTIONS.filter((question) => wanted.has(question.key));
+  if (!questions.length) return null;
+  return (
+    <section className="embedded-assessment" aria-label="Assess this first">
+      <h4>Assess this first</h4>
+      <p>These answers are part of this assessment. “Unknown” is safe and is never treated as “no”; you can complete the task with explicit uncertainty.</p>
+      <div className="quick-fact-list">{questions.map((question) => <FactQuestionControl key={question.key} snapshot={snapshot} question={question} onAnswer={onAnswer} />)}</div>
+    </section>
+  );
+}
+
+export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [], visibleCount = 1, excludeKeys = [] }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void>; priorityKeys?: readonly string[]; visibleCount?: number; excludeKeys?: readonly string[] }): React.JSX.Element | null {
+  const excluded = new Set(excludeKeys);
+  const ordered = [...CORE_FACT_QUESTIONS].filter((question) => !excluded.has(question.key)).sort((left, right) => {
     const leftIndex = priorityKeys.indexOf(left.key);
     const rightIndex = priorityKeys.indexOf(right.key);
     return (leftIndex === -1 ? 999 : leftIndex) - (rightIndex === -1 ? 999 : rightIndex);
@@ -68,20 +97,7 @@ export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [], visibleC
   const priorityCount = Math.max(1, Math.min(3, visibleCount));
   const primary = prioritized.slice(0, priorityCount);
   const secondary = [...prioritized.slice(priorityCount), ...ordered.filter((question) => !prioritySet.has(question.key))];
-  const renderQuestion = (question: (typeof CORE_FACT_QUESTIONS)[number]): React.JSX.Element => {
-    const current = currentAnswer(snapshot, question.key);
-    return (
-      <div className="quick-fact" key={question.key}>
-        <span>{question.label}</span>
-        <div className="answer-buttons" aria-label={question.label}>
-          <button type="button" className={current === 'true' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'true')}>Yes</button>
-          <button type="button" className={current === 'false' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'false')}>No</button>
-          <button type="button" className={current === 'suspected' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'suspected')}>Suspected</button>
-          <button type="button" className={current === 'unknown' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'unknown')}>I don’t know yet</button>
-        </div>
-      </div>
-    );
-  };
+  const renderQuestion = (question: (typeof CORE_FACT_QUESTIONS)[number]): React.JSX.Element => <FactQuestionControl key={question.key} snapshot={snapshot} question={question} onAnswer={onAnswer} />;
   return (
     <section className="navigator-panel quick-facts-panel" aria-labelledby="quick-facts-title">
       <h2 id="quick-facts-title">Decide now</h2>
