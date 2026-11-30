@@ -1,6 +1,6 @@
 # CIRN release-gate report
 
-Date: 2026-11-29
+Date: 2026-11-30
 Scope: strictly session-only guided incident-response static client and isolated training mode. This report is a verification record, not legal advice and not a production legal review.
 
 ## Current product-storage decision
@@ -13,9 +13,9 @@ CIRN includes **no** PHP/MySQL API, server database, client synchronization impl
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| Ordered local gate | PASS | `npm run typecheck` and `npm run lint` pass; `npm test` passes 120/120 unit tests in 21 files; pack verification passes 157 actions, 18 baseline rules, 8 scenario playbooks and 6 legal packs; production build succeeds. |
-| HTTPS offline e2e | PASS | `npm run test:e2e` passes 3/3 Chromium tests against the locally built HTTPS service. Coverage includes offline-ready installation, incomplete-cache detection and recovery, guided case creation, fact/decision/evidence/communication/containment/recovery/improvement recording, report rendering, absence of export controls, reload persistence in the same tab, reload while offline and blocked `/api/` traffic. |
-| Generated static inspection | PASS | `npx vite-node scripts/verify-release.ts` passes: 10 static files inspected, controlled offline-manifest digests verified, service worker and hashed application asset present, no external runtime URL in `index.html`, no analytics marker, no plaintext incident-fixture marker and no removed export/handoff implementation markers. |
+| Ordered local gate | PASS | `npm run typecheck` and `npm run lint` pass; `npm test` passes 135/135 unit tests in 23 files; pack verification passes 157 actions, 18 baseline rules, 8 scenario playbooks and 6 legal packs; production build succeeds. |
+| HTTPS offline e2e | PASS | `npm run test:e2e` passes 6/6 Chromium tests against the locally built HTTPS service. Coverage includes offline-ready installation, incomplete-cache detection and recovery, stress-first orientation, one prioritized action, rapid and bulk prior-work recording, blocker visibility, operational panels, service acceptance gates, declaration/dismissal controls, methodology traceability, offline reload/report behavior, isolated synthetic training with timed injects, absence of export controls and blocked `/api/` traffic. |
+| Generated static inspection | PASS | `npx vite-node scripts/verify-release.ts` passes: 24 static files inspected, 20 controlled offline-manifest digests verified, service worker and hashed application asset present, no external runtime URL in `index.html`, no analytics marker, no plaintext incident-fixture marker and no removed export/handoff implementation markers. |
 | Schema verification | PASS | `npm run verify:schemas` verifies 19 generated JSON Schema 2020-12 documents. The removed import-manifest schema is no longer generated or present. |
 | Source/matrix coverage | PASS for machine-verifiable coverage | `npm run verify:packs` passes with digest verification, source mappings, completion outputs, expected baseline/scenario coverage and acyclic dependencies. Unverified legal mappings remain assessment inputs rather than binding conclusions. |
 | Dependency vulnerability scan | PARTIAL / DOCUMENTED | Production dependencies were reduced during vault and export removal; the `fflate` package is no longer present. `npm audit --omit=dev` currently reports zero production vulnerabilities; re-run it immediately before release because dependency advisories change. Development-chain advisories through Vitest/vite-plugin-pwa transitive dependencies remain subject to the dependency-age policy. |
@@ -44,15 +44,15 @@ Correction implemented:
 
 3. **Operational workflow depth remains single-user and local**
    - The guided workflow now covers detection, analysis, coordination, containment, eradication, recovery and learning/closure.
-   - Multi-user approval, communication sending integration, rich legal anchor correction comparison, evidence-picker integration and rollback-specific decision linkage remain future work.
+   - Multi-user approval, communication sending integration, rich legal anchor correction comparison, atomic multi-event write batches and rollback-specific decision linkage remain future work. The guided workflow now includes roles/handover, communications lifecycle, evidence custody, regulatory triage, parallel workstreams, recovery acceptance and closure/learning gates.
 
 4. **Methodology-pack publisher signatures are absent**
    - SHA-256 digest verification and executable-key scanning exist.
    - Trusted publisher signing, key rotation and controlled external pack update distribution do not.
 
-5. **Exercise injects are visible but not automatically inserted**
-   - Synthetic fixtures, isolated training mode, banner, watermarked reports and exercise clock controls exist.
-   - Timed injects are facilitator-visible but not automatically appended to the case journal.
+5. **Exercise facilitation remains local and manual**
+   - Synthetic fixtures, isolated training mode, banner, watermarked reports, exercise-clock controls, timed inject release and orientation measurement exist.
+   - Injects are deliberately facilitator-released rather than auto-injected; there is no multi-facilitator control channel or persistent exercise record.
 
 6. **Session loss is an accepted product risk, not a solved requirement**
    - CIRN intentionally has no export, backup, import, synchronization, restore or suite-handoff implementation for incident case data.

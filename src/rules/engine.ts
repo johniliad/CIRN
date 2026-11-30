@@ -144,6 +144,7 @@ export function evaluate(caseSnapshot: CaseSnapshot, methodologyPack: Methodolog
       legalApplicability: action.legalApplicability,
       workflowGate: action.workflowGate,
       executionRisk: action.executionRisk,
+      rulePriorityClass: rule.priorityClass,
       dueAt: null,
       dependencyDepth: dependencyDepth(action, actions),
       createdSequence: existing ? caseSnapshot.actionInstances.indexOf(existing) : caseSnapshot.actionInstances.length + ruleIndex,

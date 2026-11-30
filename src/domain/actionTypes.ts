@@ -101,6 +101,7 @@ export type Recommendation = {
   readonly legalApplicability: LegalApplicability;
   readonly workflowGate: WorkflowGate;
   readonly executionRisk: ExecutionRisk;
+  readonly rulePriorityClass: RulePriorityClass;
   readonly dueAt: string | null;
   readonly dependencyDepth: number;
   readonly createdSequence: number;
@@ -125,12 +126,14 @@ export type OrganizationPolicy = {
   readonly enabledProfileIds: readonly string[];
 };
 
+export type RulePriorityClass = 'SAFETY' | 'LEGAL_OR_EVIDENCE_URGENT' | 'CONTROL_TRUST' | 'CRITICAL_QUESTION' | 'GATE_BLOCKER' | 'NORMAL';
+
 export type RuleDefinition = {
   readonly id: string;
   readonly actionDefinitionId: string;
   readonly predicate: Predicate;
   readonly unknownBehavior: UnknownBehavior;
-  readonly priorityClass: 'SAFETY' | 'LEGAL_OR_EVIDENCE_URGENT' | 'CONTROL_TRUST' | 'CRITICAL_QUESTION' | 'GATE_BLOCKER' | 'NORMAL';
+  readonly priorityClass: RulePriorityClass;
   readonly resultTemplate: string;
   readonly sourceMappings: readonly SourceMapping[];
   readonly fixtureId: string;

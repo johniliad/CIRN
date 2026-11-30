@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CASE_STATUSES, PHASES, PHASE_STATES } from '@/domain/enums';
+import { CASE_STATUSES, PHASES, PHASE_STATES, SEVERITIES } from '@/domain/enums';
 import type { CaseStatus, Phase, PhaseState } from '@/domain/enums';
 import type {
   ActionInstance,
@@ -20,7 +20,7 @@ import type {
 import type { EntityContext, LegalProfile, SubmissionRecord } from '@/domain/legalTypes';
 import { validateCaseInvariant, validateJournalSequence } from '@/domain/invariants';
 import { entityPayload, upsertById } from '@/domain/journalPayloads';
-import { setPhaseState, transitionCaseStatus } from '@/domain/transitions';
+import { canTransition, setPhaseState, transitionCaseStatus } from '@/domain/transitions';
 import {
   actionInstanceSchema,
   actorSchema,
@@ -43,6 +43,16 @@ const phasePayloadSchema = z.object({
   phase: z.enum(PHASES),
   state: z.enum(PHASE_STATES),
   reason: z.string().trim().min(1).max(20_000)
+}).strict();
+
+
+const incidentDetailsPayloadSchema = z.object({
+  severityAccepted: z.enum(SEVERITIES).nullable().optional(),
+  severityOverrideReason: z.string().trim().max(20_000).nullable().optional(),
+  severityOverrideDecisionId: z.string().trim().max(200).nullable().optional(),
+  workingTypes: z.array(z.string().trim().min(1).max(200)).max(30).optional(),
+  primaryFocus: z.enum(PHASES).optional(),
+  shortObservation: z.string().trim().min(1).max(20_000).optional()
 }).strict();
 
 const statusPayloadSchema = z.object({
@@ -75,7 +85,14 @@ export function applyCaseEvent(snapshot: CaseSnapshot, event: CaseJournalEvent):
       if (!existing) throw new Error(`Corrected fact ${fact.id} does not exist in this case.`);
       appendOnlyCorrection(existing, fact);
     }
-    next = { ...snapshot, facts: upsertById(snapshot.facts, fact) };
+    const withSuperseded = event.eventType === 'FACT_RECORDED'
+      ? snapshot.facts.map((candidate) => (
+        candidate.key === fact.key && (candidate.scopeId ?? null) === (fact.scopeId ?? null) && candidate.id !== fact.id && candidate.status !== 'SUPERSEDED'
+          ? { ...candidate, status: 'SUPERSEDED' as const, supersededByFactId: fact.id, updatedAt: fact.recordedAt }
+          : candidate
+      ))
+      : snapshot.facts;
+    next = { ...snapshot, facts: upsertById(withSuperseded, fact) };
   } else if (event.eventType === 'PHASE_STATE_CHANGED') {
     const payload = phasePayloadSchema.parse(event.payload);
     const prior = snapshot.incident.phases.find((progress) => progress.phase === payload.phase);
@@ -91,6 +108,21 @@ export function applyCaseEvent(snapshot: CaseSnapshot, event: CaseJournalEvent):
         }
       };
     }
+  } else if (event.eventType === 'INCIDENT_DETAILS_UPSERTED') {
+    const wrapped = event.payload as Readonly<Record<string, unknown>>;
+    const payload = incidentDetailsPayloadSchema.parse(wrapped.incidentDetails ?? event.payload);
+    next = {
+      ...snapshot,
+      incident: {
+        ...snapshot.incident,
+        ...(payload.severityAccepted !== undefined ? { severityAccepted: payload.severityAccepted } : {}),
+        ...(payload.severityOverrideReason !== undefined ? { severityOverrideReason: payload.severityOverrideReason } : {}),
+        ...(payload.severityOverrideDecisionId !== undefined ? { severityOverrideDecisionId: payload.severityOverrideDecisionId } : {}),
+        ...(payload.workingTypes !== undefined && payload.workingTypes.length > 0 ? { workingTypes: payload.workingTypes } : {}),
+        ...(payload.primaryFocus !== undefined ? { primaryFocus: payload.primaryFocus } : {}),
+        ...(payload.shortObservation !== undefined ? { shortObservation: payload.shortObservation } : {})
+      }
+    };
   } else if (event.eventType === 'CASE_STATUS_CHANGED' || event.eventType === 'CLOSURE_RECORDED' || event.eventType === 'REOPEN_RECORDED') {
     const payload = statusPayloadSchema.parse(event.payload);
     next = transitionCaseStatus(snapshot, payload.to as CaseStatus, event.occurredAt);
@@ -100,6 +132,16 @@ export function applyCaseEvent(snapshot: CaseSnapshot, event: CaseJournalEvent):
   } else if (event.eventType === 'DECISION_RECORDED') {
     const decision = entityPayload(decisionSchema, event, 'decision') as Decision;
     next = { ...snapshot, decisions: upsertById(snapshot.decisions, decision) };
+    if (decision.kind === 'DECLARATION') {
+      next = { ...next, incident: { ...next.incident, declaredAt: decision.decisionAt, declarationDecisionId: decision.id } };
+      if (next.incident.status === 'TRIAGE' && canTransition(next, 'ACTIVE').allowed) {
+        next = transitionCaseStatus(next, 'ACTIVE', event.occurredAt);
+      }
+    } else if (decision.kind === 'DISMISSAL' && canTransition(next, 'DISMISSED').allowed) {
+      next = transitionCaseStatus(next, 'DISMISSED', event.occurredAt);
+    } else if (decision.kind === 'CLOSURE' && ['ACTIVE', 'MONITORING'].includes(next.incident.status) && canTransition(next, 'OPERATIONALLY_CLOSED').allowed) {
+      next = transitionCaseStatus(next, 'OPERATIONALLY_CLOSED', event.occurredAt);
+    }
   } else if (event.eventType === 'EVIDENCE_REGISTERED') {
     const evidence = entityPayload(evidenceSchema, event, 'evidence') as EvidenceRecord;
     next = { ...snapshot, evidence: upsertById(snapshot.evidence, evidence) };

@@ -3,8 +3,24 @@ import { useNavigate } from 'react-router';
 import { newId } from '@/app/ids';
 import type { Actor, TimestampFact } from '@/domain/types';
 import { createLocalCase } from '@/storage/cases';
+import { appendEntity } from '@/ui/journal';
+import { makeFact } from '@/ui/facts';
 import { TRAINING_FIXTURES } from '@/training/exercise';
 import { exerciseClock } from '@/training/session';
+
+
+const FIXTURE_FACTS: Readonly<Record<string, readonly { key: string; value: boolean | string | null; observation: string }[]>> = {
+  RANSOMWARE_EXERCISE: [
+    { key: 'scenario.ran.active', value: true, observation: 'Synthetic ransomware exercise activation.' },
+    { key: 'relevantEvidenceIdentified', value: true, observation: 'Synthetic ransom note and endpoint evidence references exist.' },
+    { key: 'criticalServiceAffected', value: false, observation: 'Initially only one synthetic endpoint is reported.' }
+  ],
+  SUPPLIER_OUTAGE_EXERCISE: [
+    { key: 'scenario.sup.active', value: true, observation: 'Synthetic supplier incident exercise activation.' },
+    { key: 'supplierDependencyAffected', value: true, observation: 'Synthetic critical supplier dependency is affected.' },
+    { key: 'relevantEvidenceIdentified', value: true, observation: 'Synthetic supplier notice is available for external preservation.' }
+  ]
+};
 
 function trainingActor(now: string): Actor {
   const id = newId();
@@ -26,8 +42,23 @@ export function TrainingPage(): React.JSX.Element {
   async function createExercise(): Promise<void> {
     if (!fixture) return;
     const now = new Date().toISOString();
+    exerciseClock.reset(now);
     const actor = trainingActor(now);
-    const snapshot = await createLocalCase({ title: fixture.title, shortObservation: fixture.initialObservation, reporterActor: actor, observedTimestampFact: trainingTimestamp(actor.id, now), nowUtc: now });
+    let snapshot = await createLocalCase({ title: fixture.title, shortObservation: fixture.initialObservation, reporterActor: actor, observedTimestampFact: trainingTimestamp(actor.id, now), nowUtc: now });
+    for (const fact of FIXTURE_FACTS[fixture.id] ?? []) {
+      snapshot = await appendEntity(snapshot, {
+        eventType: 'FACT_RECORDED',
+        key: 'fact',
+        entity: makeFact(snapshot, {
+          key: fact.key,
+          value: fact.value,
+          status: 'CONFIRMED',
+          confidence: 'HIGH',
+          observation: fact.observation,
+          now
+        })
+      });
+    }
     navigate(`/case/${snapshot.incident.id}`);
   }
 
@@ -46,6 +77,7 @@ export function TrainingPage(): React.JSX.Element {
         <h2>Exercise injects</h2>
         <ul>{fixture?.injects.map((inject) => <li key={inject.id}>T+{inject.atOffsetMinutes}m — {inject.title}: {inject.operatorPrompt}</li>)}</ul>
         <p>Exercise clocks can pause and change speed without affecting live incident clocks. Current exercise time: {exerciseClock.now()}</p>
+        <p>After the case opens, release due injects from the training panel in the Navigator. CIRN records the exercise activation facts and measures time from exercise start to first recorded operational response.</p>
         <button type="button" onClick={() => { exerciseClock.pause(); refreshClock(); }}>Pause exercise clock</button>
         <button type="button" onClick={() => { exerciseClock.resume(); refreshClock(); }}>Resume</button>
         <button type="button" onClick={() => { exerciseClock.setSpeed(10); refreshClock(); }}>10× speed</button>

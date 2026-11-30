@@ -2,6 +2,7 @@ import type { ActionDefinition, Recommendation } from '@/domain/actionTypes';
 import type { ActionState } from '@/domain/enums';
 import type { ActionInstance, CaseJournalEvent, CaseSnapshot, Fact } from '@/domain/types';
 import type { EvaluationResult } from '@/rules/engine';
+import { guidanceForAction } from '@/navigator/guidance';
 
 export type NavigatorStageId = 'recognize' | 'triage' | 'understand' | 'contain' | 'eradicate' | 'recover' | 'learn';
 export type NavigatorWorkArea = NavigatorStageId | 'parallel';
@@ -84,6 +85,8 @@ export interface NavigatorActionItem {
   readonly why: string;
   readonly expectedOutcome: string;
   readonly steps: readonly string[];
+  readonly completionProof: readonly string[];
+  readonly cautions: readonly string[];
   readonly preconditions: readonly string[];
   readonly evidenceRequirements: readonly string[];
   readonly instance: ActionInstance | null;
@@ -113,6 +116,8 @@ export interface FactBucketItem {
   readonly label: string;
   readonly detail: string;
   readonly confidence: string;
+  readonly value: unknown;
+  readonly scopeId: string | null;
 }
 
 export interface TimelineEntry {
@@ -147,12 +152,19 @@ export interface NavigatorModel {
 
 function latestFacts(snapshot: CaseSnapshot): readonly Fact[] {
   const byKey = new Map<string, Fact>();
-  for (const fact of snapshot.facts) byKey.set(fact.key, fact);
+  for (const fact of snapshot.facts.filter((candidate) => candidate.status !== 'SUPERSEDED')) byKey.set(`${fact.scopeId ?? 'global'}:${fact.key}`, fact);
   return [...byKey.values()];
 }
 
 export function latestFact(snapshot: CaseSnapshot, key: string): Fact | null {
-  return latestFacts(snapshot).find((fact) => fact.key === key) ?? null;
+  return latestFacts(snapshot).filter((fact) => fact.key === key).toSorted((left, right) => (left.scopeId === null ? 0 : 1) - (right.scopeId === null ? 0 : 1) || right.revision - left.revision || right.recordedAt.localeCompare(left.recordedAt))[0] ?? null;
+}
+
+export function factPresentation(fact: Pick<FactBucketItem, 'label' | 'value'>): string {
+  if (fact.value === false) return `No / ruled out — ${fact.label}`;
+  if (fact.value === true) return `Yes — ${fact.label}`;
+  if (fact.value !== null && fact.value !== undefined) return `${String(fact.value)} — ${fact.label}`;
+  return fact.label;
 }
 
 export function factLabel(key: string): string {
@@ -236,7 +248,9 @@ function itemFromRecommendation(snapshot: CaseSnapshot, recommendation: Recommen
     ownerRole: recommendation.ownerRole,
     why: humanRecommendationWhy(recommendation),
     expectedOutcome: recommendation.completionProof[0] ?? recommendation.actionDefinition.completionChecks[0] ?? 'A recorded operational result.',
-    steps: recommendation.actionDefinition.steps,
+    steps: guidanceForAction(recommendation.actionDefinition).steps,
+    completionProof: guidanceForAction(recommendation.actionDefinition).completionProof,
+    cautions: guidanceForAction(recommendation.actionDefinition).cautions,
     preconditions: recommendation.preconditions,
     evidenceRequirements: recommendation.evidenceRequirements,
     instance,
@@ -258,7 +272,9 @@ function itemFromInstance(snapshot: CaseSnapshot, instance: ActionInstance, acti
     ownerRole: definition?.ownerRole ?? 'INCIDENT_COMMANDER',
     why: definition ? `Recorded instance of ${definition.title}.` : 'Recorded action instance.',
     expectedOutcome: instance.completionResult ?? definition?.completionChecks[0] ?? 'A recorded operational result.',
-    steps: definition?.steps ?? [],
+    steps: definition ? guidanceForAction(definition).steps : [],
+    completionProof: definition ? guidanceForAction(definition).completionProof : [],
+    cautions: definition ? guidanceForAction(definition).cautions : [],
     preconditions: [],
     evidenceRequirements: definition?.evidenceKinds ?? [],
     instance,
@@ -302,11 +318,11 @@ function inferCurrentStage(snapshot: CaseSnapshot, items: readonly NavigatorActi
 function factBucket(snapshot: CaseSnapshot): Pick<NavigatorModel, 'knownFacts' | 'suspectedFacts' | 'unknownFacts'> {
   const items = latestFacts(snapshot)
     .filter((fact) => !fact.key.startsWith('navigator.stage.'))
-    .map((fact) => ({ key: fact.key, label: factLabel(fact.key), detail: fact.observation, confidence: fact.confidence, status: fact.status, value: fact.value }));
+    .map((fact) => ({ key: fact.key, label: factLabel(fact.key), detail: fact.observation, confidence: fact.confidence, status: fact.status, value: fact.value, scopeId: fact.scopeId }));
   return {
-    knownFacts: items.filter((fact) => fact.status === 'CONFIRMED' || fact.status === 'REFUTED').map(({ status: _status, value: _value, ...fact }) => fact),
-    suspectedFacts: items.filter((fact) => fact.status === 'ASSERTED' || fact.status === 'DISPUTED' || fact.confidence === 'LOW').map(({ status: _status, value: _value, ...fact }) => fact),
-    unknownFacts: items.filter((fact) => fact.status === 'UNKNOWN' || fact.value === null).map(({ status: _status, value: _value, ...fact }) => fact)
+    knownFacts: items.filter((fact) => fact.status === 'CONFIRMED' || fact.status === 'REFUTED').map(({ status: _status, ...fact }) => fact),
+    suspectedFacts: items.filter((fact) => fact.status === 'ASSERTED' || fact.status === 'DISPUTED' || fact.confidence === 'LOW').map(({ status: _status, ...fact }) => fact),
+    unknownFacts: items.filter((fact) => fact.status === 'UNKNOWN' || fact.value === null).map(({ status: _status, ...fact }) => fact)
   };
 }
 
@@ -315,11 +331,19 @@ function parallelWork(snapshot: CaseSnapshot, evaluation: EvaluationResult | nul
   const draftCommunications = snapshot.communications.filter((item) => item.deliveryStatus === 'DRAFT').length;
   const openServices = snapshot.serviceTracks.filter((track) => !['ACCEPTED', 'HANDED_OVER', 'NOT_APPLICABLE'].includes(track.state)).length;
   const dueClocks = (evaluation?.clocks ?? []).filter((clock) => ['DUE_SOON', 'OVERDUE'].includes(clock.currentState)).length;
+  const handoverFacts = snapshot.facts.filter((fact) => fact.status !== 'SUPERSEDED' && fact.key.startsWith('handover.'));
+  const supplierActive = snapshot.facts.some((fact) => fact.status !== 'SUPERSEDED' && fact.key === 'scenario.sup.active' && fact.value === true);
+  const wellbeing = snapshot.facts.find((fact) => fact.status !== 'SUPERSEDED' && fact.key === 'responder.wellbeing');
+  const bcImpact = snapshot.facts.find((fact) => fact.status !== 'SUPERSEDED' && fact.key === 'criticalServiceAffected' && fact.value === true);
   return [
     { id: 'evidence', title: 'Evidence preservation', status: snapshot.evidence.length === 0 ? 'Not started' : volatileEvidence > 0 ? 'Needs attention' : 'In progress', detail: snapshot.evidence.length === 0 ? 'No evidence references recorded.' : `${snapshot.evidence.length} reference${snapshot.evidence.length === 1 ? '' : 's'}; ${volatileEvidence} volatile item${volatileEvidence === 1 ? '' : 's'} need verification.`, attention: volatileEvidence > 0 },
     { id: 'communication', title: 'Stakeholder communication', status: snapshot.communications.length === 0 ? 'Not started' : draftCommunications > 0 ? 'Drafting' : 'Recorded', detail: snapshot.communications.length === 0 ? 'No stakeholder updates recorded.' : `${snapshot.communications.length} communication${snapshot.communications.length === 1 ? '' : 's'}; ${draftCommunications} draft${draftCommunications === 1 ? '' : 's'}.`, attention: draftCommunications > 0 },
     { id: 'recovery', title: 'Service recovery', status: snapshot.serviceTracks.length === 0 ? 'Not started' : openServices > 0 ? 'In progress' : 'Accepted', detail: snapshot.serviceTracks.length === 0 ? 'No services tracked.' : `${snapshot.serviceTracks.length} service${snapshot.serviceTracks.length === 1 ? '' : 's'} tracked; ${openServices} not yet accepted.`, attention: openServices > 0 },
-    { id: 'legal', title: 'Regulatory assessment', status: (evaluation?.clocks.length ?? 0) === 0 ? 'Not assessed' : dueClocks > 0 ? 'Attention needed' : 'Tracked', detail: (evaluation?.clocks.length ?? 0) === 0 ? 'No active regulatory clock assessment.' : `${evaluation?.clocks.length ?? 0} clock${(evaluation?.clocks.length ?? 0) === 1 ? '' : 's'} tracked; ${dueClocks} due soon or overdue.`, attention: dueClocks > 0 }
+    { id: 'legal', title: 'Regulatory assessment', status: (evaluation?.clocks.length ?? 0) === 0 ? 'Not assessed' : dueClocks > 0 ? 'Attention needed' : 'Tracked', detail: (evaluation?.clocks.length ?? 0) === 0 ? 'No active regulatory clock assessment.' : `${evaluation?.clocks.length ?? 0} clock${(evaluation?.clocks.length ?? 0) === 1 ? '' : 's'} tracked; ${dueClocks} due soon or overdue.`, attention: dueClocks > 0 },
+    { id: 'supplier', title: 'Supplier / third party', status: supplierActive ? 'Active coordination needed' : 'Not indicated', detail: supplierActive ? 'A supplier incident type is active; preserve supplier notices, establish contacts and record independent status evidence.' : 'No supplier scenario currently active.', attention: supplierActive },
+    { id: 'continuity', title: 'Business continuity', status: bcImpact ? 'Critical service affected' : 'Not indicated', detail: bcImpact ? 'Critical service impact is confirmed or suspected; align response with continuity ownership, workarounds and recovery priorities.' : 'No critical-service continuity impact currently recorded.', attention: Boolean(bcImpact) },
+    { id: 'handover', title: 'Team / shift handover', status: handoverFacts.length ? 'Recorded' : 'Not recorded', detail: handoverFacts.length ? `${handoverFacts.length} handover/briefing fact${handoverFacts.length === 1 ? '' : 's'} recorded.` : 'No current handover or next-briefing note.', attention: handoverFacts.length === 0 && snapshot.actionInstances.length > 2 },
+    { id: 'wellbeing', title: 'Responder wellbeing / staffing', status: wellbeing ? 'Noted' : 'Not assessed', detail: wellbeing ? String(wellbeing.observation) : 'No fatigue, rotation, staffing or coverage note recorded.', attention: !wellbeing && snapshot.actionInstances.length > 4 }
   ];
 }
 

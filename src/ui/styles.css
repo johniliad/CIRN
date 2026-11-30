@@ -1155,3 +1155,80 @@ pre {
     break-inside: avoid;
   }
 }
+
+/* Stress and accessibility hardening */
+button,
+input,
+select,
+textarea {
+  min-height: 2.75rem;
+}
+
+textarea {
+  min-height: 5rem;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 0.2rem solid var(--accent);
+  outline-offset: 0.15rem;
+}
+
+.action-card-prominent {
+  font-size: 1.03rem;
+  box-shadow: 0 0.35rem 1.2rem rgb(7 94 101 / 0.12);
+}
+
+.action-steps-inline li,
+.compact-list li {
+  line-height: 1.48;
+}
+
+.training-exercise {
+  border-left: 0.35rem solid var(--warning);
+}
+
+@media (max-width: 680px) {
+  .card,
+  .navigator-panel,
+  .action-card,
+  .workflow-form {
+    padding: 0.75rem;
+  }
+
+  .cirn-main {
+    font-size: 1rem;
+  }
+
+  .response-journey {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--surface, #f3f7f8);
+    padding-block: 0.35rem;
+  }
+
+  .navigator-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    background: rgb(255 255 255 / 0.96);
+    box-shadow: 0 -0.2rem 0.8rem rgb(0 0 0 / 0.08);
+    padding-block: 0.65rem;
+  }
+
+  .detail-grid,
+  .incident-status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .traceability-data-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

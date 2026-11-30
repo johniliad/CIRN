@@ -54,6 +54,42 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C01: Compare containment options",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C01: Compare containment options",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C01: Compare containment options",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
         }
       ],
       "supersedes": []
@@ -117,6 +153,30 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C02: Authorize containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C02: Authorize containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
         }
       ],
       "supersedes": []
@@ -168,6 +228,30 @@
           "scope": "C03: Coordinate scoped isolation",
           "verificationLevel": "TOPIC_ALIGNMENT",
           "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C03: Coordinate scoped isolation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C03: Coordinate scoped isolation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
@@ -225,6 +309,30 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C04: Address compromised identities and sessions",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C04: Address compromised identities and sessions",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
         }
       ],
       "supersedes": []
@@ -276,6 +384,42 @@
           "scope": "C05: Protect backups and management planes",
           "verificationLevel": "TOPIC_ALIGNMENT",
           "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C05: Protect backups and management planes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C05: Protect backups and management planes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C05: Protect backups and management planes",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
@@ -333,6 +477,42 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C06: Engage providers and suppliers",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C06: Engage providers and suppliers",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C06: Engage providers and suppliers",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
         }
       ],
       "supersedes": []
@@ -384,6 +564,30 @@
           "scope": "C07: Validate containment effectiveness",
           "verificationLevel": "TOPIC_ALIGNMENT",
           "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C07: Validate containment effectiveness",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C07: Validate containment effectiveness",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
@@ -441,6 +645,42 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "CIRN_DESIGN",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C08: Decide continuity/workaround activation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C08: Decide continuity/workaround activation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C08: Decide continuity/workaround activation",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
         }
       ],
       "supersedes": []
@@ -495,6 +735,30 @@
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C09: Refresh scope after containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C09: Refresh scope after containment",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
         }
       ],
       "supersedes": []
@@ -546,6 +810,30 @@
           "scope": "C10: Reassess containment business/evidence conflicts",
           "verificationLevel": "TOPIC_ALIGNMENT",
           "verifier": "specification research reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S01",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C10: Reassess containment business/evidence conflicts",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
+          "verifiedAt": "2026-11-28T00:00:00Z",
+          "mappingLevel": "TOPIC_ALIGNMENT",
+          "topic": "incident-response"
+        },
+        {
+          "sourceId": "S02",
+          "sourceVersion": "topic-level review 2026-11-28",
+          "articleOrSection": null,
+          "interpretation": "Curated topic alignment only; supports operational response practice but is not a verbatim clause, certification, endorsement or legal conclusion.",
+          "scope": "C10: Reassess containment business/evidence conflicts",
+          "verificationLevel": "TOPIC_ALIGNMENT",
+          "verifier": "CIRN methodology reviewer",
           "verifiedAt": "2026-11-28T00:00:00Z",
           "mappingLevel": "TOPIC_ALIGNMENT",
           "topic": "incident-response"

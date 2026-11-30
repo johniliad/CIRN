@@ -31,6 +31,49 @@ describe('journal correction and invalidation guards', () => {
   });
 });
 
+
+describe('fact correction and lifecycle decisions', () => {
+  it('supersedes the prior fact for the same key and scope while preserving independent scopes', () => {
+    const originalGlobal = makeFact({ key: 'personalDataExposureCredible', value: true, scopeId: null, revision: 1 });
+    const scoped = makeFact({ id: '55555555-5555-4555-8555-555555555556', key: 'personalDataExposureCredible', value: true, scopeId: 'service-a', revision: 1 });
+    const correctedGlobal = makeFact({ id: '55555555-5555-4555-8555-555555555557', key: 'personalDataExposureCredible', value: false, scopeId: null, revision: 2, recordedAt: '2026-01-01T02:00:00.000Z' });
+    const initial = { ...makeSnapshot(), facts: [originalGlobal, scoped] };
+    const event = makeJournalEvent(0, {
+      eventType: 'FACT_RECORDED',
+      payload: { fact: correctedGlobal }
+    });
+    const evolved = applyCaseEvent(initial, event);
+    expect(evolved.facts.find((fact) => fact.id === originalGlobal.id)?.status).toBe('SUPERSEDED');
+    expect(evolved.facts.find((fact) => fact.id === originalGlobal.id)?.supersededByFactId).toBe(correctedGlobal.id);
+    expect(evolved.facts.find((fact) => fact.id === scoped.id)?.status).toBe('CONFIRMED');
+    expect(evolved.facts.find((fact) => fact.id === correctedGlobal.id)?.value).toBe(false);
+  });
+
+  it('connects a declaration decision to declaration metadata and activation when gates permit', () => {
+    const declaration = makeDecision({ kind: 'DECLARATION', title: 'Declare incident', decisionAt: '2026-01-01T01:15:00.000Z' });
+    const event = makeJournalEvent(0, {
+      eventType: 'DECISION_RECORDED',
+      payload: { decision: declaration }
+    });
+    const evolved = applyCaseEvent(makeSnapshot(), event);
+    expect(evolved.incident.declarationDecisionId).toBe(declaration.id);
+    expect(evolved.incident.declaredAt).toBe('2026-01-01T01:15:00.000Z');
+    expect(evolved.incident.status).toBe('ACTIVE');
+  });
+});
+
+
+  it('applies wrapped incident-detail updates for working type and severity metadata', () => {
+    const event = makeJournalEvent(0, {
+      eventType: 'INCIDENT_DETAILS_UPSERTED',
+      payload: { incidentDetails: { workingTypes: ['RANSOMWARE', 'UNKNOWN'], severityAccepted: 'HIGH', shortObservation: 'Updated operational impact.' } }
+    });
+    const evolved = applyCaseEvent(makeSnapshot(), event);
+    expect(evolved.incident.workingTypes).toEqual(['RANSOMWARE', 'UNKNOWN']);
+    expect(evolved.incident.severityAccepted).toBe('HIGH');
+    expect(evolved.incident.shortObservation).toBe('Updated operational impact.');
+  });
+
 describe('emergency deviation invariants', () => {
   it('requires action, urgent reason and review deadline for emergency deviations', () => {
     const snapshot = {

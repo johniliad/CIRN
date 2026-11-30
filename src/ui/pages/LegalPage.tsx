@@ -11,6 +11,7 @@ import type { EntityContext, LegalProfile, SubmissionRecord } from '@/domain/leg
 import { legalPackByKey, loadObligationDefinitions } from '@/legal/packs';
 import { profileFromEvaluation } from '@/legal/applicability';
 import { appendEntity, entityBase } from '@/ui/journal';
+import { makeFact } from '@/ui/facts';
 import { newId } from '@/app/ids';
 
 export function LegalPage(): React.JSX.Element {
@@ -30,6 +31,11 @@ export function LegalPage(): React.JSX.Element {
   const [version, setVersion] = useState('1');
   const [submittedAt, setSubmittedAt] = useState('');
   const [receipt, setReceipt] = useState('');
+  const [euPresence, setEuPresence] = useState('unknown');
+  const [essentialService, setEssentialService] = useState('unknown');
+  const [financialEntity, setFinancialEntity] = useState('unknown');
+  const [personalDataInvolved, setPersonalDataInvolved] = useState('unknown');
+  const [productManufacturer, setProductManufacturer] = useState('unknown');
   const obligations = loadObligationDefinitions();
 
   async function refresh(caseId: string): Promise<void> {
@@ -38,6 +44,43 @@ export function LegalPage(): React.JSX.Element {
     setSnapshot(loaded); setEvaluation(evaluated);
   }
   useEffect(() => { if (id) void refresh(id).catch((error: Error) => setMessage(error.message)); }, [id]);
+
+  function guidedProfiles(): readonly string[] {
+    const profiles: string[] = [];
+    if ((euPresence !== 'no' && essentialService !== 'no') || essentialService === 'yes') profiles.push('NIS2');
+    if (financialEntity === 'yes') profiles.push('DORA');
+    if (personalDataInvolved !== 'no') profiles.push('GDPR');
+    if (productManufacturer === 'yes') profiles.push('CRA');
+    return [...new Set(profiles)];
+  }
+
+  async function recordGuidedTriage(): Promise<void> {
+    if (!snapshot) return;
+    const now = new Date().toISOString();
+    const answers = [
+      ['legal.prescreen.euPresence', euPresence, 'Does the entity operate in or provide services into the EU/EEA?'],
+      ['legal.prescreen.essentialOrImportantService', essentialService, 'Could the entity provide an essential, important, critical or continuity-relevant service?'],
+      ['legal.prescreen.financialEntity', financialEntity, 'Is the entity part of the regulated financial sector?'],
+      ['legal.prescreen.personalDataInvolved', personalDataInvolved, 'Could personal data be exposed, altered, unavailable or otherwise affected?'],
+      ['legal.prescreen.productManufacturer', productManufacturer, 'Is the entity a manufacturer or responsible digital-product actor?']
+    ] as const;
+    try {
+      let next = snapshot;
+      for (const [key, value, observation] of answers) {
+        next = await appendEntity(next, {
+          eventType: 'FACT_RECORDED',
+          key: 'fact',
+          entity: makeFact(next, { key, value, observation: `Guided regulatory pre-screen answer — ${observation}: ${value}.`, confidence: value === 'unknown' ? 'UNKNOWN' : 'MEDIUM', now })
+        });
+      }
+      const suggested = guidedProfiles();
+      if (suggested[0]) setProfileKey(suggested[0]);
+      if (personalDataInvolved === 'yes' || essentialService === 'yes' || financialEntity === 'yes') setTrigger('POSSIBLE');
+      setMessage(`Guided pre-screen recorded. Suggested reviewer worksheet${suggested.length === 1 ? '' : 's'}: ${suggested.length ? suggested.join(', ') : 'none indicated; unknowns may still require review'}. This is not a legal conclusion.`);
+    } catch (error) {
+      setMessage(`Not saved — please retry. ${error instanceof Error ? error.message : ''}`);
+    }
+  }
 
   async function assessProfile(): Promise<void> {
     if (!snapshot) return;
@@ -93,6 +136,28 @@ export function LegalPage(): React.JSX.Element {
   return <main className="cirn-main">
     <p className="cirn-eyebrow">Explicit legal assessment</p><h1>Regulatory applicability and clocks</h1>
     <p>Profiles are assessment inputs, not automated legal conclusions. Anchors, original input, timezone, uncertainty, sent versions and receipts must be verified.</p>
+    <section className="card attention-panel" aria-labelledby="legal-quick-title">
+      <h2 id="legal-quick-title">Do this in order</h2>
+      <ol className="compact-list">
+        <li>Check whether any calculated clock is already due or overdue; escalate that first.</li>
+        <li>Record only the assessor-owned applicability facts you know. Uncertainty is acceptable.</li>
+        <li>Record the anchor timestamp exactly as evidenced; do not invent precision.</li>
+        <li>After the organization sends anything externally, record version, channel, actual time and receipt here.</li>
+      </ol>
+      <div className="quick-update" data-testid="guided-regulatory-triage">
+        <h3>Guided pre-screen — answer what you know</h3>
+        <div className="form-grid">
+          <label>EU/EEA operations or services<select value={euPresence} onChange={(event) => setEuPresence(event.target.value)}><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+          <label>Essential/important/critical service<select value={essentialService} onChange={(event) => setEssentialService(event.target.value)}><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+          <label>Regulated financial entity<select value={financialEntity} onChange={(event) => setFinancialEntity(event.target.value)}><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+          <label>Personal data may be affected<select value={personalDataInvolved} onChange={(event) => setPersonalDataInvolved(event.target.value)}><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+          <label>Digital-product manufacturer/responsible actor<select value={productManufacturer} onChange={(event) => setProductManufacturer(event.target.value)}><option value="unknown">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+        </div>
+        <button type="button" onClick={() => void recordGuidedTriage()}>Record pre-screen and suggest worksheet</button>
+        <p><strong>Suggested reviewer worksheets:</strong> {guidedProfiles().length ? guidedProfiles().join(', ') : 'None indicated yet — unknown answers still require reviewer judgment.'}</p>
+      </div>
+    </section>
+    <section aria-labelledby="legal-clocks-title"><h2 id="legal-clocks-title">Calculated clocks</h2><DeadlineList clocks={evaluation?.clocks ?? []} zone="UTC" /></section>
     <form className="card" onSubmit={(event) => { event.preventDefault(); void assessProfile().catch((error: Error) => setMessage(error.message)); }}>
       <h2>Applicability worksheet</h2>
       <label>Legal entity name<input value={entityName} onChange={(e) => setEntityName(e.target.value)} required /></label>
@@ -118,7 +183,6 @@ export function LegalPage(): React.JSX.Element {
       <button type="submit">Record submission metadata</button>
       <ul>{snapshot.submissions.map((submission) => <li key={submission.id}>{submission.obligationId}: version {submission.contentVersion}, {submission.acknowledgementMeaning}</li>)}</ul>
     </form>
-    <section aria-labelledby="legal-clocks-title"><h2 id="legal-clocks-title">Calculated clocks</h2><DeadlineList clocks={evaluation?.clocks ?? []} zone="UTC" /></section>
     <p role="status">{message}</p>
   </main>;
 }

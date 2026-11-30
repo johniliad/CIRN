@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { HashRouter, Link, Route, Routes } from 'react-router';
 import { APP_NAME, OFFLINE_STATUS_LABELS } from '@/app/constants';
 import type { OfflineManifest } from '@/offline/manifest';
 import { checkOfflineReadiness, installOfflineBundle, type OfflineReadiness } from '@/offline/readiness';
-import { IncidentPage } from '@/ui/pages/IncidentPage';
-import { LegalPage } from '@/ui/pages/LegalPage';
-import { PreparationPage } from '@/ui/pages/PreparationPage';
-import { SettingsPage } from '@/ui/pages/SettingsPage';
 import { StartPage } from '@/ui/pages/StartPage';
-import { TrainingPage } from '@/ui/pages/TrainingPage';
+
+const IncidentPage = lazy(() => import('@/ui/pages/IncidentPage').then((module) => ({ default: module.IncidentPage })));
+const LegalPage = lazy(() => import('@/ui/pages/LegalPage').then((module) => ({ default: module.LegalPage })));
+const PreparationPage = lazy(() => import('@/ui/pages/PreparationPage').then((module) => ({ default: module.PreparationPage })));
+const SettingsPage = lazy(() => import('@/ui/pages/SettingsPage').then((module) => ({ default: module.SettingsPage })));
+const TrainingPage = lazy(() => import('@/ui/pages/TrainingPage').then((module) => ({ default: module.TrainingPage })));
 
 const OFFLINE_STATUS_HELP: Record<OfflineReadiness, string> = {
   NOT_INSTALLED: 'The offline bundle has not been completely downloaded and verified yet.',
@@ -67,6 +68,7 @@ export function App(): React.JSX.Element {
             </nav>
           </div>
         </header>
+        <Suspense fallback={<main className="cirn-main"><p role="status">Loading CIRN workspace…</p></main>}>
         <Routes>
           <Route path="/" element={<StartPage />} />
           <Route path="/start" element={<StartPage />} />
@@ -76,6 +78,7 @@ export function App(): React.JSX.Element {
           <Route path="/case/:id/legal" element={<LegalPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>
+        </Suspense>
       </div>
     </HashRouter>
   );

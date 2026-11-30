@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import type { ActionDefinition } from '@/domain/actionTypes';
 import type { CaseSnapshot } from '@/domain/types';
-import { CORE_FACT_QUESTIONS, NAVIGATOR_STAGES, factLabel, latestFact, type FactAnswer, type NavigatorModel, type NavigatorStageId, type NavigatorStageStatus, type TimelineEntry } from '@/navigator/model';
+import { CORE_FACT_QUESTIONS, NAVIGATOR_STAGES, factLabel, factPresentation, latestFact, type FactAnswer, type NavigatorModel, type NavigatorStageId, type NavigatorStageStatus, type TimelineEntry } from '@/navigator/model';
 import { buildNistTraceability } from '@/navigator/traceability';
 
 export function ResponseJourney({ model, selectedStage, onSelect }: { model: NavigatorModel; selectedStage: NavigatorStageId; onSelect: (stage: NavigatorStageId) => void }): React.JSX.Element {
@@ -10,18 +10,18 @@ export function ResponseJourney({ model, selectedStage, onSelect }: { model: Nav
       <h2 id="journey-title">Response journey</h2>
       <div className="journey-track" role="list">
         {model.stages.map((stage, index) => (
-          <button
-            type="button"
-            role="listitem"
-            key={stage.definition.id}
-            className={`journey-stage ${stage.definition.id === model.currentStage.id ? 'current' : ''} ${stage.definition.id === selectedStage ? 'selected' : ''}`}
-            onClick={() => onSelect(stage.definition.id)}
-            aria-current={stage.definition.id === model.currentStage.id ? 'step' : undefined}
-          >
-            <span className="journey-index">{stage.status === 'COMPLETE' ? '✓' : index + 1}</span>
-            <span className="journey-name">{stage.definition.shortTitle}</span>
-            <span className="journey-status">{stage.status.replaceAll('_', ' ').toLowerCase()}</span>
-          </button>
+          <div role="listitem" key={stage.definition.id}>
+            <button
+              type="button"
+              className={`journey-stage ${stage.definition.id === model.currentStage.id ? 'current' : ''} ${stage.definition.id === selectedStage ? 'selected' : ''}`}
+              onClick={() => onSelect(stage.definition.id)}
+              aria-current={stage.definition.id === model.currentStage.id ? 'step' : undefined}
+            >
+              <span className="journey-index">{stage.status === 'COMPLETE' ? '✓' : index + 1}</span>
+              <span className="journey-name">{stage.definition.shortTitle}</span>
+              <span className="journey-status">{stage.status.replaceAll('_', ' ').toLowerCase()}</span>
+            </button>
+          </div>
         ))}
       </div>
       <p className="journey-note">Incident response is iterative. You can inspect or update any area; the journey does not force linear completion.</p>
@@ -56,27 +56,35 @@ function currentAnswer(snapshot: CaseSnapshot, key: string): FactAnswer | '' {
   return fact.value === false ? 'false' : 'true';
 }
 
-export function QuickFactPanel({ snapshot, onAnswer }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void> }): React.JSX.Element {
+export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [] }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void>; priorityKeys?: readonly string[] }): React.JSX.Element {
+  const ordered = [...CORE_FACT_QUESTIONS].sort((left, right) => {
+    const leftIndex = priorityKeys.indexOf(left.key);
+    const rightIndex = priorityKeys.indexOf(right.key);
+    return (leftIndex === -1 ? 999 : leftIndex) - (rightIndex === -1 ? 999 : rightIndex);
+  });
+  const priorityCount = Math.max(1, Math.min(3, priorityKeys.length || 3));
+  const primary = ordered.slice(0, priorityCount);
+  const secondary = ordered.slice(priorityCount);
+  const renderQuestion = (question: (typeof CORE_FACT_QUESTIONS)[number]): React.JSX.Element => {
+    const current = currentAnswer(snapshot, question.key);
+    return (
+      <div className="quick-fact" key={question.key}>
+        <span>{question.label}</span>
+        <div className="answer-buttons" aria-label={question.label}>
+          <button type="button" className={current === 'true' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'true')}>Yes</button>
+          <button type="button" className={current === 'false' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'false')}>No</button>
+          <button type="button" className={current === 'suspected' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'suspected')}>Suspected</button>
+          <button type="button" className={current === 'unknown' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'unknown')}>I don’t know yet</button>
+        </div>
+      </div>
+    );
+  };
   return (
     <section className="navigator-panel" aria-labelledby="quick-facts-title">
-      <h2 id="quick-facts-title">Critical unknowns</h2>
-      <p>Answer only what you know. “Suspected” and “I don’t know yet” are safe answers.</p>
-      <div className="quick-fact-list">
-        {CORE_FACT_QUESTIONS.map((question) => {
-          const current = currentAnswer(snapshot, question.key);
-          return (
-            <div className="quick-fact" key={question.key}>
-              <span>{question.label}</span>
-              <div className="answer-buttons" aria-label={question.label}>
-                <button type="button" className={current === 'true' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'true')}>Yes</button>
-                <button type="button" className={current === 'false' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'false')}>No</button>
-                <button type="button" className={current === 'suspected' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'suspected')}>Suspected</button>
-                <button type="button" className={current === 'unknown' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'unknown')}>I don’t know yet</button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <h2 id="quick-facts-title">Most important unknowns</h2>
+      <p>Answer only what you know. “Suspected” and “I don’t know yet” are safe answers; CIRN does not treat unknown as “no”.</p>
+      <div className="quick-fact-list">{primary.map(renderQuestion)}</div>
+      {secondary.length ? <details className="all-questions"><summary>Show all critical questions ({secondary.length} more)</summary><div className="quick-fact-list">{secondary.map(renderQuestion)}</div></details> : null}
     </section>
   );
 }
@@ -88,15 +96,15 @@ export function IncidentSnapshotPanel({ model }: { model: NavigatorModel }): Rea
       <div className="snapshot-grid">
         <div>
           <h3>We know</h3>
-          {model.knownFacts.length ? <ul>{model.knownFacts.slice(0, 5).map((fact) => <li key={fact.key}>{fact.label}</li>)}</ul> : <p>No confirmed facts recorded yet.</p>}
+          {model.knownFacts.length ? <ul>{model.knownFacts.slice(0, 5).map((fact) => <li key={`${fact.scopeId ?? 'global'}:${fact.key}`}>{factPresentation(fact)}</li>)}</ul> : <p>No confirmed facts recorded yet.</p>}
         </div>
         <div>
           <h3>We suspect</h3>
-          {model.suspectedFacts.length ? <ul>{model.suspectedFacts.slice(0, 5).map((fact) => <li key={fact.key}>{fact.label}</li>)}</ul> : <p>No suspected facts recorded yet.</p>}
+          {model.suspectedFacts.length ? <ul>{model.suspectedFacts.slice(0, 5).map((fact) => <li key={`${fact.scopeId ?? 'global'}:${fact.key}`}>{factPresentation(fact)}</li>)}</ul> : <p>No suspected facts recorded yet.</p>}
         </div>
         <div>
           <h3>We don’t know yet</h3>
-          {model.unknownFacts.length ? <ul>{model.unknownFacts.slice(0, 5).map((fact) => <li key={fact.key}>{fact.label}</li>)}</ul> : <p>Important unknowns will appear here when recorded.</p>}
+          {model.unknownFacts.length ? <ul>{model.unknownFacts.slice(0, 5).map((fact) => <li key={`${fact.scopeId ?? 'global'}:${fact.key}`}>{factPresentation(fact)}</li>)}</ul> : <p>Important unknowns will appear here when recorded.</p>}
         </div>
       </div>
     </section>
@@ -109,11 +117,11 @@ export function ParallelWorkPanel({ model }: { model: NavigatorModel }): React.J
       <h2 id="parallel-title">Active parallel work</h2>
       <div className="parallel-grid">
         {model.parallelWork.map((item) => (
-          <article className={item.attention ? 'parallel-item attention' : 'parallel-item'} key={item.id}>
-            <h3>{item.title}</h3>
-            <strong>{item.status}</strong>
+          <details className={item.attention ? 'parallel-item attention' : 'parallel-item'} key={item.id}>
+            <summary><h3>{item.title}</h3><strong>{item.status}</strong></summary>
             <p>{item.detail}</p>
-          </article>
+            <p className="muted">Open the relevant operational panel below to assign ownership, record the next milestone, or update the workstream state.</p>
+          </details>
         ))}
       </div>
     </section>

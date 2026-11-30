@@ -64,6 +64,15 @@ export class ExerciseClock implements Clock {
     this.resumedMonotonicMs = this.monotonicMs();
   }
 
+  reset(startUtc: string): void {
+    const parsed = Date.parse(startUtc);
+    if (Number.isNaN(parsed)) throw new Error('Exercise clock reset requires a valid start instant.');
+    this.logicalMs = parsed;
+    this.resumedMonotonicMs = this.monotonicMs();
+    this.speed = 1;
+    this.paused = false;
+  }
+
   private currentMs(): number {
     return this.paused ? this.logicalMs : this.logicalMs + (this.monotonicMs() - this.resumedMonotonicMs) * this.speed;
   }

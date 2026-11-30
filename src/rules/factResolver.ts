@@ -15,11 +15,11 @@ export function factKeyFromPath(path: string): string {
 export function resolveFact(snapshot: CaseSnapshot, path: string): Fact | undefined {
   const key = factKeyFromPath(path);
   const candidates = snapshot.facts.filter((fact) => fact.key === key && fact.status !== 'SUPERSEDED');
-  return candidates.toSorted((left, right) => right.revision - left.revision || left.recordedAt.localeCompare(right.recordedAt))[0];
+  return candidates.toSorted((left, right) => (left.scopeId === null ? 0 : 1) - (right.scopeId === null ? 0 : 1) || right.revision - left.revision || left.recordedAt.localeCompare(right.recordedAt))[0];
 }
 
 export function factTruth(fact: Fact | undefined): Truth {
   if (!fact || fact.value === null || fact.value === undefined) return 'UNKNOWN';
-  if (fact.status === 'ASSERTED' || fact.status === 'CONFIRMED') return 'TRUE';
+  if (fact.status === 'CONFIRMED' || fact.status === 'REFUTED') return 'TRUE';
   return 'UNKNOWN';
 }

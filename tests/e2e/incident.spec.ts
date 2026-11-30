@@ -85,6 +85,51 @@ test.describe('stress-first incident navigator', () => {
     await expect(page.locator('.you-are-here')).toBeVisible();
   });
 
+
+  test('supports stress-friendly operational panels, service acceptance gates and accessible form structure', async ({ page }) => {
+    await createCase(page, 'Operational workflow incident');
+
+    await page.getByRole('button', { name: /Recognize/ }).click();
+    const impactPanel = page.getByTestId('incident-impact-editor');
+    await impactPanel.locator('summary').click();
+    await impactPanel.getByLabel('Affected services — count or estimate').fill('2');
+    await impactPanel.getByLabel('Affected users/assets — count or estimate').fill('14');
+    await impactPanel.getByLabel('Current operational impact').fill('Finance workstation unavailable; identity trust and recovery scope remain uncertain.');
+    await impactPanel.getByRole('button', { name: 'Save incident assessment' }).click();
+    await expect(impactPanel.getByText(/type, scope and impact saved/)).toBeVisible();
+
+    const teamPanel = page.getByTestId('team-handover-panel');
+    await teamPanel.locator('summary').click();
+    await teamPanel.getByLabel('Local responder name').fill('Incident commander');
+    await teamPanel.getByLabel('Shift handover / current objective').fill('Contain the affected workstation, preserve volatile evidence, brief operations in 30 minutes.');
+    await teamPanel.getByLabel('Staffing / wellbeing note').fill('Responder has been active for six hours; deputy should be identified.');
+    await teamPanel.getByRole('button', { name: 'Save team / handover' }).click();
+    await expect(teamPanel.getByText(/Team and handover information saved/)).toBeVisible();
+
+    await page.getByRole('button', { name: /Recover/ }).click();
+    const servicePanel = page.getByTestId('service-recovery-panel');
+    await servicePanel.getByLabel('Service name').fill('Finance workstation');
+    await servicePanel.getByRole('button', { name: 'Add service' }).click();
+    await expect(servicePanel.getByText(/Service Finance workstation added/)).toBeVisible();
+    await servicePanel.getByTestId('service-select').selectOption({ label: 'Finance workstation' });
+    await servicePanel.getByLabel('Recovery state').selectOption('ACCEPTED');
+    await servicePanel.getByLabel('Validation evidence / acceptance rationale').fill('Rebuild completed; EDR, logging, restore test and business function checks passed.');
+    await servicePanel.getByRole('button', { name: 'Save recovery state' }).click();
+    await expect(servicePanel.getByText(/updated to accepted/)).toBeVisible();
+
+    const unlabeledInputs = await page.locator('input:not([aria-label]):not([aria-labelledby]):not([id]), textarea:not([aria-label]):not([aria-labelledby]):not([id]), select:not([aria-label]):not([aria-labelledby]):not([id])').evaluateAll((elements) => elements.filter((element) => {
+      const label = element.closest('label');
+      const described = element.getAttribute('aria-describedby');
+      return !label && !described;
+    }).length);
+    expect(unlabeledInputs).toBe(0);
+
+    await page.getByRole('button', { name: 'Status Report', exact: true }).click();
+    await page.getByRole('button', { name: 'Generate status report' }).click();
+    await expect(page.getByTestId('markdown-report')).toContainText('Finance workstation');
+    await expect(page.getByTestId('markdown-report')).toContainText('Responder wellbeing');
+  });
+
   test('keeps methodology precise, traceable and separate from the operational workflow', async ({ page }) => {
     await createCase(page, 'Methodology review incident');
 

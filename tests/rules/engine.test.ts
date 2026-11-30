@@ -138,6 +138,14 @@ describe('deterministic recommendation engine', () => {
     expect(privacy?.whyNow).not.toContain('FALSE');
   });
 
+  it('does not silently treat a suspected answer as confirmed truth', () => {
+    const suspected = { ...booleanFact(1, 'safetyConsequenceCredible', true), status: 'ASSERTED' as const, confidence: 'LOW' as const };
+    const result = evaluate(makeSnapshot({ facts: [suspected] }), baselinePack(), undefined, clock);
+    const safety = result.recommendations.find((item) => item.explanation.ruleId === 'R-SAFE-01');
+    expect(safety?.explanation.unknownPaths).toEqual(['facts.safetyConsequenceCredible']);
+    expect(result.questions.some((question) => question.ruleId === 'R-SAFE-01')).toBe(true);
+  });
+
   it('does not propose a rule when its fact is explicitly false', () => {
     const result = evaluate(makeSnapshot({ facts: [booleanFact(1, 'safetyConsequenceCredible', false)] }), baselinePack(), undefined, clock);
     expect(result.recommendations.some((item) => item.explanation.ruleId === 'R-SAFE-01')).toBe(false);

@@ -1,41 +1,57 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import type { ActionInstance, CaseSnapshot, Fact, ServiceTrack } from '@/domain/types';
+import type { CaseSnapshot, Fact } from '@/domain/types';
 import { actionStatusLabel, actionWorkArea, buildNavigatorModel, buildTimeline, CORE_FACT_QUESTIONS, NAVIGATOR_STAGES, type FactAnswer, type NavigatorActionItem, type NavigatorStageId, type NavigatorStageStatus } from '@/navigator/model';
 import { loadBundledPack } from '@/packs';
 import { renderMarkdownReport } from '@/reports/render';
-import { instantiateAction } from '@/rules/instances';
 import type { EvaluationResult } from '@/rules/engine';
 import { makeCaseService } from '@/services/caseService';
+import { recordActionUpdate } from '@/services/actionUpdates';
 import { loadLocalJournalEvents } from '@/storage/cases';
 import { SystemClock } from '@/time/clock';
 import { exerciseClock } from '@/training/session';
-import { ActionCard, type ActionUpdateInput } from '@/ui/components/ActionCard';
-import { DeadlineList } from '@/ui/components/DeadlineList';
+import { ActionCard, completionState, type ActionUpdateInput } from '@/ui/components/ActionCard';
+import { BulkWorkRecorder } from '@/ui/components/BulkWorkRecorder';
 import { IncidentSnapshotPanel, MethodologyPanel, OpenItemsSummary, ParallelWorkPanel, QuickFactPanel, ResponseJourney, StageStatusControl, TimelineList, factAnswerLabel } from '@/ui/components/NavigatorPanels';
-import { CommunicationRecorder, CorrectiveActionRecorder, DecisionRecorder, EvidenceRecorder } from '@/ui/components/WorkflowForms';
-import { appendEntity, entityBase } from '@/ui/journal';
+import { BlockerResolutionPanel, ClosureLearningPanel, CommunicationsPanel, CorrectionPanel, EvidencePanel, IncidentImpactEditor, RegulatorySummaryPanel, ServiceRecoveryPanel, TeamHandoverPanel, TimelineNotePanel, TrainingExercisePanel } from '@/ui/components/OperationalPanels';
+import { DecisionRecorder } from '@/ui/components/WorkflowForms';
+import { appendEntity } from '@/ui/journal';
+import { makeFact } from '@/ui/facts';
+import { guidanceForAction } from '@/navigator/guidance';
 
 const pack = loadBundledPack();
 type CaseView = 'navigator' | 'timeline' | 'actions' | 'report' | 'methodology';
-
-function actionResultText(input: ActionUpdateInput): string {
-  return [
-    input.outcome,
-    input.note ? `Note: ${input.note}` : '',
-    input.evidenceReference ? `Reference: ${input.evidenceReference}` : '',
-    input.performedBy ? `Performed by: ${input.performedBy}` : ''
-  ].filter(Boolean).join('\n');
-}
-
-function completionState(outcome: string): ActionInstance['state'] {
-  return outcome === 'Partially done' ? 'IN_PROGRESS' : outcome === 'Could not complete' ? 'BLOCKED' : outcome === 'Not applicable' ? 'NOT_APPLICABLE' : 'COMPLETED';
-}
 
 function localTimeInput(): string {
   const now = new Date();
   now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
   return now.toISOString().slice(0, 16);
+}
+
+function manualItem(snapshot: CaseSnapshot, actionId: string): NavigatorActionItem | null {
+  const definition = pack.actions.find((action) => action.id === actionId);
+  if (!definition) return null;
+  const existing = snapshot.actionInstances.find((candidate) => candidate.actionDefinitionId === definition.id) ?? null;
+  return {
+    key: existing?.occurrenceKey ?? `recording:${definition.id}`,
+    actionDefinitionId: definition.id,
+    title: definition.title,
+    stage: actionWorkArea(definition),
+    state: existing?.state ?? 'PROPOSED',
+    statusLabel: actionStatusLabel(existing?.state ?? 'PROPOSED'),
+    urgency: definition.urgency,
+    ownerRole: definition.ownerRole,
+    why: 'Recorded manually by the responder.',
+    expectedOutcome: definition.completionChecks[0] ?? 'A recorded operational result.',
+    steps: guidanceForAction(definition).steps,
+    completionProof: guidanceForAction(definition).completionProof,
+    cautions: guidanceForAction(definition).cautions,
+    preconditions: [],
+    evidenceRequirements: definition.evidenceKinds,
+    instance: existing,
+    recommendation: null,
+    staleReason: null
+  };
 }
 
 function RapidActionRecorder({ snapshot, onSave }: { snapshot: CaseSnapshot; onSave: (item: NavigatorActionItem, input: ActionUpdateInput) => Promise<void> }): React.JSX.Element {
@@ -54,28 +70,11 @@ function RapidActionRecorder({ snapshot, onSave }: { snapshot: CaseSnapshot; onS
 
   async function save(): Promise<void> {
     if (!definition) return;
+    const item = manualItem(snapshot, definition.id);
+    if (!item) return;
     setSaving(true);
     setMessage('');
     try {
-      const existing = snapshot.actionInstances.find((candidate) => candidate.actionDefinitionId === definition.id) ?? null;
-      const item: NavigatorActionItem = {
-        key: existing?.occurrenceKey ?? `manual:${definition.id}`,
-        actionDefinitionId: definition.id,
-        title: definition.title,
-        stage: actionWorkArea(definition),
-        state: existing?.state ?? 'PROPOSED',
-        statusLabel: actionStatusLabel(existing?.state ?? 'PROPOSED'),
-        urgency: definition.urgency,
-        ownerRole: definition.ownerRole,
-        why: 'Recorded manually by the responder.',
-        expectedOutcome: definition.completionChecks[0] ?? 'A recorded operational result.',
-        steps: definition.steps,
-        preconditions: [],
-        evidenceRequirements: definition.evidenceKinds,
-        instance: existing,
-        recommendation: null,
-        staleReason: null
-      };
       await onSave(item, {
         state: completionState(outcome),
         outcome,
@@ -84,7 +83,9 @@ function RapidActionRecorder({ snapshot, onSave }: { snapshot: CaseSnapshot; onS
         performedAt: performedAt ? new Date(performedAt).toISOString() : null,
         performedBy,
         blockedReason: outcome === 'Could not complete' ? blockedReason : '',
-        reviewAt: null
+        reviewAt: null,
+        deferRisk: '',
+        followUpRequired: outcome === 'Done — follow-up required'
       });
       setMessage('Saved. CIRN recalculated the current position.');
       setNote('');
@@ -99,7 +100,7 @@ function RapidActionRecorder({ snapshot, onSave }: { snapshot: CaseSnapshot; onS
   return (
     <form className="quick-update" aria-labelledby="rapid-record-title" onSubmit={(event) => { event.preventDefault(); void save(); }}>
       <h3 id="rapid-record-title">Record what has already happened</h3>
-      <p>Use this when work was performed before opening CIRN or outside the current recommendation list. You can record partial completion, failure, uncertainty or not-applicable work.</p>
+      <p>Use this when work was performed before opening CIRN or outside the current recommendation list. Partial completion, failure, uncertainty and not-applicable outcomes are all valid operational records.</p>
       <div className="form-grid">
         <label>Response area
           <select value={stage} onChange={(event) => { setStage(event.target.value as NavigatorStageId); setActionId(''); }}>
@@ -138,6 +139,8 @@ function RapidActionRecorder({ snapshot, onSave }: { snapshot: CaseSnapshot; onS
           </label>
         ) : null}
       </div>
+      {outcome === 'Not applicable' ? <p className="attention-text">Use the note to explain why this is not applicable to this incident or scope.</p> : null}
+      {outcome === 'Done — follow-up required' ? <p className="attention-text">Use the note to describe the remaining follow-up; CIRN will expose it in facts, timeline and report.</p> : null}
       <label>Short note — optional<textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder="Result, uncertainty, scope or follow-up" /></label>
       <label>Evidence or reference — optional<input value={evidenceReference} onChange={(event) => setEvidenceReference(event.target.value)} placeholder="Ticket, repository item, log location" /></label>
       <div className="form-grid">
@@ -150,88 +153,52 @@ function RapidActionRecorder({ snapshot, onSave }: { snapshot: CaseSnapshot; onS
   );
 }
 
-function ServiceRecoveryPanel({ snapshot, onSaved }: { snapshot: CaseSnapshot; onSaved: (next: CaseSnapshot) => void }): React.JSX.Element {
-  const [serviceName, setServiceName] = useState('');
-  const [trackId, setTrackId] = useState('');
-  const [trackState, setTrackState] = useState<ServiceTrack['state']>('RECOVERY_IN_PROGRESS');
-  const [acceptanceNote, setAcceptanceNote] = useState('');
-  const [message, setMessage] = useState('');
-
-  async function addServiceTrack(): Promise<void> {
-    if (!serviceName.trim()) return;
-    const base = entityBase(snapshot);
-    const serviceTrack: ServiceTrack = {
-      id: base.id, schemaVersion: 1, createdAt: base.createdAt, updatedAt: base.updatedAt, caseMode: snapshot.incident.caseMode, provenance: base.provenance,
-      caseId: snapshot.incident.id, serviceName: serviceName.trim(), serviceReference: null, criticality: 'UNKNOWN', state: 'IDENTIFIED', containmentPosition: 'Not yet assessed.', restorationBasis: 'Not yet assessed.', identityTrustAssessment: 'Unknown.', functionalCheckResult: 'Not tested.', securityControlCheckResult: 'Not tested.', reconciliationResult: 'Not assessed.', monitoringOwnerActorId: null, technicalAcceptanceDecisionId: null, businessAcceptanceDecisionId: null, residualRisk: 'Unknown.', rollbackPlan: 'Not defined.', escalationTriggers: []
-    };
-    const next = await appendEntity(snapshot, { eventType: 'SERVICE_TRACK_UPSERTED', key: 'serviceTrack', entity: serviceTrack });
-    onSaved(next);
-    setServiceName('');
-    setMessage(`Service ${serviceTrack.serviceName} added.`);
-  }
-
-  async function updateServiceTrack(): Promise<void> {
-    const track = snapshot.serviceTracks.find((candidate) => candidate.id === trackId);
-    if (!track) return;
-    const nextTrack: ServiceTrack = { ...track, state: trackState, functionalCheckResult: acceptanceNote || track.functionalCheckResult, securityControlCheckResult: acceptanceNote || track.securityControlCheckResult, reconciliationResult: acceptanceNote || track.reconciliationResult, updatedAt: new Date().toISOString() };
-    const next = await appendEntity(snapshot, { eventType: 'SERVICE_TRACK_UPSERTED', key: 'serviceTrack', entity: nextTrack });
-    onSaved(next);
-    setMessage(`Service ${track.serviceName} updated to ${trackState.replaceAll('_', ' ')}.`);
-  }
-
-  return (
-    <div className="operational-records">
-      <div className="form-grid">
-        <label>Service name<input value={serviceName} onChange={(event) => setServiceName(event.target.value)} placeholder="Identity, email, customer portal" /></label>
-        <button type="button" disabled={!serviceName.trim()} onClick={() => void addServiceTrack().catch((error: Error) => setMessage(error.message))}>Add service</button>
-      </div>
-      {snapshot.serviceTracks.length ? (
-        <div className="quick-update">
-          <label>Service<select data-testid="service-select" value={trackId} onChange={(event) => setTrackId(event.target.value)}><option value="">Select service</option>{snapshot.serviceTracks.map((track) => <option key={track.id} value={track.id}>{track.serviceName}</option>)}</select></label>
-          <label>Recovery state<select value={trackState} onChange={(event) => setTrackState(event.target.value as ServiceTrack['state'])}><option value="RECOVERY_IN_PROGRESS">Recovery in progress</option><option value="MONITORING">Monitoring</option><option value="ACCEPTED">Accepted</option><option value="HANDED_OVER">Handed over</option><option value="CONTAINED">Contained</option><option value="NOT_APPLICABLE">Not applicable</option></select></label>
-          <label>Validation evidence<input value={acceptanceNote} onChange={(event) => setAcceptanceNote(event.target.value)} placeholder="Functional, security and reconciliation checks" /></label>
-          <button type="button" disabled={!trackId} onClick={() => void updateServiceTrack().catch((error: Error) => setMessage(error.message))}>Save recovery state</button>
-        </div>
-      ) : null}
-      {snapshot.serviceTracks.length ? <ul className="compact-list">{snapshot.serviceTracks.map((track) => <li key={track.id}>{track.serviceName}: {track.state.replaceAll('_', ' ').toLowerCase()}</li>)}</ul> : null}
-      <p role="status">{message}</p>
-    </div>
-  );
-}
-
 function OperationalRecords({ stage, snapshot, evaluation, onSaved }: { stage: NavigatorStageId; snapshot: CaseSnapshot; evaluation: EvaluationResult | null; onSaved: (next: CaseSnapshot) => void }): React.JSX.Element {
   return (
     <div className="operational-details">
       {stage === 'recognize' ? (
-        <details><summary>Record declaration or dismissal</summary><DecisionRecorder snapshot={snapshot} kind="DECLARATION" title="Declare or dismiss the incident" help="A declaration starts coordinated response. If this is a false positive, record why instead of silently abandoning the case." onSaved={onSaved} /></details>
+        <>
+          <IncidentImpactEditor snapshot={snapshot} evaluation={evaluation} onSaved={onSaved} />
+          <TeamHandoverPanel snapshot={snapshot} onSaved={onSaved} />
+          <details className="operational-section"><summary>Record incident declaration</summary><DecisionRecorder snapshot={snapshot} kind="DECLARATION" title="Declare the incident" help="A declaration starts coordinated response and activates the incident when the required triage conditions are met." onSaved={onSaved} /></details>
+          <details className="operational-section"><summary>Record dismissal as false positive or non-incident</summary><DecisionRecorder snapshot={snapshot} kind="DISMISSAL" title="Dismiss the incident" help="Use this only when the reported event is ruled out or does not meet the organization's incident definition. Record why rather than silently abandoning the case." onSaved={onSaved} /></details>
+        </>
       ) : null}
       {stage === 'triage' ? (
         <>
-          <details><summary>Record stakeholder communication</summary><CommunicationRecorder snapshot={snapshot} onSaved={onSaved} /></details>
-          <details><summary>Regulatory clocks and worksheet</summary><DeadlineList clocks={evaluation?.clocks ?? []} zone="UTC" /><p><Link to={`/case/${snapshot.incident.id}/legal`}>Open detailed regulatory worksheet</Link></p></details>
+          <CommunicationsPanel snapshot={snapshot} onSaved={onSaved} />
+          <RegulatorySummaryPanel snapshot={snapshot} evaluation={evaluation} />
         </>
       ) : null}
-      {stage === 'understand' ? (
-        <>
-          <details><summary>Register evidence preservation</summary><EvidenceRecorder snapshot={snapshot} onSaved={onSaved} /></details>
-          {snapshot.evidence.length ? <ul className="compact-list">{snapshot.evidence.map((item) => <li key={item.id}>{item.title} — {item.preservationStatus.replaceAll('_', ' ').toLowerCase()}</li>)}</ul> : null}
-        </>
-      ) : null}
+      {stage === 'understand' ? <EvidencePanel snapshot={snapshot} onSaved={onSaved} /> : null}
       {stage === 'contain' ? (
-        <details><summary>Record containment authority</summary><DecisionRecorder snapshot={snapshot} kind="CONTAINMENT_AUTHORIZATION" title="Authorize containment" help="Containment can disrupt operations or destroy evidence. Record authority, trade-offs and when the decision must be reviewed." onSaved={onSaved} /></details>
+        <details className="operational-section"><summary>Record containment authority</summary><DecisionRecorder snapshot={snapshot} kind="CONTAINMENT_AUTHORIZATION" title="Authorize containment" help="Containment can disrupt operations or destroy evidence. Record authority, trade-offs and when the decision must be reviewed." onSaved={onSaved} /></details>
       ) : null}
       {stage === 'eradicate' ? (
-        <details><summary>Record eradication basis</summary><DecisionRecorder snapshot={snapshot} kind="OTHER" title="Record eradication basis" help="Document why the team believes attacker access, malware, malicious configuration or another root cause has been removed — or what remains uncertain." onSaved={onSaved} /></details>
+        <details className="operational-section"><summary>Record eradication basis</summary><DecisionRecorder snapshot={snapshot} kind="OTHER" title="Record eradication basis" help="Document why the team believes attacker access, malware, malicious configuration or another root cause has been removed — or what remains uncertain." onSaved={onSaved} /></details>
       ) : null}
       {stage === 'recover' ? <ServiceRecoveryPanel snapshot={snapshot} onSaved={onSaved} /> : null}
-      {stage === 'learn' ? (
-        <>
-          <details><summary>Create improvement action</summary><CorrectiveActionRecorder snapshot={snapshot} onSaved={onSaved} /></details>
-          <details><summary>Record closure decision</summary><DecisionRecorder snapshot={snapshot} kind="CLOSURE" title="Record closure decision" help="Closure should be an accountable decision after recovery acceptance, evidence handling and review obligations are understood." onSaved={onSaved} /></details>
-        </>
-      ) : null}
+      {stage === 'learn' ? <ClosureLearningPanel snapshot={snapshot} onSaved={onSaved} /> : null}
     </div>
   );
+}
+
+function priorityQuestionKeys(evaluation: EvaluationResult | null, snapshot: CaseSnapshot): readonly string[] {
+  const coreKeys = new Set<string>(CORE_FACT_QUESTIONS.map((question) => question.key));
+  const activeKeys = new Set(snapshot.facts.filter((fact) => fact.status !== 'SUPERSEDED').map((fact) => fact.key));
+  const fromEngine = (evaluation?.questions ?? []).flatMap((question) => question.factPaths)
+    .map((path) => path.replace(/^facts\./, ''))
+    .filter((key) => coreKeys.has(key));
+  const unansweredCore = CORE_FACT_QUESTIONS.map((question) => question.key).filter((key) => !activeKeys.has(key));
+  return [...new Set([...fromEngine, ...unansweredCore])].slice(0, 3);
+}
+
+function markdownToPlain(markdown: string): string {
+  return markdown
+    .replace(/^> ?/gm, '')
+    .replace(/^#{1,6} /gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/^- /gm, '• ');
 }
 
 export function IncidentPage(): React.JSX.Element {
@@ -242,7 +209,9 @@ export function IncidentPage(): React.JSX.Element {
   const [message, setMessage] = useState('');
   const [activeView, setActiveView] = useState<CaseView>('navigator');
   const [selectedStage, setSelectedStage] = useState<NavigatorStageId>('recognize');
+  const [focusedActionKey, setFocusedActionKey] = useState<string | null>(null);
   const [report, setReport] = useState('');
+  const [reportGeneratedAt, setReportGeneratedAt] = useState<string | null>(null);
 
   async function refresh(caseId: string): Promise<void> {
     const service = makeCaseService(pack);
@@ -276,45 +245,23 @@ export function IncidentPage(): React.JSX.Element {
 
   async function saveAction(item: NavigatorActionItem, input: ActionUpdateInput): Promise<void> {
     if (!snapshot) throw new Error('Incident is not loaded.');
-    const now = new Date().toISOString();
-    const base = entityBase(snapshot, now);
-    const definition = item.recommendation?.actionDefinition ?? pack.actions.find((action) => action.id === item.actionDefinitionId) ?? null;
-    const source = item.instance ?? (definition ? instantiateAction(definition, item.recommendation?.scopeId ?? snapshot.incident.id, 'default', now, snapshot.incident.id, snapshot.incident.caseMode) : null);
-    if (!source) throw new Error('No action instance is available to update.');
-    const performedAt = input.performedAt ?? now;
-    const result = actionResultText(input);
-    const blockedText = input.blockedReason ? `${input.blockedReason}${input.note ? `: ${input.note}` : ''}` : input.note || null;
-    const nextInstance: ActionInstance = {
-      ...source,
-      state: input.state,
-      ownerActorId: base.actor.id,
-      startedAt: ['READY', 'IN_PROGRESS', 'BLOCKED', 'COMPLETED'].includes(input.state) ? source.startedAt ?? performedAt : source.startedAt,
-      completedAt: input.state === 'COMPLETED' ? performedAt : null,
-      completionResult: result || source.completionResult,
-      completionEvidenceIds: source.completionEvidenceIds,
-      deferredReason: input.state === 'BLOCKED' || input.state === 'DEFERRED' ? blockedText : null,
-      deferredReviewAt: input.state === 'DEFERRED' ? input.reviewAt : null,
-      revalidationReason: input.state === 'REVALIDATION_REQUIRED' ? input.note || input.outcome : null,
-      updatedAt: now
-    };
-    const next = await appendEntity(snapshot, { eventType: 'ACTION_INSTANCE_UPSERTED', key: 'actionInstance', entity: nextInstance });
+    const next = await recordActionUpdate(snapshot, item, input, pack.actions);
     saved(next);
   }
 
   async function answerFact(key: string, answer: FactAnswer): Promise<void> {
     if (!snapshot) return;
     const now = new Date().toISOString();
-    const base = entityBase(snapshot, now);
     const question = CORE_FACT_QUESTIONS.find((item) => item.key === key);
     const factValue = answer === 'unknown' ? null : answer === 'false' ? false : true;
-    const fact: Fact = {
-      id: base.id, schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: snapshot.incident.caseMode, provenance: base.provenance,
-      caseId: snapshot.incident.id, key, value: factValue, unit: null,
-      status: answer === 'unknown' ? 'UNKNOWN' : answer === 'suspected' ? 'ASSERTED' : answer === 'false' ? 'REFUTED' : 'CONFIRMED',
-      scopeId: null, observation: `${question?.label ?? key}: ${factAnswerLabel(answer)}.`, source: 'CIRN operator', evidenceIds: [],
+    const fact: Fact = makeFact(snapshot, {
+      key,
+      value: factValue,
+      status: answer === 'unknown' ? 'UNKNOWN' : answer === 'suspected' ? 'ASSERTED' : 'CONFIRMED',
       confidence: answer === 'unknown' ? 'UNKNOWN' : answer === 'suspected' ? 'LOW' : 'MEDIUM',
-      observedAt: now, recordedAt: now, authorActorId: base.actor.id, expiresAt: null, recheckAt: null, revision: 1, supersededByFactId: null
-    };
+      observation: `${question?.label ?? key}: ${factAnswerLabel(answer)}.`,
+      now
+    });
     const next = await appendEntity(snapshot, { eventType: 'FACT_RECORDED', key: 'fact', entity: fact });
     saved(next);
   }
@@ -322,13 +269,14 @@ export function IncidentPage(): React.JSX.Element {
   async function setStageStatus(stage: NavigatorStageId, status: NavigatorStageStatus): Promise<void> {
     if (!snapshot) return;
     const now = new Date().toISOString();
-    const base = entityBase(snapshot, now);
-    const fact: Fact = {
-      id: base.id, schemaVersion: 1, createdAt: now, updatedAt: now, caseMode: snapshot.incident.caseMode, provenance: base.provenance,
-      caseId: snapshot.incident.id, key: `navigator.stage.${stage}.status`, value: status, unit: null, status: 'CONFIRMED', scopeId: null,
-      observation: `Responder explicitly marked ${stage} as ${status.replaceAll('_', ' ').toLowerCase()}.`, source: 'CIRN operator', evidenceIds: [], confidence: 'HIGH',
-      observedAt: now, recordedAt: now, authorActorId: base.actor.id, expiresAt: null, recheckAt: null, revision: 1, supersededByFactId: null
-    };
+    const fact = makeFact(snapshot, {
+      key: `navigator.stage.${stage}.status`,
+      value: status,
+      status: 'CONFIRMED',
+      confidence: 'HIGH',
+      observation: `Responder explicitly marked ${stage} as ${status.replaceAll('_', ' ').toLowerCase()}.`,
+      now
+    });
     const next = await appendEntity(snapshot, { eventType: 'FACT_RECORDED', key: 'fact', entity: fact });
     saved(next);
   }
@@ -339,13 +287,14 @@ export function IncidentPage(): React.JSX.Element {
   function generateReport(): void {
     if (!snapshot || !model) return;
     setReport(renderMarkdownReport(snapshot, evaluation, model, pack.actions, timeline));
+    setReportGeneratedAt(new Date().toISOString());
     setActiveView('report');
   }
 
-  async function copyReport(): Promise<void> {
+  async function copyReport(plain = false): Promise<void> {
     if (!report) return;
-    await navigator.clipboard.writeText(report);
-    setMessage('Status report copied to clipboard. CIRN did not transmit it anywhere.');
+    await navigator.clipboard.writeText(plain ? markdownToPlain(report) : report);
+    setMessage(`${plain ? 'Plain-text' : 'Markdown'} status report copied to clipboard. CIRN did not transmit it anywhere.`);
   }
 
   if (!snapshot || !model) {
@@ -356,6 +305,9 @@ export function IncidentPage(): React.JSX.Element {
   const selectedActions = model.actions.filter((item) => item.stage === selected.definition.id);
   const selectedOpen = selectedActions.filter((item) => !['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED', 'DEFERRED'].includes(item.state));
   const selectedFinished = selectedActions.filter((item) => !selectedOpen.includes(item));
+  const focusedAction = focusedActionKey ? model.actions.find((item) => item.key === focusedActionKey) ?? null : null;
+  const prioritizedFacts = priorityQuestionKeys(evaluation, snapshot);
+  const meaningfulWork = snapshot.actionInstances.length + snapshot.facts.length + snapshot.decisions.length;
 
   return (
     <main className="cirn-main navigator-main" aria-labelledby="case-title">
@@ -374,7 +326,7 @@ export function IncidentPage(): React.JSX.Element {
         </dl>
       </header>
 
-      <p className="session-strip"><strong>Session-only:</strong> incident data exists only in this browser tab session. Generate and copy or print a status report before ending the session if retention is required.</p>
+      <p className="session-strip"><strong>Session-only:</strong> incident data exists only in this browser tab session. {meaningfulWork > 1 && !reportGeneratedAt ? 'You have recorded incident work but have not generated a fresh report in this session.' : 'Generate and copy or print a status report before ending the session if retention is required.'} <button type="button" className="button-muted" onClick={generateReport}>Prepare report now</button></p>
 
       <nav className="case-nav" aria-label="Incident workspace">
         {(['navigator', 'timeline', 'actions', 'report', 'methodology'] as const).map((view) => <button type="button" key={view} className={activeView === view ? 'current' : ''} onClick={() => setActiveView(view)}>{view === 'report' ? 'Status Report' : view[0]!.toUpperCase() + view.slice(1)}</button>)}
@@ -391,15 +343,27 @@ export function IncidentPage(): React.JSX.Element {
 
           <ResponseJourney model={model} selectedStage={selectedStage} onSelect={setSelectedStage} />
 
+          {focusedAction ? (
+            <section className="focus-mode" aria-labelledby="focus-mode-title" data-testid="focus-mode">
+              <div className="focus-heading"><h2 id="focus-mode-title">Focused action mode</h2><button type="button" className="button-muted" onClick={() => setFocusedActionKey(null)}>Close focus mode</button></div>
+              <ActionCard item={focusedAction} prominent focused onSave={saveAction} />
+            </section>
+          ) : null}
+
           <section className="next-best-section" aria-labelledby="next-best-title">
             <div className="next-best-heading">
               <h2 id="next-best-title">Next best action</h2>
               <button type="button" className="button-secondary" onClick={() => setActiveView('actions')}>Already done something? Record it</button>
             </div>
-            {model.nextBestAction ? <ActionCard item={model.nextBestAction} prominent onSave={saveAction} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
+            {model.nextBestAction ? <ActionCard item={model.nextBestAction} prominent onSave={saveAction} onFocus={(item) => setFocusedActionKey(item.key)} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
           </section>
 
           <OpenItemsSummary model={model} />
+          <BlockerResolutionPanel model={model} />
+          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} />
+          <IncidentSnapshotPanel model={model} />
+          <TrainingExercisePanel snapshot={snapshot} onSaved={saved} />
+          <ParallelWorkPanel model={model} />
 
           <section className="stage-inspector" aria-labelledby="stage-inspector-title">
             <div className="stage-inspector-heading">
@@ -409,28 +373,31 @@ export function IncidentPage(): React.JSX.Element {
               </div>
               <StageStatusControl snapshot={snapshot} stage={selected.definition.id} onSetStatus={setStageStatus} />
             </div>
-            {selectedOpen.length ? selectedOpen.slice(0, 4).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} />) : <p className="muted-panel">No open actions are currently shown for this area. If work has already been performed, use Actions to record it.</p>}
+            {selectedOpen.length ? selectedOpen.slice(0, 4).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} onFocus={(action) => setFocusedActionKey(action.key)} />) : <p className="muted-panel">No open actions are currently shown for this area. If work has already been performed, use Actions to record it.</p>}
             {selectedOpen.length > 4 ? <p>{selectedOpen.length - 4} additional open action{selectedOpen.length - 4 === 1 ? '' : 's'} available in Actions.</p> : null}
             {selectedFinished.length ? <details className="finished-actions"><summary>Completed, deferred and inactive work in this area ({selectedFinished.length})</summary>{selectedFinished.map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} />)}</details> : null}
             <OperationalRecords stage={selected.definition.id} snapshot={snapshot} evaluation={evaluation} onSaved={saved} />
           </section>
-
-          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} />
-          <IncidentSnapshotPanel model={model} />
-          <ParallelWorkPanel model={model} />
         </>
       ) : null}
 
-      {activeView === 'timeline' ? <TimelineList entries={timeline} /> : null}
+      {activeView === 'timeline' ? (
+        <>
+          <TimelineList entries={timeline} />
+          <TimelineNotePanel snapshot={snapshot} onSaved={saved} />
+        </>
+      ) : null}
 
       {activeView === 'actions' ? (
         <section className="navigator-panel" aria-labelledby="actions-title">
           <h2 id="actions-title">Actions and rapid recording</h2>
           <p>Record work performed before opening CIRN, update active work, or mark uncertainty. Completed work immediately recalculates the Navigator.</p>
+          <BulkWorkRecorder snapshot={snapshot} definitions={pack.actions} onSaved={saved} />
           <RapidActionRecorder snapshot={snapshot} onSave={saveAction} />
-          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} />
+          <CorrectionPanel snapshot={snapshot} onSaved={saved} />
+          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} />
           <h3>Outstanding work</h3>
-          {model.outstandingActions.length ? model.outstandingActions.slice(0, 6).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} />) : <p className="muted-panel">No outstanding deterministic actions are currently visible.</p>}
+          {model.outstandingActions.length ? model.outstandingActions.slice(0, 6).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} onFocus={(action) => { setFocusedActionKey(action.key); setActiveView('navigator'); }} />) : <p className="muted-panel">No outstanding deterministic actions are currently visible.</p>}
           {model.outstandingActions.length > 6 ? <details><summary>Show remaining outstanding work ({model.outstandingActions.length - 6})</summary>{model.outstandingActions.slice(6).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} />)}</details> : null}
           <details className="finished-actions"><summary>Completed and inactive work ({model.actions.length - model.outstandingActions.length})</summary>{model.actions.filter((item) => !model.outstandingActions.includes(item)).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} />)}</details>
         </section>
@@ -442,10 +409,17 @@ export function IncidentPage(): React.JSX.Element {
           <p>The report is generated only from this session. Copying or printing is controlled by you; CIRN never emails, uploads, publishes or transmits it automatically.</p>
           <div className="action-buttons">
             <button type="button" onClick={generateReport}>Generate status report</button>
-            <button type="button" className="button-secondary" disabled={!report} onClick={() => void copyReport().catch((error: Error) => setMessage(error.message))}>Copy report</button>
+            <button type="button" className="button-secondary" disabled={!report} onClick={() => void copyReport(false).catch((error: Error) => setMessage(error.message))}>Copy Markdown</button>
+            <button type="button" className="button-secondary" disabled={!report} onClick={() => void copyReport(true).catch((error: Error) => setMessage(error.message))}>Copy plain text</button>
             <button type="button" className="button-secondary" disabled={!report} onClick={() => window.print()}>Print</button>
           </div>
-          {report ? <pre data-testid="markdown-report">{report}</pre> : <p className="muted-panel">No report generated yet. Generate one whenever you need a current status summary.</p>}
+          {report ? (
+            <>
+              {reportGeneratedAt ? <p className="muted">Generated at {new Date(reportGeneratedAt).toLocaleString()}. Review and edit before copying if needed.</p> : null}
+              <label className="report-editor">Editable report text<textarea value={report} onChange={(event) => setReport(event.target.value)} rows={18} /></label>
+              <pre data-testid="markdown-report">{report}</pre>
+            </>
+          ) : <p className="muted-panel">No report generated yet. Generate one whenever you need a current status summary.</p>}
         </section>
       ) : null}
 

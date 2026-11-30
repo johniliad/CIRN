@@ -4,7 +4,7 @@ import { newId } from '@/app/ids';
 import { APP_NAME } from '@/app/constants';
 import type { Severity } from '@/domain/enums';
 import type { Actor, TimestampFact } from '@/domain/types';
-import { clearSessionCases, createLocalCase, listLocalCaseIds } from '@/storage/cases';
+import { INCIDENT_TYPE_OPTIONS, scenarioSelections } from '@/domain/incidentTypes';
 
 function actor(now: string): Actor {
   const id = newId();
@@ -20,25 +20,60 @@ export function StartPage(): React.JSX.Element {
   const [title, setTitle] = useState('');
   const [observation, setObservation] = useState('');
   const [severity, setSeverity] = useState<Severity | ''>('');
+  const [incidentTypes, setIncidentTypes] = useState<string[]>(['UNKNOWN']);
   const [message, setMessage] = useState('');
   const [caseIds, setCaseIds] = useState<string[]>([]);
 
   useEffect(() => {
-    void listLocalCaseIds().then(setCaseIds).catch(() => setCaseIds([]));
+    void import('@/storage/cases').then((storage) => storage.listLocalCaseIds()).then(setCaseIds).catch(() => setCaseIds([]));
   }, []);
+
+  function toggleType(id: string): void {
+    setIncidentTypes((current) => {
+      if (id === 'UNKNOWN') return ['UNKNOWN'];
+      const withoutUnknown = current.filter((item) => item !== 'UNKNOWN');
+      const next = withoutUnknown.includes(id) ? withoutUnknown.filter((item) => item !== id) : [...withoutUnknown, id];
+      return next.length ? next : ['UNKNOWN'];
+    });
+  }
 
   async function create(): Promise<void> {
     const now = new Date().toISOString();
     const reporter = actor(now);
-    const snapshot = await createLocalCase({ title, shortObservation: observation, reporterActor: reporter, observedTimestampFact: timestamp(reporter.id, now), nowUtc: now, severityAccepted: severity || null });
+    const [{ createLocalCase }, { appendEntity }, { makeFact }] = await Promise.all([
+      import('@/storage/cases'),
+      import('@/ui/journal'),
+      import('@/ui/facts')
+    ]);
+    let snapshot = await createLocalCase({ title, shortObservation: observation, reporterActor: reporter, observedTimestampFact: timestamp(reporter.id, now), nowUtc: now, severityAccepted: severity || null });
+    snapshot = await appendEntity(snapshot, {
+      eventType: 'INCIDENT_DETAILS_UPSERTED',
+      key: 'incidentDetails',
+      entity: { workingTypes: incidentTypes }
+    });
+    for (const selection of scenarioSelections(incidentTypes)) {
+      snapshot = await appendEntity(snapshot, {
+        eventType: 'FACT_RECORDED',
+        key: 'fact',
+        entity: makeFact(snapshot, {
+          key: selection.key,
+          value: selection.value,
+          observation: selection.value ? `Working incident type selected: ${selection.label}.` : `Working incident type not selected: ${selection.label}.`,
+          confidence: 'MEDIUM',
+          now
+        })
+      });
+    }
     navigate(`/case/${snapshot.incident.id}`);
   }
 
   function endSession(): void {
     if (!window.confirm('Erase all incident data in this browser tab session? Generate and copy or print any needed status report first. This cannot be undone.')) return;
-    clearSessionCases();
-    setCaseIds([]);
-    setMessage('Session incident data erased from this browser tab.');
+    void import('@/storage/cases').then(({ clearSessionCases }) => {
+      clearSessionCases();
+      setCaseIds([]);
+      setMessage('Session incident data erased from this browser tab.');
+    }).catch((error: Error) => setMessage(`Not erased — please retry. ${error.message}`));
   }
 
   return (
@@ -52,6 +87,11 @@ export function StartPage(): React.JSX.Element {
           <label>Incident title<input data-testid="incident-title" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Example: ransomware on finance workstation" required /></label>
           <label>What was observed?<textarea data-testid="incident-observation" value={observation} onChange={(event) => setObservation(event.target.value)} placeholder="What happened, when it was noticed, and what is currently known" required /></label>
           <label>Initial severity — optional<select value={severity} onChange={(event) => setSeverity(event.target.value as Severity | '')}><option value="">I don’t know yet</option><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option><option value="CRITICAL">Critical</option></select></label>
+          <fieldset className="incident-type-picker">
+            <legend>What kind of incident might this be?</legend>
+            <p>Select all that seem plausible. You can change this later; unknown is safe.</p>
+            {INCIDENT_TYPE_OPTIONS.map((option) => <label className="check" key={option.id}><input type="checkbox" checked={incidentTypes.includes(option.id)} onChange={() => toggleType(option.id)} /> {option.label}</label>)}
+          </fieldset>
           <button type="button" disabled={!title.trim() || !observation.trim()} onClick={() => void create().catch((error: Error) => setMessage(error.message))}>Start guided response</button>
         </section>
         <section className="card">
