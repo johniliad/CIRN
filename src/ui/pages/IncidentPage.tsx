@@ -12,6 +12,7 @@ import { SystemClock } from '@/time/clock';
 import { exerciseClock } from '@/training/session';
 import { ActionCard, completionState, type ActionUpdateInput } from '@/ui/components/ActionCard';
 import { BulkWorkRecorder } from '@/ui/components/BulkWorkRecorder';
+import { TaskQueue } from '@/ui/components/TaskQueue';
 import { IncidentSnapshotPanel, MethodologyPanel, OpenItemsSummary, ParallelWorkPanel, QuickFactPanel, ResponseJourney, StageStatusControl, TimelineList, factAnswerLabel } from '@/ui/components/NavigatorPanels';
 import { BlockerResolutionPanel, ClosureLearningPanel, CommunicationsPanel, CorrectionPanel, EvidencePanel, IncidentImpactEditor, RegulatorySummaryPanel, ServiceRecoveryPanel, TeamHandoverPanel, TimelineNotePanel, TrainingExercisePanel } from '@/ui/components/OperationalPanels';
 import { DecisionRecorder } from '@/ui/components/WorkflowForms';
@@ -209,7 +210,7 @@ export function IncidentPage(): React.JSX.Element {
   const [message, setMessage] = useState('');
   const [activeView, setActiveView] = useState<CaseView>('navigator');
   const [selectedStage, setSelectedStage] = useState<NavigatorStageId>('recognize');
-  const [focusedActionKey, setFocusedActionKey] = useState<string | null>(null);
+  const [workspaceActionKey, setWorkspaceActionKey] = useState<string | null>(null);
   const [report, setReport] = useState('');
   const [reportGeneratedAt, setReportGeneratedAt] = useState<string | null>(null);
 
@@ -246,9 +247,13 @@ export function IncidentPage(): React.JSX.Element {
   async function saveAction(item: NavigatorActionItem, input: ActionUpdateInput): Promise<void> {
     if (!snapshot) throw new Error('Incident is not loaded.');
     const next = await recordActionUpdate(snapshot, item, input, pack.actions);
-    if (input.state === 'IN_PROGRESS' && input.outcome === 'Started') setFocusedActionKey(item.key);
-    if (input.state !== 'IN_PROGRESS' && focusedActionKey === item.key) setFocusedActionKey(null);
+    if (input.state !== 'IN_PROGRESS' && workspaceActionKey === item.key) setWorkspaceActionKey(null);
     saved(next);
+  }
+
+  function openTaskWorkspace(item: NavigatorActionItem): void {
+    setWorkspaceActionKey(item.key);
+    setActiveView('navigator');
   }
 
   async function answerFact(key: string, answer: FactAnswer): Promise<void> {
@@ -307,9 +312,10 @@ export function IncidentPage(): React.JSX.Element {
   const selectedActions = model.actions.filter((item) => item.stage === selected.definition.id);
   const selectedOpen = selectedActions.filter((item) => !['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED', 'DEFERRED'].includes(item.state));
   const selectedFinished = selectedActions.filter((item) => !selectedOpen.includes(item));
-  const focusedAction = focusedActionKey ? model.actions.find((item) => item.key === focusedActionKey) ?? null : null;
+  const workspaceAction = workspaceActionKey ? model.actions.find((item) => item.key === workspaceActionKey) ?? null : null;
   const primaryAction = model.currentAction ?? model.nextBestAction;
-  const upNextAction = model.currentAction && model.nextBestAction && model.nextBestAction.key !== model.currentAction.key ? model.nextBestAction : null;
+  const upcomingActions = model.outstandingActions.filter((item) => item.key !== primaryAction?.key);
+  const nextAfterPrimary = upcomingActions[0] ?? null;
   const prioritizedFacts = priorityQuestionKeys(evaluation, snapshot);
   const meaningfulWork = snapshot.actionInstances.length + snapshot.facts.length + snapshot.decisions.length;
 
@@ -337,54 +343,63 @@ export function IncidentPage(): React.JSX.Element {
       </nav>
 
       {activeView === 'navigator' ? (
-        focusedAction ? (
-          <section className="focus-mode" aria-labelledby="focus-mode-title" data-testid="focus-mode">
-            <div className="focus-heading">
+        workspaceAction ? (
+          <section className="task-workspace" aria-labelledby="task-workspace-title" data-testid="task-workspace">
+            <div className="task-workspace-heading">
               <div>
-                <p className="cirn-eyebrow">You are working on</p>
-                <h2 id="focus-mode-title">{focusedAction.title}</h2>
-                <p>{focusedAction.stage === 'parallel' ? 'Parallel response work' : `${focusedAction.stage} stage`} · {focusedAction.statusLabel.toLowerCase()}</p>
+                <p className="cirn-eyebrow">Task workspace</p>
+                <h2 id="task-workspace-title">{workspaceAction.title}</h2>
+                <p>{workspaceAction.stage === 'parallel' ? 'Parallel response work' : `${workspaceAction.stage} area`} · {workspaceAction.statusLabel.toLowerCase()}</p>
               </div>
-              <button type="button" className="button-muted" onClick={() => setFocusedActionKey(null)}>Return to full navigator</button>
+              <button type="button" className="button-muted" onClick={() => setWorkspaceActionKey(null)}>Back to Navigator</button>
             </div>
-            <p className="focus-help">Everything else is hidden while you finish or update this task. Record partial completion honestly; partial progress is useful operational information.</p>
-            <ActionCard item={focusedAction} prominent focused onSave={saveAction} />
+            <div className="workspace-explanation" role="note">
+              <strong>You are in the task workspace.</strong>
+              <span>Other incident information is temporarily hidden so you can finish or update this task. Nothing is deleted or lost; use Back to Navigator at any time.</span>
+            </div>
+            {workspaceAction.state === 'IN_PROGRESS' ? (
+              <p className="workspace-state-note">This task is marked in progress. Use Record result when the outcome is known, or record a blocker if you cannot continue.</p>
+            ) : (
+              <p className="workspace-state-note">Opening this workspace does not start the task. Use Start working only when you actually begin; use Record result if the work was already performed.</p>
+            )}
+            <ActionCard item={workspaceAction} prominent focused onSave={saveAction} />
           </section>
         ) : (
         <>
-          <section className="you-are-here" aria-labelledby="current-stage-title">
-            <p>YOU ARE HERE</p>
-            <h2 id="current-stage-title">{model.currentStage.title}</h2>
-            <span>{model.currentStage.description}</span>
-            <strong>Current stage status: {model.currentStageStatus.replaceAll('_', ' ').toLowerCase()}</strong>
+          <section className="next-best-section command-panel" aria-labelledby="next-best-title">
+            <div className="next-best-heading command-heading">
+              <div>
+                <p className="command-kicker">{model.currentAction ? 'Now' : 'Next'}</p>
+                <h2 id="next-best-title">{model.currentAction ? 'Continue current task' : 'Do this now'}</h2>
+                <p className="command-context">Current response area: {model.currentStage.title} · stage status {model.currentStageStatus.replaceAll('_', ' ').toLowerCase()}</p>
+              </div>
+              <button type="button" className="button-muted" onClick={() => setActiveView('actions')}>Record work already done</button>
+            </div>
+            {primaryAction ? <ActionCard item={primaryAction} prominent onSave={saveAction} onOpenWorkspace={openTaskWorkspace} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
+            {nextAfterPrimary ? <p className="up-next">Next after this: {nextAfterPrimary.title}</p> : null}
           </section>
 
-          <ResponseJourney model={model} selectedStage={selectedStage} onSelect={setSelectedStage} />
+          <BlockerResolutionPanel model={model} />
+          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} />
 
-          {model.currentAction ? (
-            <section className="current-task-strip" aria-label="Current task">
+          <section className="upcoming-panel" aria-labelledby="upcoming-title">
+            <div className="section-heading-row">
               <div>
-                <span>Currently working on</span>
-                <strong>{model.currentAction.title}</strong>
+                <h2 id="upcoming-title">Coming up</h2>
+                <p>Only the queue is shown here. Open a task for details; opening it does not start it.</p>
               </div>
-              <button type="button" className="button-secondary" onClick={() => setFocusedActionKey(model.currentAction?.key ?? null)}>Resume focused work</button>
-            </section>
-          ) : null}
-
-          <section className="next-best-section" aria-labelledby="next-best-title">
-            <div className="next-best-heading">
-              <div>
-                <h2 id="next-best-title">{model.currentAction ? 'Current task — finish or update it' : 'Next best action'}</h2>
-                {upNextAction ? <p className="up-next">Up next: {upNextAction.title}</p> : null}
-              </div>
-              <button type="button" className="button-secondary" onClick={() => setActiveView('actions')}>Already done something? Record it</button>
             </div>
-            {primaryAction ? <ActionCard item={primaryAction} prominent onSave={saveAction} onFocus={(item) => setFocusedActionKey(item.key)} /> : <p className="muted-panel">No deterministic action is currently outstanding. Review the incident status, record new information, or generate a status report.</p>}
+            <TaskQueue items={upcomingActions.slice(0, 5)} onOpenWorkspace={openTaskWorkspace} emptyMessage="No further deterministic work is currently queued." />
+            {upcomingActions.length > 5 ? (
+              <details className="more-upcoming">
+                <summary>Show remaining queued work ({upcomingActions.length - 5})</summary>
+                <TaskQueue items={upcomingActions.slice(5)} onOpenWorkspace={openTaskWorkspace} numbered={false} />
+              </details>
+            ) : null}
           </section>
 
           <OpenItemsSummary model={model} />
-          <BlockerResolutionPanel model={model} />
-          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} />
+          <ResponseJourney model={model} selectedStage={selectedStage} onSelect={setSelectedStage} />
           <IncidentSnapshotPanel model={model} />
           <TrainingExercisePanel snapshot={snapshot} onSaved={saved} />
           <ParallelWorkPanel model={model} />
@@ -397,10 +412,19 @@ export function IncidentPage(): React.JSX.Element {
               </div>
               <StageStatusControl snapshot={snapshot} stage={selected.definition.id} onSetStatus={setStageStatus} />
             </div>
-            {selectedOpen.length ? selectedOpen.slice(0, 2).map((item) => <ActionCard key={item.key} item={item} compact onSave={saveAction} onFocus={(action) => setFocusedActionKey(action.key)} />) : <p className="muted-panel">No open actions are currently shown for this area. If work has already been performed, use Actions to record it.</p>}
-            {selectedOpen.length > 2 ? <p className="more-work-note">{selectedOpen.length - 2} additional open action{selectedOpen.length - 2 === 1 ? '' : 's'} intentionally hidden here. Use Actions when you need the full list.</p> : null}
-            {selectedFinished.length ? <details className="finished-actions"><summary>Completed, deferred and inactive work in this area ({selectedFinished.length})</summary>{selectedFinished.map((item) => <ActionCard key={item.key} item={item} compact onSave={saveAction} />)}</details> : null}
-            <OperationalRecords stage={selected.definition.id} snapshot={snapshot} evaluation={evaluation} onSaved={saved} />
+            <TaskQueue items={selectedOpen.slice(0, 4)} onOpenWorkspace={openTaskWorkspace} emptyMessage="No open actions are currently shown for this area. If work has already been performed, use Actions to record it." />
+            {selectedOpen.length > 4 ? (
+              <details className="more-upcoming">
+                <summary>Show remaining open work in this area ({selectedOpen.length - 4})</summary>
+                <TaskQueue items={selectedOpen.slice(4)} onOpenWorkspace={openTaskWorkspace} numbered={false} />
+              </details>
+            ) : null}
+            {selectedFinished.length ? <details className="finished-actions"><summary>Completed, deferred and inactive work in this area ({selectedFinished.length})</summary><TaskQueue items={selectedFinished} onOpenWorkspace={openTaskWorkspace} numbered={false} /></details> : null}
+            <details className="operational-records">
+              <summary>Operational records and specialist tools for {selected.definition.title}</summary>
+              <p className="muted">These tools are intentionally secondary to the current task queue. Open them when you need role, evidence, communication, recovery, legal or closure records.</p>
+              <OperationalRecords stage={selected.definition.id} snapshot={snapshot} evaluation={evaluation} onSaved={saved} />
+            </details>
           </section>
         </>
         )
@@ -421,10 +445,16 @@ export function IncidentPage(): React.JSX.Element {
           <RapidActionRecorder snapshot={snapshot} onSave={saveAction} />
           <CorrectionPanel snapshot={snapshot} onSaved={saved} />
           <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} />
-          <h3>Outstanding work</h3>
-          {model.outstandingActions.length ? model.outstandingActions.slice(0, 6).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} onFocus={(action) => { setFocusedActionKey(action.key); setActiveView('navigator'); }} />) : <p className="muted-panel">No outstanding deterministic actions are currently visible.</p>}
-          {model.outstandingActions.length > 6 ? <details><summary>Show remaining outstanding work ({model.outstandingActions.length - 6})</summary>{model.outstandingActions.slice(6).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} />)}</details> : null}
-          <details className="finished-actions"><summary>Completed and inactive work ({model.actions.length - model.outstandingActions.length})</summary>{model.actions.filter((item) => !model.outstandingActions.includes(item)).map((item) => <ActionCard key={item.key} item={item} onSave={saveAction} />)}</details>
+          <h3>Outstanding work queue</h3>
+          <p className="muted">Compact rows intentionally omit instructions and forms. Open a task workspace for execution details, or use rapid recording above for work already performed.</p>
+          <TaskQueue items={model.outstandingActions.slice(0, 8)} onOpenWorkspace={openTaskWorkspace} emptyMessage="No outstanding deterministic actions are currently visible." />
+          {model.outstandingActions.length > 8 ? (
+            <details className="more-upcoming">
+              <summary>Show remaining outstanding work ({model.outstandingActions.length - 8})</summary>
+              <TaskQueue items={model.outstandingActions.slice(8)} onOpenWorkspace={openTaskWorkspace} numbered={false} />
+            </details>
+          ) : null}
+          <details className="finished-actions"><summary>Completed and inactive work ({model.actions.length - model.outstandingActions.length})</summary><TaskQueue items={model.actions.filter((item) => !model.outstandingActions.includes(item))} onOpenWorkspace={openTaskWorkspace} numbered={false} /></details>
         </section>
       ) : null}
 

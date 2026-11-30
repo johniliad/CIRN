@@ -520,32 +520,33 @@ pre {
 }
 
 .open-items-summary {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-block: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  align-items: center;
+  margin-block: 0.8rem;
+  padding: 0.45rem 0.7rem;
+  border-block: 1px solid var(--border);
+  background: #fbfdfe;
 }
 
 .open-items-summary > div {
-  display: grid;
-  gap: 0.05rem;
-  padding: 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
-  background: white;
-  text-align: center;
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: baseline;
+  white-space: nowrap;
 }
 
 .open-items-summary strong {
   color: var(--heading);
-  font-size: 1.25rem;
+  font-size: 0.98rem;
   line-height: 1.1;
 }
 
 .open-items-summary span {
   color: var(--muted);
-  font-size: 0.86rem;
-  font-weight: 750;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .action-card {
@@ -935,87 +936,222 @@ pre {
   border-top: 1px solid var(--border);
 }
 
-/* Focused work and reduced cognitive load */
-.current-task-strip {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.8rem;
-  align-items: center;
-  margin-block: 0.8rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--accent);
-  border-left-width: 0.35rem;
-  border-radius: 0.35rem;
-  background: var(--accent-soft);
+/* Explicit task hierarchy: one command surface, one-line next preview, compact queue */
+.command-panel {
+  border: 3px solid var(--accent-strong);
+  border-radius: 0.55rem;
+  background: linear-gradient(135deg, var(--accent-soft), white 38%);
+  padding: clamp(0.95rem, 2vw, 1.35rem);
 }
 
-.current-task-strip span {
-  display: block;
+.command-heading {
+  align-items: flex-start;
+}
+
+.command-kicker {
+  margin: 0 0 0.15rem;
   color: var(--accent-strong);
-  font-size: 0.76rem;
-  font-weight: 850;
-  letter-spacing: 0.07em;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.current-task-strip strong {
+.command-heading h2 {
   color: var(--heading);
-  font-size: 1.02rem;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  line-height: 1.12;
 }
 
-.focus-mode {
+.command-context {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.command-panel .action-card {
+  margin-block: 0.35rem 0;
+  border-color: var(--accent-strong);
+}
+
+.command-panel .action-card-heading h3 {
+  font-size: clamp(1.18rem, 2vw, 1.45rem);
+  line-height: 1.2;
+}
+
+.up-next {
+  margin: 0.75rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.upcoming-panel,
+.task-workspace {
   margin-block: 1rem;
-  padding: clamp(0.9rem, 2vw, 1.2rem);
-  border: 2px solid var(--accent-strong);
-  border-radius: 0.55rem;
-  background: linear-gradient(135deg, var(--accent-soft), white 42%);
+  padding: clamp(0.85rem, 2vw, 1.15rem);
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: white;
 }
 
-.focus-heading {
+.section-heading-row,
+.task-workspace-heading {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   align-items: flex-start;
 }
 
-.focus-heading h2 {
+.section-heading-row h2,
+.task-workspace-heading h2 {
   margin: 0;
   color: var(--heading);
-  font-size: clamp(1.45rem, 3vw, 2rem);
-  line-height: 1.15;
+  line-height: 1.18;
 }
 
-.focus-heading p,
-.focus-help,
-.up-next,
-.more-work-note {
+.section-heading-row p,
+.task-workspace-heading p {
+  margin-block: 0.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.task-workspace {
+  border: 2px solid var(--accent-strong);
+  background: linear-gradient(135deg, var(--accent-soft), white 30%);
+}
+
+.task-workspace-heading h2 {
+  font-size: clamp(1.35rem, 2.7vw, 1.8rem);
+}
+
+.workspace-explanation {
+  display: grid;
+  gap: 0.15rem;
+  margin-block: 0.8rem;
+  padding: 0.7rem 0.85rem;
+  border-left: 0.3rem solid var(--accent);
+  border-radius: 0.25rem;
+  background: white;
+}
+
+.workspace-explanation strong {
+  color: var(--heading);
+}
+
+.workspace-explanation span,
+.workspace-state-note {
   color: var(--muted);
 }
 
-.focus-help {
-  max-width: 55rem;
-  margin-block: 0.5rem 0.8rem;
+.workspace-state-note {
+  margin-block: 0.45rem 0.8rem;
+  font-size: 0.95rem;
 }
 
-.up-next,
-.more-work-note {
-  margin: 0.2rem 0 0;
-  font-size: 0.92rem;
+.task-queue {
+  display: grid;
+  gap: 0;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
 }
 
-.action-card-compact {
-  gap: 0.25rem;
-  padding: 0.68rem;
-  border-left-width: 0.25rem;
-  background: #fbfdfe;
+.task-queue-row {
+  border-bottom: 1px solid var(--border);
 }
 
-.action-card-compact .action-card-heading h3 {
+.task-queue-open {
+  display: grid;
+  width: 100%;
+  min-height: 3.25rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.55rem 0.3rem;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+
+.task-queue-open:hover {
+  background: var(--subtle);
+}
+
+.task-queue-order {
+  display: inline-flex;
+  width: 1.55rem;
+  height: 1.55rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.task-queue-order-empty {
+  visibility: hidden;
+}
+
+.task-queue-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.05rem;
+}
+
+.task-queue-title {
+  color: var(--heading);
   font-size: 0.98rem;
+  font-weight: 750;
+  line-height: 1.3;
 }
 
-.action-card-compact .action-why {
-  font-size: 0.92rem;
+.task-queue-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.task-queue .status-label {
+  font-size: 0.72rem;
+  padding: 0.18rem 0.45rem;
+}
+
+.task-queue-terminal .task-queue-title,
+.task-queue-terminal .task-queue-meta {
+  color: var(--muted);
+}
+
+.more-upcoming {
+  margin-top: 0.6rem;
+}
+
+.more-upcoming summary,
+.operational-records summary,
+.finished-actions summary,
+.secondary-outcomes summary {
+  color: var(--accent-strong);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.operational-records {
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.secondary-outcomes {
+  margin-top: 0.35rem;
 }
 
 .collapsible-panel > summary {
@@ -1184,9 +1320,21 @@ pre {
   .next-best-heading,
   .stage-inspector-heading,
   .action-card-heading,
+  .section-heading-row,
+  .task-workspace-heading,
   .navigator-footer {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .task-queue-open {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+
+  .task-queue .status-label {
+    grid-column: 2;
+    justify-self: start;
   }
 
   .action-buttons,

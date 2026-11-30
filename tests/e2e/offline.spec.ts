@@ -35,8 +35,8 @@ test.describe('offline session-only incident operation', () => {
     await page.getByRole('button', { name: 'Start guided response' }).click();
     await expect(page).toHaveURL(/#\/case\//);
     await expect(page.getByRole('heading', { name: 'Offline ransomware exercise' })).toBeVisible();
-    await expect(page.getByText('YOU ARE HERE')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Next best action' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Do this now' })).toBeVisible();
+    await expect(page.locator('[data-testid="task-queue-row"]').first()).toBeVisible();
 
     await page.getByRole('button', { name: 'Status Report', exact: true }).click();
     await page.getByRole('button', { name: 'Generate status report' }).click();

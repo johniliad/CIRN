@@ -13,21 +13,24 @@ test.describe('stress-first incident navigator', () => {
   test('orients a new responder, prioritizes one next action and records its outcome rapidly', async ({ page }) => {
     await createCase(page, 'Navigator orientation incident');
 
-    await expect(page.getByText('YOU ARE HERE')).toBeVisible();
-    await expect(page.locator('.you-are-here h2')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Do this now' })).toBeVisible();
+    await expect(page.locator('.command-context')).toContainText('Current response area');
     await expect(page.getByRole('heading', { name: 'Response journey' })).toBeVisible();
-    await expect(page.getByText(/does not force linear completion/)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Next best action' })).toBeVisible();
+    await expect(page.getByText(/not a fixed linear sequence/)).toBeVisible();
     await expect(page.locator('.open-items-summary')).toContainText(/outstanding/);
     await expect(page.locator('.open-items-summary')).toContainText(/blocked/);
     await expect(page.locator('.next-best-section')).not.toContainText('Predicate result');
+    await expect(page.locator('.navigator-main [data-testid="action-card"]')).toHaveCount(1);
+    await expect(page.locator('[data-testid="task-queue-row"]').first()).toBeVisible();
+    await expect(page.locator('[data-testid="task-queue-row"]').first()).not.toContainText('Completion proof');
+    await expect(page.locator('.up-next')).toContainText('Next after this:');
 
     await page.keyboard.press('Tab');
     await expect(page.locator(':focus')).toBeVisible();
 
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
     const actionTitle = await card.locator('h3').innerText();
-    await card.getByRole('button', { name: 'Mark complete' }).click();
+    await card.getByRole('button', { name: 'Record result' }).click();
     await card.getByLabel('Short note — optional').fill('Initial preservation request sent; follow-up verification required.');
     await card.getByLabel('Evidence or reference — optional').fill('Ticket IR-1001');
     await card.getByLabel('Who performed it? — optional').fill('SOC analyst');
@@ -40,19 +43,25 @@ test.describe('stress-first incident navigator', () => {
   });
 
 
-  test('makes the current task explicit and uses focus mode as a distraction-free execution view', async ({ page }) => {
-    await createCase(page, 'Focused work incident');
+  test('separates starting work from opening an explicit task workspace', async ({ page }) => {
+    await createCase(page, 'Task workspace incident');
 
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
-    await card.getByRole('button', { name: 'Start / make current' }).click();
-    await expect(page.getByTestId('focus-mode')).toBeVisible();
-    await expect(page.getByText('You are working on')).toBeVisible();
+    await card.getByRole('button', { name: 'Start working' }).click();
+    await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
+    await expect(page.getByTestId('task-workspace')).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Continue in task workspace' }).click();
+    await expect(page.getByTestId('task-workspace')).toBeVisible();
+    await expect(page.getByText('You are in the task workspace.')).toBeVisible();
+    await expect(page.getByText(/Other incident information is temporarily hidden/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Response journey' })).toHaveCount(0);
     await expect(page.locator('.open-items-summary')).toHaveCount(0);
+    await expect(page.locator('.navigator-main [data-testid="action-card"]')).toHaveCount(1);
 
-    await page.getByRole('button', { name: 'Return to full navigator' }).click();
-    await expect(page.locator('.current-task-strip')).toContainText('Currently working on');
-    await expect(page.getByRole('heading', { name: 'Current task — finish or update it' })).toBeVisible();
+    await page.getByRole('button', { name: 'Back to Navigator' }).click();
+    await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Coming up' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Response journey' })).toBeVisible();
   });
 
@@ -62,7 +71,7 @@ test.describe('stress-first incident navigator', () => {
     await page.getByRole('button', { name: 'Actions' }).click();
     await expect(page.getByRole('heading', { name: 'Record what has already happened' })).toBeVisible();
     await page.getByLabel('Response area').selectOption({ label: 'Contain' });
-    await page.getByLabel('Action or work performed').selectOption({ label: 'Coordinate scoped isolation' });
+    await page.getByLabel('Action or work performed').selectOption({ label: 'Coordinate network, host, identity and cloud containment' });
     await page.getByLabel('What happened?').selectOption('Partially done');
     await page.getByLabel('Short note — optional').fill('Two of three affected endpoints were isolated before CIRN was opened.');
     await page.getByLabel('Who performed it? — optional').fill('Network team');
@@ -70,12 +79,12 @@ test.describe('stress-first incident navigator', () => {
     await expect(page.getByText('Saved. CIRN recalculated the current position.')).toBeVisible();
 
     await page.getByRole('button', { name: 'Navigator' }).click();
-    await expect(page.locator('.you-are-here h2')).toHaveText(/contain/i);
+    await expect(page.locator('.command-context')).toContainText(/Contain/i);
     await expect(page.getByRole('heading', { name: 'Active parallel work' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Actions' }).click();
     await page.getByLabel('Response area').selectOption({ label: 'Eradicate' });
-    await page.getByLabel('Action or work performed').selectOption({ label: 'Confirm immediate cause and treatment scope' });
+    await page.getByLabel('Action or work performed').selectOption({ label: 'Investigate root cause and treatment scope' });
     await page.getByLabel('What happened?').selectOption('Could not complete');
     await page.getByLabel('Why is it blocked?').selectOption('Missing information');
     await page.getByLabel('Short note — optional').fill('Initial access vector is not yet known.');
@@ -92,14 +101,14 @@ test.describe('stress-first incident navigator', () => {
     await expect(report).toContainText('Ransomware already underway');
     await expect(report).toContainText('What has been completed');
     await expect(report).toContainText('What is in progress');
-    await expect(report).toContainText('Coordinate scoped isolation');
+    await expect(report).toContainText('Coordinate network, host, identity and cloud containment');
     await expect(report).toContainText('Blockers');
-    await expect(report).toContainText('Confirm immediate cause and treatment scope');
+    await expect(report).toContainText('Investigate root cause and treatment scope');
     await expect(page.getByText(/never emails, uploads, publishes or transmits/)).toBeVisible();
 
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Ransomware already underway' })).toBeVisible();
-    await expect(page.locator('.you-are-here')).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Do this now|Continue current task/ })).toBeVisible();
   });
 
 
@@ -107,6 +116,7 @@ test.describe('stress-first incident navigator', () => {
     await createCase(page, 'Operational workflow incident');
 
     await page.getByRole('button', { name: /Detect/ }).click();
+    await page.locator('.operational-records > summary').first().click();
     const impactPanel = page.getByTestId('incident-impact-editor');
     await impactPanel.locator('summary').click();
     await impactPanel.getByLabel('Affected services — count or estimate').fill('2');
@@ -156,7 +166,7 @@ test.describe('stress-first incident navigator', () => {
     await expect(page.getByText(/not a claim that NIST defines those exact lifecycle stages/)).toBeVisible();
 
     await page.getByText(/Action-level NIST CSF 2.0/).click();
-    await expect(page.getByText('D01 — Record initial signal faithfully')).toBeVisible();
+    await expect(page.getByText('D01 — Record event of interest faithfully')).toBeVisible();
     const traceabilityCount = await page.getByTestId('nist-traceability-json').evaluate((element) => JSON.parse(element.textContent ?? '[]').length);
     expect(traceabilityCount).toBeGreaterThan(100);
 
