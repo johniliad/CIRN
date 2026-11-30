@@ -5,14 +5,14 @@ import { fileURLToPath } from 'node:url';
 import manifest from '../src/packs/manifest.json' with { type: 'json' };
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
-const include = new Set(['manifest.webmanifest', 'registerSW.js', 'sw.js', 'icons/icon.svg']);
+const include = new Set(['manifest.webmanifest', 'registerSW.js', 'sw.js']);
 
 function walk(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
     const path = join(directory, entry);
     if (statSync(path).isDirectory()) return walk(path);
     const name = relative(dist, path).replaceAll('\\', '/');
-    return include.has(name) || name.startsWith('assets/') ? [name] : [];
+    return include.has(name) || name === 'og-image.jpg' || name.startsWith('assets/') || name.startsWith('icons/') ? [name] : [];
   });
 }
 

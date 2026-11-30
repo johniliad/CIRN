@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { APP_NAME } from '@/app/constants';
 
 export function AboutPage(): React.JSX.Element {
@@ -31,10 +32,36 @@ export function AboutPage(): React.JSX.Element {
         </ul>
       </section>
 
-      <section className="card">
-        <h2>Scope and disclaimer</h2>
-        <p>CIRN is an informational decision-support and record-structuring tool. It does not provide legal advice, professional incident-response services, forensic assurance, regulatory notification decisions or a guarantee that any particular response is correct or complete.</p>
-        <p>Users remain responsible for validating information, exercising professional judgment, involving qualified legal, forensic, safety and organizational authorities, and preserving required records outside CIRN before the browser session ends. The software is provided as-is, without warranty of accuracy, completeness, availability or fitness for a particular purpose.</p>
+      <section className="card disclaimer-card" aria-labelledby="disclaimer-title">
+        <h2 id="disclaimer-title">Scope, limitations and disclaimer</h2>
+        <p><strong>Read this section before relying on CIRN during a real incident.</strong> CIRN is an informational decision-support and operational record-structuring tool. It helps a responder organize questions, uncertainty, actions, decisions, deadlines and evidence references; it does not become the incident commander, the organization’s legal counsel, its forensic authority, its safety function or its regulator-facing representative.</p>
+
+        <h3>Not professional, legal or regulatory advice</h3>
+        <p>No part of CIRN — including methodology guidance, applicability worksheets, deadline calculations, generated status reports, completion expectations or source mappings — constitutes legal advice, regulatory advice, professional incident-response services, forensic assurance or a binding compliance conclusion. Laws, national transpositions, sector rules, contracts, authority instructions, reporting forms and organizational duties change and depend on facts that CIRN cannot independently verify.</p>
+        <p>A displayed clock, severity, regulatory profile, source mapping or report template is an assessment input only. The organization remains responsible for determining applicability, selecting the correct authority and route, validating the current official form, deciding whether and what to notify, preserving evidence lawfully and obtaining qualified legal or regulatory review where required.</p>
+
+        <h3>No automated detection, execution or forensic guarantee</h3>
+        <p>CIRN does not monitor networks, collect telemetry, detect attacks, execute containment, remove malware, restore systems, validate backups, preserve forensic images, prove chain of custody or certify that evidence is admissible. Recording an evidence reference in CIRN is not the same as preserving the underlying evidence. Technical actions must be performed and validated by appropriately authorized people using the organization’s approved tools and procedures.</p>
+
+        <h3>Deterministic guidance can still be wrong for the situation</h3>
+        <p>CIRN does not improvise a response using generative AI. Its recommendations are deterministic outputs of versioned methodology rules and the facts entered by users. That improves traceability, but it does not make the output infallible. Incorrect, incomplete, stale, misunderstood or disputed input can produce inappropriate prioritization. A methodology pack may also be outdated or inapplicable to the organization, sector, jurisdiction, technology or threat. Human review is required before acting, especially where safety, service continuity, privilege, evidence destruction, legal exposure or external communication is involved.</p>
+
+        <h3>Standards alignment is not certification or endorsement</h3>
+        <p>References to NIST, CSF, SP 800-61r3, DAIR, ISO/IEC 27035, CISSP-oriented practice, CISA, FIRST TLP, MITRE ATT&amp;CK, CIS Controls, OWASP, GDPR, NIS2, DORA, the Cyber Resilience Act or Greek cybersecurity law describe design influence, topic-level alignment or assessment support. They do not mean that CIRN is certified, endorsed, approved, validated or sponsored by NIST, SANS, ISC2, ISO/IEC, ENISA, CISA, FIRST, MITRE, the European Union, the Greek National Cybersecurity Authority or any other body. Use of CIRN does not make an organization compliant with any framework, law, contract or standard.</p>
+
+        <h3>Session-only data-loss and confidentiality risk</h3>
+        <p>Live incident data is plaintext browser-session state in the current tab. It is not encrypted at rest, not synchronized, not backed up and cannot be restored by CIRN after the browser session ends. Reloading may preserve it within the same tab session, but browser crash recovery, private windows, extensions, operating-system behavior, device loss, malware, screenshots, memory inspection and user actions are outside CIRN’s control. Closing the tab or browser, clearing site data, device failure or browser cleanup can permanently destroy the only copy.</p>
+        <p>CIRN deliberately provides no export, import, backup, restore, synchronization or suite-handoff mechanism for incident case data. The sanctioned retention path is to generate the report and copy or print it through a separately approved organizational procedure before the session ends. Once information leaves the browser, the receiving clipboard, file, printout, screenshot, records system and recipients are entirely outside CIRN’s control and must be governed by organizational policy.</p>
+
+        <h3>Reports are operational drafts, not authoritative submissions</h3>
+        <p>A generated report is a session-rendered operational summary based on recorded information. It is not automatically complete, regulator-ready, evidentiary, signed, submitted or acknowledged. Copying or printing a report does not submit it to an authority. Acknowledgment recorded in CIRN means only that a receipt was recorded; it does not prove legal acceptance, completeness or correctness.</p>
+
+        <h3>Safety and urgent escalation</h3>
+        <p>If an incident may affect human safety, essential services, critical infrastructure, physical systems or life-safety functions, do not wait for software guidance. Escalate immediately through the organization’s emergency, safety, continuity and executive channels and involve the appropriate authorities. CIRN’s prioritization is not a substitute for urgent protective action.</p>
+
+        <h3>No warranty</h3>
+        <p>To the maximum extent permitted by applicable law, CIRN is provided as-is and as-available, without warranty of accuracy, completeness, currency, uninterrupted availability, offline operation, merchantability or fitness for a particular purpose. The user and organization remain responsible for decisions, actions, omissions, records, notifications, external copies and outcomes. Nothing in this disclaimer excludes liability that cannot lawfully be excluded.</p>
+        <p>The detailed design boundaries are explained in the <Link to="/methodology">Methodology</Link> page.</p>
       </section>
     </main>
   );

@@ -79,7 +79,7 @@ Current product decision: the encrypted persistent-vault requirement from the or
 - [x] HTTPS-local offline end-to-end verification including reload and blocked backend.
 - [x] Generated-file inspection for external runtime URLs and plaintext incident fixtures.
 - [x] Source mapping coverage across actions, playbooks and legal clocks.
-- [ ] Keyboard/screen-reader accessibility check and documented unresolved requirements.
+- [x] Keyboard accessibility check and Narrator-active accessibility-tree review completed; independent speech-output validation remains documented in release gates.
 
 ## Checkpoint 10 — training isolation and future adapters
 

@@ -116,7 +116,7 @@ Tamper-evident hash chaining is implemented in checkpoint 6. The local chain is 
 
 ## Case evolution invariants
 
-Every incident contains all nine non-linear phases. Multiple phases can be active at once; evidence, communications and legal work are continuous workstreams rather than phase-locked tabs.
+Every incident contains all nine internal non-linear workstream phases (`PREPARATION`, `DETECTION`, `CONTAINMENT`, `ERADICATION`, `RECOVERY`, `REMEDIATION`, `CLOSURE`, `POST_INCIDENT_REVIEW` and `EVIDENCE_RETENTION`). Multiple phases can be active at once; evidence, communications and legal work are continuous workstreams rather than phase-locked tabs. These nine domain phases are implementation taxonomy, not the user-facing linear lifecycle: the Navigator maps them into seven DAIR-oriented response areas and continuous parallel work.
 
 Status transitions are constrained:
 

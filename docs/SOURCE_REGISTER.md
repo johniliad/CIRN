@@ -2,8 +2,19 @@
 
 Research cut-off and last checked date for this register: 2026-11-28.
 Reviewer: specification research reviewer; production legal and licensed-standard review remain pending unless a row says otherwise.
-Verification depth legend: TEXT, ABSTRACT, PARTIAL and REFERENCE as defined in the CIRN specification.
 No source row below is represented as a verbatim implementation of the referenced material.
+
+## How to read verification depth
+
+| Depth | Repository working definition | Permitted representation |
+|---|---|---|
+| `TEXT` | Relevant source text was directly reviewed. | Topic-level use may be described with relatively high confidence, subject to the stated scope. |
+| `PARTIAL` | Selected relevant sections or articles were reviewed, not the entire source or every amendment. | Use only within the reviewed scope; unresolved areas remain assessment inputs. |
+| `ABSTRACT` | Catalogue, abstract or public summary information only. | High-level alignment only; do not invent article-level mappings or quote licensed text. |
+| `REFERENCE` | Used as a taxonomy, identifier, public knowledge base or contextual reference. | Context or tagging only; not normative implementation logic by itself. |
+| `SUPPLIED` | User-supplied or extracted material whose issuer, integrity or completeness may not be independently established. | Treat as design input requiring verification before authoritative use. |
+
+Verification depth constrains representation. It does not certify the source, prove currentness after the last-checked date, or replace legal/professional review.
 
 ## S01
 

@@ -8,8 +8,9 @@ export function useOfflineState(): OfflineReadiness {
     let cancelled = false;
     async function install(): Promise<void> {
       try {
-        const response = await fetch(`${import.meta.env.BASE_URL}offline-manifest.json`, { cache: 'no-store' });
-        if (!response.ok) return;
+        let response = await fetch(`${import.meta.env.BASE_URL}offline-manifest.json`, { cache: 'no-store' }).catch(() => null);
+        if (!response?.ok && typeof caches !== 'undefined') response = (await (await caches.open('cirn-offline-v1')).match('./offline-manifest.json')) ?? null;
+        if (!response?.ok) return;
         const manifest = await response.json() as OfflineManifest;
         const readiness = await checkOfflineReadiness(manifest);
         if (readiness.state === 'READY') {

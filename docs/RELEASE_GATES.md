@@ -14,12 +14,12 @@ CIRN includes **no** PHP/MySQL API, server database, client synchronization impl
 | Gate | Result | Evidence |
 | --- | --- | --- |
 | Ordered local gate | PASS | `npm run typecheck` and `npm run lint` pass; `npm test` passes 139/139 unit tests in 24 files; pack verification passes 157 actions, 22 baseline rules, 8 scenario playbooks and 6 legal packs; production build succeeds. |
-| HTTPS offline e2e | PASS | `npm run test:e2e` passes 14/14 Chromium tests against the locally built HTTPS service. Coverage includes offline-ready installation, incomplete-cache detection and recovery, stress-first orientation, persistent journey/orientation summary, activation-state/response-area separation with direct declaration, embedded adaptive assessment questions with plan-impact feedback, one prioritized current/next action, explicit start/progress/completion states, direct already-completed recording, rapid and bulk prior-work recording, blocker visibility, operational panels, service acceptance gates, report preview/edit behavior, catch-all route recovery, About/product-attribution metadata and navigation, narrow-mobile workflow usability, methodology traceability, offline reload/report behavior, isolated synthetic training with timed injects, absence of export controls and blocked `/api/` traffic. |
-| Generated static inspection | PASS | `npx vite-node scripts/verify-release.ts` passes: 27 static files inspected, 20 controlled offline-manifest digests verified, service worker and hashed application asset present, no external runtime URL in `index.html`, no analytics marker, no plaintext incident-fixture marker and no removed export/handoff implementation markers. |
+| HTTPS offline e2e | PASS | `npm run test:e2e` passes 20/20 Chromium tests against the locally built HTTPS service. Coverage includes offline-ready installation, incomplete-cache detection and recovery, stress-first orientation, persistent journey/orientation summary, activation-state/response-area separation with direct declaration, embedded adaptive assessment questions with plan-impact feedback, one prioritized current/next action, explicit start/progress/completion states, direct already-completed recording, rapid and bulk prior-work recording, blocker visibility, operational panels, service acceptance gates, report preview/edit behavior, catch-all route recovery, About/product-attribution metadata and navigation, global Methodology page content/navigation including the baseline rule catalogue, enriched product disclaimer, narrow-mobile workflow usability, methodology traceability, service-worker update prompt/defer/reload behavior, offline reload/report behavior, desktop and mobile production-build smoke paths, isolated synthetic training with timed injects, absence of export controls and blocked `/api/` traffic. |
+| Generated static inspection | PASS | `npx vite-node scripts/verify-release.ts` passes: 34 static files inspected, 29 controlled offline-manifest digests verified, service worker and hashed application asset present, no external runtime URL in `index.html`, no analytics marker, no plaintext incident-fixture marker and no removed export/handoff implementation markers. |
 | Schema verification | PASS | `npm run verify:schemas` verifies 19 generated JSON Schema 2020-12 documents. The removed import-manifest schema is no longer generated or present. |
 | Source/matrix coverage | PASS for machine-verifiable coverage | `npm run verify:packs` passes with digest verification, source mappings, completion outputs, expected baseline/scenario coverage and acyclic dependencies. Unverified legal mappings remain assessment inputs rather than binding conclusions. |
 | Dependency vulnerability scan | PASS | `npm audit` reports zero vulnerabilities after upgrading Vitest/vite-node and constraining the vulnerable transitive `glob` version used through `vite-plugin-pwa`/`workbox-build`. Production dependencies remain free of known vulnerabilities; re-run audit immediately before release because dependency advisories change. |
-| Accessibility | PARTIAL | Playwright verifies semantic headings, labels, step navigation and keyboard focus. A real screen-reader pass has not been performed. |
+| Accessibility | PARTIAL | Playwright verifies semantic headings, labels, answer-group naming/state, current-view state, skip control and route-focus management. A Narrator-active keyboard pass was performed against the production build using Windows Narrator file version 10.0.26100.8972; focus order, skip-to-main operation, route-focus behavior, operable controls and exposed accessibility-tree names/states were reviewed. Speech-output quality was not independently recorded, so full screen-reader validation remains limited. |
 | Release decision | NOT PRODUCTION-RELEASE-CLEARED | Automated local gates pass, but manual assistive-technology validation, organizational browser/session policy review and qualified legal review remain unresolved. |
 
 ## Offline-setup defect diagnosis and correction
@@ -36,10 +36,11 @@ Correction implemented:
 ## Material unresolved or partially resolved requirements
 
 1. **Manual screen-reader validation**
-   - Automated keyboard/semantic checks pass, but they cannot substitute for a real screen-reader review.
+   - Automated keyboard/semantic checks pass and a Narrator-active keyboard/accessibility-tree pass found no remaining keyboard trap or unnamed answer-group defect. Speech-output quality still requires independent review with a fully supported screen-reader/browser combination.
 
 2. **Offline update staging remains simplified**
-   - Initial offline installation and incomplete-cache recovery are tested.
+   - Initial offline installation, incomplete-cache recovery and user-controlled service-worker update reload are tested.
+   - Users are now notified when a new CIRN version is available and can defer or apply the update; same-tab incident-session preservation through the update reload is regression-tested.
    - A separate last-known-good cache with atomic update rollback is not implemented.
 
 3. **Operational workflow depth remains single-user and local**
@@ -71,7 +72,7 @@ Correction implemented:
 
 ## Required actions before production release
 
-1. Perform a real keyboard plus screen-reader pass with supported assistive technology and record browser/reader versions.
+1. Complete independent screen-reader speech-output validation with supported browser/reader combinations and record those versions; the Narrator-active keyboard/accessibility-tree pass is already recorded above.
 2. Confirm organizational acceptance of plaintext browser-session state, tab lifetime, crash/session-restore behavior, endpoint-compromise residual risk and intentional unrecoverable session loss.
 3. Define and approve any manual external records procedure outside CIRN; do not implement it as hidden application persistence.
 4. Re-run dependency audit and static release verification immediately before publication.

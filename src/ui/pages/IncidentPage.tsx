@@ -238,7 +238,7 @@ function declarationDivergence(snapshot: CaseSnapshot, model: NavigatorModel): b
 
 function priorityQuestionKeys(evaluation: EvaluationResult | null, snapshot: CaseSnapshot, model: NavigatorModel): readonly string[] {
   const coreKeys = new Set<string>(CORE_FACT_QUESTIONS.map((question) => question.key));
-  const answeredKeys = new Set(snapshot.facts.filter((fact) => fact.status !== 'SUPERSEDED').map((fact) => fact.key));
+  const answeredKeys = new Set(snapshot.facts.filter((fact) => ['CONFIRMED', 'REFUTED'].includes(fact.status)).map((fact) => fact.key));
   const candidates = CORE_FACT_QUESTIONS.map((question) => question.key).filter((key) => !answeredKeys.has(key));
   const candidateSet = new Set<string>(candidates);
   const terminal = new Set(['COMPLETED', 'WAIVED', 'NOT_APPLICABLE', 'CANCELLED']);
@@ -522,7 +522,7 @@ export function IncidentPage(): React.JSX.Element {
       <p className="session-strip"><strong>Session-only:</strong> copy or print a report before closing this tab. {reportStale ? 'Recorded work is newer than the current report.' : meaningfulWork > 1 && !reportGeneratedAt ? 'Recorded work does not have a fresh report yet.' : 'CIRN cannot recover the session later.'} <button type="button" className="button-muted" onClick={generateReport}>{reportStale ? 'Refresh report' : 'Prepare report'}</button></p>
 
       <nav className="case-nav" aria-label="Incident workspace">
-        {CASE_VIEW_ORDER.map((view) => <button type="button" key={view} className={activeView === view ? 'current' : ''} onClick={() => setActiveView(view)}>{CASE_VIEW_LABELS[view]}</button>)}
+        {CASE_VIEW_ORDER.map((view) => <button type="button" key={view} className={activeView === view ? 'current' : ''} aria-current={activeView === view ? 'page' : undefined} onClick={() => setActiveView(view)}>{CASE_VIEW_LABELS[view]}</button>)}
       </nav>
 
       {activeView === 'navigator' ? (

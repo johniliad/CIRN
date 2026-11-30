@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router';
 import type { ActionDefinition } from '@/domain/actionTypes';
 import type { CaseSnapshot } from '@/domain/types';
@@ -58,14 +59,15 @@ function currentAnswer(snapshot: CaseSnapshot, key: string): FactAnswer | '' {
 
 export function FactQuestionControl({ snapshot, question, onAnswer }: { snapshot: CaseSnapshot; question: (typeof CORE_FACT_QUESTIONS)[number]; onAnswer: (key: string, answer: FactAnswer) => Promise<void> }): React.JSX.Element {
   const current = currentAnswer(snapshot, question.key);
+  const labelId = useId();
   return (
     <div className="quick-fact">
-      <span>{question.label}</span>
-      <div className="answer-buttons" aria-label={question.label}>
-        <button type="button" className={current === 'true' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'true')}>Yes</button>
-        <button type="button" className={current === 'false' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'false')}>No</button>
-        <button type="button" className={current === 'suspected' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'suspected')}>Suspected</button>
-        <button type="button" className={current === 'unknown' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'unknown')}>I don’t know yet</button>
+      <span id={labelId}>{question.label}</span>
+      <div className="answer-buttons" role="group" aria-labelledby={labelId}>
+        <button type="button" aria-pressed={current === 'true'} className={current === 'true' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'true')}>Yes</button>
+        <button type="button" aria-pressed={current === 'false'} className={current === 'false' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'false')}>No</button>
+        <button type="button" aria-pressed={current === 'suspected'} className={current === 'suspected' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'suspected')}>Suspected</button>
+        <button type="button" aria-pressed={current === 'unknown'} className={current === 'unknown' ? 'answer-current' : ''} onClick={() => void onAnswer(question.key, 'unknown')}>I don’t know yet</button>
       </div>
     </div>
   );

@@ -29,7 +29,7 @@ CIRN can support activities that are consistent with SP 800-61r3 concepts, but t
 | **Recover — Recovery Plan Execution (RC.RP)** | Guides restoration sequencing, clean-state validation, service validation, heightened monitoring, rollback planning, and recovery acceptance. | CIRN does not restore systems or validate technical integrity automatically. |
 | **Recover — Communication (RC.CO)** | Supports recovery-status communication and closure-oriented summaries. | The organization controls recipient selection, approvals, and delivery outside CIRN. |
 
-The detailed Methodology view in the application includes an action-level topic-alignment table and machine-readable JSON. That traceability identifies the CSF Functions, categories, and SP 800-61r3 relationships used as design context for CIRN actions. It is **topic alignment**, not a claim of validated element-by-element conformance or certification.
+The global in-app Methodology page explains the product-level method, rule catalogue, standards boundaries and regulatory assessment model. The incident-specific Reference view includes an action-level topic-alignment table and machine-readable JSON. That traceability identifies the CSF Functions, categories, and SP 800-61r3 relationships used as design context for CIRN actions. It is **topic alignment**, not a claim of validated element-by-element conformance or certification.
 
 
 ## 4. DAIR-informed activity structure

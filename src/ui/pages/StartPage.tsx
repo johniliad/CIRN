@@ -78,9 +78,16 @@ export function StartPage(): React.JSX.Element {
 
   return (
     <main className="cirn-main" aria-labelledby="start-title">
-      <p className="cirn-eyebrow">Session-only incident response</p>
-      <h1 id="start-title">{APP_NAME}</h1>
-      <p className="cirn-lead">CIRN helps you navigate an active security incident. Tell us what has already happened; CIRN will show where you are, what remains, and what to do next. Case data is kept only in this browser tab session.</p>
+      <div className="start-hero-layout">
+        <div className="start-hero-copy">
+          <p className="cirn-eyebrow">Session-only incident response</p>
+          <h1 id="start-title">{APP_NAME}</h1>
+          <p className="cirn-lead">CIRN helps you navigate an active security incident. Tell us what has already happened; CIRN will show where you are, what remains, and what to do next. Case data is kept only in this browser tab session.</p>
+        </div>
+        <figure className="start-hero">
+          <img src="./og-image.jpg" width="1024" height="576" alt="CIRN cyber incident response workspace illustration" />
+        </figure>
+      </div>
       <div className="two-column">
         <section className="card">
           <h2>Start an incident</h2>
