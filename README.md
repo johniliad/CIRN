@@ -28,7 +28,7 @@ CIRN addresses those problems by combining a deterministic action catalogue, thr
 - **Parallel-work awareness:** evidence preservation, stakeholder communication, service recovery, regulatory assessment, supplier coordination, responder wellbeing and handover remain visible alongside the current task.
 - **Regulatory assessment support:** worksheets and clocks support GDPR, NIS2, Greek national reporting, DORA, CRA and custom obligations as assessment inputs, not automated legal conclusions.
 - **Incident timeline and report:** the session record reconstructs actions, decisions, uncertainty, deadlines, evidence references and corrections for copy/print before session end.
-- **Offline-capable static client:** the application shell and methodology content can be precached for offline use; incident case data remains local to the browser tab session.
+- **Offline-capable static client:** the application shell and methodology content can be precached for offline use. Controlled offline assets are staged, digest-verified and protected by a last-known-good rollback cache during updates; incident case data remains local to the browser tab session.
 - **Isolated training mode:** synthetic scenarios, exercise time control and facilitator-released injects are separated from live incident data and watermarked as training material.
 
 ## Critical data boundary
@@ -78,7 +78,7 @@ src/
   evidence/        evidence and custody logic
   legal/           obligation packs, applicability and clock logic
   navigator/       response-area model, prioritization and guidance
-  offline/         offline readiness and controlled asset verification
+  offline/         offline readiness, staged update activation and rollback
   packs/           bundled methodology, scenario, legal and source data
   reports/         session-rendered operational report generation
   rules/           deterministic predicate/recommendation engine

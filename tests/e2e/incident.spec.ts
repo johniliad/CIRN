@@ -295,6 +295,7 @@ test.describe('stress-first incident navigator', () => {
     await card.locator('.quick-fact', { hasText: 'Could anyone be physically harmed' }).getByRole('button', { name: 'I don’t know yet', exact: true }).click();
     await expect(page.locator('.answer-consequence')).toContainText('no immediate plan change');
     await card.getByRole('button', { name: 'Start working' }).click();
+    await card.getByPlaceholder('What was done, what remains uncertain, or what the next person needs').fill('Initial containment notes: finance workstation isolated; identity reset still uncertain.');
     await card.getByRole('button', { name: 'Complete and move on' }).click();
 
     await page.getByRole('button', { name: 'Timeline' }).click();
@@ -304,6 +305,7 @@ test.describe('stress-first incident navigator', () => {
     await page.getByRole('button', { name: 'Status Report', exact: true }).click();
     await page.getByRole('button', { name: 'Generate status report' }).click();
     await expect(page.getByTestId('markdown-report')).toContainText('Explicit uncertainty at completion');
+    await expect(page.getByTestId('markdown-report')).toContainText('Initial containment notes: finance workstation isolated; identity reset still uncertain.');
   });
 
   test('keeps the primary workflow usable on a narrow mobile viewport', async ({ page }) => {

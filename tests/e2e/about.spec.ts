@@ -27,8 +27,8 @@ test.describe('product attribution and about page', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://cirn.iliadis.net/');
     await expect(page.locator('link[rel="author"]')).toHaveAttribute('href', 'https://www.iliadis.net/#john-iliadis');
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://cirn.iliadis.net/');
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://cirn.iliadis.net/og-image.jpg?v=1');
-    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', 'https://cirn.iliadis.net/og-image.jpg?v=1');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://cirn.iliadis.net/og-image.jpg?v=2');
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', 'https://cirn.iliadis.net/og-image.jpg?v=2');
     await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute('content', 'image/jpeg');
     await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1024');
     await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '576');

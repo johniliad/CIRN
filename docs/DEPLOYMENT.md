@@ -96,7 +96,6 @@ assets/
 icons/
 manifest.webmanifest
 offline-manifest.json
-registerSW.js
 sw.js
 workbox-*.js
 ```
@@ -115,6 +114,8 @@ The application entry route is:
 - The offline-ready state appears only after manifest validation and cache verification.
 - Controlled asset digests are verified. The HTML entrypoint is intentionally handled by the service worker rather than the custom byte-verified asset list because hosting/CDN platforms may inject content into HTML responses.
 - A first visit interrupted before completion must not display an offline-ready claim.
+- Updated controlled assets are downloaded into separate staging storage and hash-verified before activation. The prior complete controlled bundle is retained as a rollback backup; failed or interrupted activation attempts restore it where possible.
+- Controlled update downloads use an integrity-specific query component so the old service-worker precache cannot satisfy them with stale unversioned assets. Static hosting must continue to ignore query strings for ordinary static-file responses, as normal web servers do.
 - Where possible, disable CDN HTML rewriting/optimization for the CIRN origin to reduce integrity and availability risk.
 - Verify offline operation after deployment by reloading in browser offline mode.
 - If an obsolete interface remains after a corrected deployment, unregister the old CIRN service worker or clear site data for the CIRN origin once, then reload. Clearing site data also ends access to active session-only incident data; CIRN cannot restore it.

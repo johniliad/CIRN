@@ -17,7 +17,7 @@
 - Full gate: `npm run check`
 - Regenerate JSON Schema contracts after changing domain schemas: `npm run generate:schemas`; freshness gate: `npm run verify:schemas`
 - Exact Node 22 spot gate used in checkpoint 1:
-  `npx -y node@22 node_modules/typescript/bin/tsc --noEmit && npx -y node@22 node_modules/eslint/bin/eslint.js . && npx -y node@22 node_modules/vitest/vitest.mjs run && npx -y node@22 node_modules/vite-node/vite-node.mjs scripts/verify-packs.mts && npx -y node@22 node_modules/vite-node/vite-node.mjs scripts/generate-json-schemas.ts --check && npx -y node@22 node_modules/vite/bin/vite.js build`
+  `npx -y node@22 node_modules/typescript/bin/tsc --noEmit && npx -y node@22 node_modules/eslint/bin/eslint.js . && npx -y node@22 node_modules/vitest/vitest.mjs run && npx -y node@22 node_modules/vite-node/dist/cli.mjs scripts/verify-packs.mts && npx -y node@22 node_modules/vite-node/dist/cli.mjs scripts/generate-json-schemas.ts --check && npx -y node@22 node_modules/vite/bin/vite.js build`
 - `npm run dev` may fail on the network filesystem because of file watching; use `npx vite preview --host 127.0.0.1 --port 4173` after a build for visual review.
 
 ## Git

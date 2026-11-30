@@ -12,6 +12,10 @@ export const OFFLINE_STATUS_LABELS = {
   DOWNLOADING: 'Downloading offline bundle',
   VERIFYING: 'Verifying offline bundle',
   READY: 'Offline-ready',
+  UPDATE_AVAILABLE: 'Downloading offline update',
+  UPDATE_STAGED: 'Offline update ready',
+  UPDATE_FAILED: 'Offline update needs attention',
+  ROLLBACK_REQUIRED: 'Offline rollback required',
   FAILED: 'Offline setup needs attention'
 } as const;
 export const OFFLINE_STATUS_HELP = {
@@ -19,6 +23,10 @@ export const OFFLINE_STATUS_HELP = {
   DOWNLOADING: 'CIRN is downloading controlled offline assets.',
   VERIFYING: 'CIRN is verifying offline asset integrity.',
   READY: 'The application shell and controlled offline assets are available for offline reload.',
+  UPDATE_AVAILABLE: 'A controlled offline update was detected and is being downloaded into isolated staging storage.',
+  UPDATE_STAGED: 'A controlled offline update has been downloaded and verified. It will be activated only through the user-approved application update.',
+  UPDATE_FAILED: 'A controlled offline update could not be downloaded or verified. The last verified offline bundle remains in use.',
+  ROLLBACK_REQUIRED: 'The controlled offline bundle is incomplete or corrupted. CIRN is attempting to restore the last verified backup.',
   FAILED: 'Offline setup could not verify controlled assets. Check hosting/CDN modification, missing static files and browser cache support.'
 } as const;
 export const INCIDENT_MODE_LABELS = {

@@ -8,6 +8,10 @@ function list(lines: readonly string[], empty = 'None recorded.'): string {
   return lines.length ? lines.map((line) => `- ${line}`).join('\n') : `- ${empty}`;
 }
 
+function singleLine(text: string): string {
+  return text.replace(/\s+/g, ' ').trim();
+}
+
 function humanFactKey(key: string): string {
   const text = key.replaceAll(/([a-z])([A-Z])/g, '$1 $2').replaceAll(/[._-]+/g, ' ');
   return text.charAt(0).toUpperCase() + text.slice(1);
@@ -15,8 +19,10 @@ function humanFactKey(key: string): string {
 
 function actionLine(item: NavigatorModel['actions'][number]): string {
   const result = item.instance?.completionResult ?? '';
-  const uncertainty = result.split('\n').map((line) => line.replace(/^Note: /, '')).find((line) => line.startsWith('Explicit uncertainty at completion:'));
-  return `${item.title} — ${item.statusLabel}${result ? `; ${result.split('\n')[0]}` : ''}${uncertainty ? `; ${uncertainty}` : ''}`;
+  const lines = result.split('\n').filter(Boolean);
+  const uncertainty = lines.find((line) => line.startsWith('Explicit uncertainty at completion:'));
+  const details = lines.slice(1).filter((line) => !line.startsWith('Explicit uncertainty at completion:'));
+  return `${item.title} — ${item.statusLabel}${lines[0] ? `; ${lines[0]}` : ''}${details.length ? `; ${details.join('; ')}` : ''}${uncertainty ? `; ${uncertainty}` : ''}`;
 }
 
 export function renderMarkdownReport(
@@ -123,7 +129,7 @@ ${list(blockers, 'No blockers recorded.')}
 
 ## Timeline
 
-${list(timeline.map((entry) => `${entry.at} — ${entry.title}`), 'No timeline entries available beyond the current session snapshot.')}
+${list(timeline.map((entry) => `${entry.at} — ${entry.title}${entry.detail ? `: ${singleLine(entry.detail)}` : ''}`), 'No timeline entries available beyond the current session snapshot.')}
 
 ## Evidence / references
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import { activateVerifiedOfflineUpdate } from '@/offline/update';
 
 const UPDATE_ANNOUNCEMENT = 'A new CIRN version is available. Review the update notice near the top of the page.';
 
@@ -20,6 +21,12 @@ export function ServiceWorkerUpdatePrompt(): React.JSX.Element {
     setUpdating(true);
     setUpdateError('');
     try {
+      const offlineUpdate = await activateVerifiedOfflineUpdate();
+      if (!offlineUpdate.ok) {
+        setUpdating(false);
+        setUpdateError(`The controlled offline update could not be activated safely. ${offlineUpdate.rolledBack ? 'The previous verified offline bundle was restored. ' : ''}${offlineUpdate.errors[0] ?? ''}`.trim());
+        return;
+      }
       await updateServiceWorker(true);
       updateTimeoutRef.current = window.setTimeout(() => {
         setUpdating(false);
@@ -41,7 +48,7 @@ export function ServiceWorkerUpdatePrompt(): React.JSX.Element {
               <h2 id="sw-update-title">A new CIRN version is available</h2>
               <p>
                 Reload when ready. Before reloading during an incident, copy or print the current status report if the record is critical.
-                A normal same-tab reload is expected to preserve session data, but CIRN cannot guarantee browser session restoration.
+                A normal same-tab reload is expected to preserve session data, but CIRN cannot guarantee browser session restoration. The controlled offline asset update is verified before activation.
               </p>
               {updateError ? <p role="alert" className="sw-update-error">{updateError}</p> : null}
             </div>

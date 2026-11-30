@@ -191,6 +191,8 @@ Do not enter real incident data in training mode. Do not treat training records 
 
 Offline-ready means the application shell and controlled assets have been cached and verified for offline use. It does **not** mean incident case data is durable.
 
+Controlled offline updates are downloaded into isolated staging storage and hash-verified before activation. When a new CIRN version is applied, the previous complete controlled bundle is retained as a rollback backup; failed or interrupted activation attempts automatically restore that backup where possible. Settings shows the current, staged and backup controlled-cache states. This rollback protects controlled offline assets; it does not make incident case data recoverable.
+
 ## 4. Recommended live-response workflow
 
 ### Step 1 — Establish orientation quickly

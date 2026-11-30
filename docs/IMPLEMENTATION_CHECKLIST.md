@@ -59,7 +59,7 @@ Current product decision: the encrypted persistent-vault requirement from the or
 
 ## Checkpoint 7 — offline boot, services and operational UI
 
-- [ ] Verified offline manifest, first-download gate, update staging and rollback.
+- [x] Verified offline manifest, first-download gate, update staging and controlled-bundle rollback.
 - [x] Case service and nonblocking local mode without a backend dependency.
 - [x] Hash-routed operational screens for start, preparation, guided incident workflow, detailed legal worksheet and settings.
 - [x] Accessible recommendation, phase, deadline, decision and session-report components.

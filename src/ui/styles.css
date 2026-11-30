@@ -2598,3 +2598,30 @@ summary:focus-visible {
 .skip-link:focus-visible {
   transform: none;
 }
+
+.offline-cache-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.7rem;
+  margin-block: 0.8rem;
+}
+
+.offline-cache-grid > div {
+  padding: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: #fbfdfd;
+}
+
+.offline-cache-grid dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.offline-cache-grid dd {
+  margin: 0.15rem 0 0;
+  font-weight: 800;
+}
