@@ -180,6 +180,12 @@ CIRN is decision support, not a substitute for incident-command authority, quali
 - legal/regulatory applicability and current reporting routes;
 - current dependency, release, offline and production-deployment verification results.
 
+## License
+
+CIRN is licensed under the [Apache License, Version 2.0](LICENSE).
+
+Copyright 2026 Dr. John ILIADIS.
+
 ## Attribution
 
 Built by **Dr. John ILIADIS**. The product metadata links to the author profile at [iliadis.net](https://www.iliadis.net/#john-iliadis).
