@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ActionState } from '@/domain/enums';
 import type { NavigatorActionItem } from '@/navigator/model';
 
@@ -63,7 +63,7 @@ export function ActionCard({ item, prominent = false, assessment, onSave }: {
   readonly assessment?: React.ReactNode;
   readonly onSave: (item: NavigatorActionItem, input: ActionUpdateInput) => Promise<void>;
 }): React.JSX.Element {
-  const [mode, setMode] = useState<'none' | 'already-completed' | 'blocked' | 'deferred' | 'waived'>('none');
+  const [mode, setMode] = useState<'none' | 'blocked' | 'deferred' | 'waived'>('none');
   const [note, setNote] = useState('');
   const [evidenceReference, setEvidenceReference] = useState('');
   const [performedAt, setPerformedAt] = useState(nowForInput());
@@ -74,7 +74,6 @@ export function ActionCard({ item, prominent = false, assessment, onSave }: {
   const [deferRisk, setDeferRisk] = useState('');
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
-  const noteRef = useRef<HTMLTextAreaElement>(null);
 
   async function save(input: Partial<ActionUpdateInput>): Promise<boolean> {
     setSaving(true);
@@ -114,11 +113,8 @@ export function ActionCard({ item, prominent = false, assessment, onSave }: {
   }
 
   const terminal = ['COMPLETED', 'NOT_APPLICABLE', 'WAIVED', 'CANCELLED'].includes(item.state);
-  const inProgress = item.state === 'IN_PROGRESS';
   const workStarted = ['IN_PROGRESS', 'BLOCKED', 'REVALIDATION_REQUIRED'].includes(item.state);
-  const alreadyCompletedMode = mode === 'already-completed';
-  const captureVisible = workStarted || alreadyCompletedMode;
-  const statusText = prominent && !terminal && !workStarted ? 'Current' : item.statusLabel;
+  const statusText = prominent && !terminal && !['BLOCKED', 'REVALIDATION_REQUIRED'].includes(item.state) ? 'Current' : item.statusLabel;
 
   function progressInput(): Partial<ActionUpdateInput> {
     return {
@@ -133,29 +129,12 @@ export function ActionCard({ item, prominent = false, assessment, onSave }: {
     };
   }
 
-  function startWork(): void {
-    void save({ state: 'IN_PROGRESS', outcome: 'Started', note: '', evidenceReference: '', performedAt: new Date().toISOString(), performedBy: '', blockedReason: '', followUpRequired: false }).then((saved) => {
-      if (saved) requestAnimationFrame(() => noteRef.current?.focus());
-    });
-  }
-
-  function flowHint(): string {
-    if (alreadyCompletedMode) return 'Use this path only when the work was already performed. Record what happened, then choose Record completion.';
-    if (!workStarted) return 'Choose Start working when you begin. The progress note and completion controls will then appear.';
-    if (item.state === 'BLOCKED') return 'This task is blocked. Update the blocker, or complete the task if the blockage has been resolved.';
-    if (item.state === 'REVALIDATION_REQUIRED') return 'Review what changed, save a progress note if needed, then complete the task when finished.';
-    return 'Add progress notes while working. When the task is finished, choose Complete and move on.';
-  }
 
   const resultButtons = !terminal ? (
     <div className="action-buttons" aria-label={`Record result for ${item.title}`}>
-      {!workStarted && !alreadyCompletedMode ? <button type="button" disabled={saving} onClick={startWork}>Start working</button> : null}
-      {!workStarted && !alreadyCompletedMode ? <button type="button" className="button-muted" disabled={saving} onClick={() => setMode('already-completed')}>Already completed</button> : null}
-      {alreadyCompletedMode ? <button type="button" disabled={saving} onClick={() => void save(completionInput('Done successfully'))}>Record completion</button> : null}
-      {alreadyCompletedMode ? <button type="button" className="button-muted" disabled={saving} onClick={() => setMode('none')}>Cancel</button> : null}
-      {workStarted ? <button type="button" disabled={saving} onClick={() => void save(completionInput('Done successfully'))}>Complete and move on</button> : null}
-      {inProgress || item.state === 'REVALIDATION_REQUIRED' ? <button type="button" className="button-secondary" disabled={saving} onClick={() => void save(progressInput())}>Save progress note</button> : null}
-      {!alreadyCompletedMode ? <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'blocked' ? 'none' : 'blocked')}>{item.state === 'BLOCKED' ? 'Update blocker' : 'Blocked'}</button> : null}
+      <button type="button" disabled={saving} onClick={() => void save(completionInput('Done successfully'))}>Complete and move on</button>
+      <button type="button" className="button-secondary" disabled={saving || !note.trim()} onClick={() => void save(progressInput())}>Save note</button>
+      <button type="button" className="button-muted" disabled={saving} onClick={() => setMode(mode === 'blocked' ? 'none' : 'blocked')}>{item.state === 'BLOCKED' ? 'Update blocker' : 'Blocked'}</button>
     </div>
   ) : null;
 
@@ -176,16 +155,6 @@ export function ActionCard({ item, prominent = false, assessment, onSave }: {
 
       {assessment}
 
-      {!terminal ? (
-        <div className="task-flow">
-          <ol aria-label="Task recording sequence">
-            <li className={!workStarted && !alreadyCompletedMode ? 'task-flow-current' : workStarted ? 'task-flow-done' : ''}><span aria-hidden="true">1</span> Start</li>
-            <li className={workStarted ? 'task-flow-current' : ''}><span aria-hidden="true">2</span> Work / note</li>
-            <li className={alreadyCompletedMode ? 'task-flow-current' : ''}><span aria-hidden="true">3</span> Complete</li>
-          </ol>
-          <p className="task-flow-hint">{flowHint()}</p>
-        </div>
-      ) : null}
 
       {prominent && item.steps.length > 0 ? (
         <div className="action-steps-inline">
@@ -196,31 +165,26 @@ export function ActionCard({ item, prominent = false, assessment, onSave }: {
 
       {!terminal ? (
         <div className="result-capture" data-testid="result-capture">
-          {captureVisible ? (
-            <label className="result-note">Progress or result note — optional
-              <textarea ref={noteRef} value={note} onChange={(event) => setNote(event.target.value)} rows={2} placeholder="What was done, what remains uncertain, or what the next person needs" />
-              <small>Optional, but useful if someone else may need to continue this work.</small>
-            </label>
-          ) : null}
+          <label className="result-note">Progress or result note — optional
+            <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2} placeholder="What was done, what remains uncertain, or what the next person needs" />
+            <small>Optional. You can complete now and leave uncertainty explicit.</small>
+          </label>
           {resultButtons}
-          {captureVisible ? (
-            <details className="completion-metadata">
-              <summary>Optional evidence, time and performer</summary>
-              <label>Evidence or reference — optional<input value={evidenceReference} onChange={(event) => setEvidenceReference(event.target.value)} placeholder="Ticket, evidence repository item, or test result location" /></label>
-              <div className="form-grid">
-                <label>Time<input type="datetime-local" value={performedAt} onChange={(event) => { setPerformedAt(event.target.value); setPerformedAtTouched(true); }} /></label>
-                <label>Who performed it? — optional<input value={performedBy} onChange={(event) => setPerformedBy(event.target.value)} placeholder="Role or name" /></label>
-              </div>
-            </details>
-          ) : null}
+          <details className="completion-metadata">
+            <summary>Optional evidence, time and performer</summary>
+            <label>Evidence or reference — optional<input value={evidenceReference} onChange={(event) => setEvidenceReference(event.target.value)} placeholder="Ticket, evidence repository item, or test result location" /></label>
+            <div className="form-grid">
+              <label>Time<input type="datetime-local" value={performedAt} onChange={(event) => { setPerformedAt(event.target.value); setPerformedAtTouched(true); }} /></label>
+              <label>Who performed it? — optional<input value={performedBy} onChange={(event) => setPerformedBy(event.target.value)} placeholder="Role or name" /></label>
+            </div>
+          </details>
         </div>
       ) : null}
 
       {!terminal ? (
         <details className="secondary-outcomes">
           <summary>Other outcomes</summary>
-          <p className="muted">{captureVisible ? 'Use the note above for required rationale or follow-up detail before selecting one of these less common outcomes.' : 'These outcomes do not require the task to be started first. Record any required rationale here.'}</p>
-          {!captureVisible ? <label>Rationale or follow-up note<textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2} /></label> : null}
+          <p className="muted">Use the note above for required rationale or follow-up detail before selecting one of these less common outcomes.</p>
           <div className="action-buttons">
             <button type="button" className="button-muted" disabled={saving || !note.trim()} onClick={() => void save(completionInput('Done — follow-up required'))}>Done — follow-up required</button>
             <button type="button" className="button-muted" disabled={saving || !note.trim()} onClick={() => void save(completionInput('Not applicable'))}>Not applicable</button>
@@ -235,7 +199,7 @@ export function ActionCard({ item, prominent = false, assessment, onSave }: {
           <label>What is blocking this?
             <select value={blockedReason} onChange={(event) => setBlockedReason(event.target.value)}>{BLOCKED_REASONS.map((reason) => <option key={reason}>{reason}</option>)}</select>
           </label>
-          {captureVisible ? <p className="muted">Use the note above to record what would unblock it.</p> : <label>What would unblock it? — optional<textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2} /></label>}
+          <p className="muted">Use the note above to record what would unblock it.</p>
           <button type="submit" disabled={saving}>Save blocker</button>
         </form>
       ) : null}

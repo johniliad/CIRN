@@ -543,8 +543,7 @@ export function IncidentPage(): React.JSX.Element {
               <BlockerResolutionPanel model={model} />
             </div>
 
-            <aside className="command-side" aria-label="Decisions and upcoming response work">
-              <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={sidebarFactKeys} visibleCount={2} excludeKeys={embeddedFactKeys} />
+            <aside className="command-side" aria-label="Upcoming response work and plan-affecting decisions">
               <section className="upcoming-panel" aria-labelledby="upcoming-title">
                 <div className="section-heading-row">
                   <div>
@@ -560,6 +559,7 @@ export function IncidentPage(): React.JSX.Element {
                   </details>
                 ) : null}
               </section>
+              <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={sidebarFactKeys} visibleCount={1} excludeKeys={embeddedFactKeys} title="Plan-affecting unknowns" />
               <NeedsAttentionPanel model={model} />
             </aside>
           </div>
@@ -618,7 +618,7 @@ export function IncidentPage(): React.JSX.Element {
           <BulkWorkRecorder snapshot={snapshot} definitions={pack.actions} onSaved={saved} />
           <RapidActionRecorder snapshot={snapshot} onSave={saveAction} />
           <CorrectionPanel snapshot={snapshot} onSaved={saved} />
-          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} visibleCount={3} />
+          <QuickFactPanel snapshot={snapshot} onAnswer={answerFact} priorityKeys={prioritizedFacts} visibleCount={3} showAllWhenNoPriority />
           <h3>Outstanding work queue</h3>
           <p className="muted">Compact rows intentionally omit instructions and forms. Execute the current task in Navigator, or use rapid recording above for work already performed.</p>
           <TaskQueue items={model.outstandingActions.slice(0, 8)} emptyMessage="No outstanding deterministic actions are currently visible." />

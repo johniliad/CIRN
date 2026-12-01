@@ -79,13 +79,13 @@ The current action card is intended to support a simple sequence:
 
 1. understand why the action matters;
 2. answer embedded assessment questions where shown;
-3. start the work;
-4. save progress notes while work continues;
+3. do the work;
+4. optionally save a progress/result note while work continues;
 5. complete it, record a blocker, or choose another outcome with rationale.
 
-Before work starts, CIRN does not treat note capture as the primary task. After **Start working**, the card enters an explicit in-progress state and exposes the progress/result note. **Save progress note** preserves work-in-progress context without falsely marking the task complete.
+The presented task is implicitly active: there is no separate **Start working** step. The note and completion controls are available immediately so the responder can finish the task with the fewest possible interactions. **Save note** preserves work-in-progress context without falsely marking the task complete.
 
-**Already completed** is available for work performed before CIRN was opened. Use it when the work genuinely occurred; do not use it merely to bypass assessment.
+If the task was already performed before CIRN was opened, complete it directly and use the optional time/performer fields, or use **Record** when the work was outside the recommended sequence.
 
 ### 3.4 Embedded questions and plan consequences
 
@@ -210,13 +210,13 @@ Answer the questions inside the current action using the best current evidence:
 
 Do not guess “no” merely to make the interface quiet. Unknown is operationally meaningful.
 
-### Step 3 — Start the current action explicitly
+### Step 3 — Work the presented current action
 
-Click **Start working** when work actually begins. This separates not-started work from active work and creates a visible started time.
+The Navigator presents only one primary current task and treats it as active. There is no separate start button or task-workspace mode.
 
 ### Step 4 — Preserve progress when interrupted
 
-Use **Save progress note** to record:
+Use **Save note** to record:
 
 - what has been done;
 - what remains uncertain;

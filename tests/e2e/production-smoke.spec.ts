@@ -22,7 +22,7 @@ async function exerciseCoreWorkflow(page: Page, title: string): Promise<void> {
   const card = page.locator('.next-best-section [data-testid="action-card"]').first();
   await card.getByRole('group', { name: /Could anyone be physically harmed/ }).getByRole('button', { name: 'I don’t know yet' }).click();
   await expect(page.getByText(/Assessment recorded:/)).toBeVisible();
-  await card.getByRole('button', { name: 'Start working' }).click();
+  await expect(card.getByRole('button', { name: 'Start working' })).toHaveCount(0);
   await card.getByLabel('Progress or result note — optional').fill('Synthetic smoke progress note.');
   await card.getByRole('button', { name: 'Complete and move on' }).click();
   await expect(page.getByRole('button', { name: 'Timeline', exact: true })).toBeVisible();

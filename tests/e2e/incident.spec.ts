@@ -20,7 +20,7 @@ test.describe('stress-first incident navigator', () => {
     await expect(page.getByTestId('navigator-orientation')).toBeVisible();
     await expect(page.locator('.journey-strip')).toBeVisible();
     await expect(page.locator('.orientation-counts')).toContainText('open');
-    await expect(page.getByRole('heading', { name: 'Decide now' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Plan-affecting unknowns' })).toBeVisible();
     await expect(page.getByText('Could anyone be physically harmed')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Up next' })).toBeVisible();
     await expect(page.locator('.next-best-section')).not.toContainText('Predicate result');
@@ -34,12 +34,9 @@ test.describe('stress-first incident navigator', () => {
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
     const actionTitle = await card.locator('h3').innerText();
     await expect(card).toContainText('Done means:');
-    await expect(card).toContainText('Choose Start working when you begin. The progress note and completion controls will then appear.');
-    await expect(card.getByLabel('Progress or result note — optional')).toHaveCount(0);
-    await card.getByRole('button', { name: 'Start working' }).click();
-    await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
-    await expect(card).toContainText('Add progress notes while working. When the task is finished, choose Complete and move on.');
-    await expect(card.getByLabel('Progress or result note — optional')).toBeFocused();
+    await expect(card.getByRole('button', { name: 'Start working' })).toHaveCount(0);
+    await expect(card.getByLabel('Progress or result note — optional')).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Complete and move on' })).toBeVisible();
     await card.getByLabel('Progress or result note — optional').fill('Initial preservation request sent; follow-up verification required.');
     await card.getByText('Optional evidence, time and performer').click();
     await card.getByLabel('Evidence or reference — optional').fill('Ticket IR-1001');
@@ -54,38 +51,35 @@ test.describe('stress-first incident navigator', () => {
   });
 
 
-  test('uses the Navigator command panel as the only task workspace with an explicit start state', async ({ page }) => {
+  test('uses the Navigator command panel as the implicit current-task workspace without a start action', async ({ page }) => {
     await createCase(page, 'Unified task workspace incident');
 
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
-    await expect(card.getByRole('button', { name: 'Start working' })).toBeVisible();
-    await expect(card.getByRole('button', { name: 'Complete and move on' })).toHaveCount(0);
-    await expect(card.getByRole('button', { name: 'Save progress note' })).toHaveCount(0);
-    await expect(card.getByRole('button', { name: 'Already completed' })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Start working' })).toHaveCount(0);
+    await expect(card.getByRole('button', { name: 'Already completed' })).toHaveCount(0);
+    await expect(card.getByLabel('Progress or result note — optional')).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Complete and move on' })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Save note' })).toBeVisible();
     await expect(page.getByRole('button', { name: /task workspace/ })).toHaveCount(0);
     await expect(page.locator('[data-testid="task-queue-row"] button')).toHaveCount(0);
+    await expect(page.locator('.upcoming-panel .status-label')).toHaveCount(0);
 
-    await card.getByRole('button', { name: 'Start working' }).click();
-    await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
-    await expect(card.getByRole('button', { name: 'Complete and move on' })).toBeVisible();
-    await expect(card.getByRole('button', { name: 'Save progress note' })).toBeVisible();
     await card.getByLabel('Progress or result note — optional').fill('Initial triage is underway; safety confirmation is still pending.');
-    await card.getByRole('button', { name: 'Save progress note' }).click();
+    await card.getByRole('button', { name: 'Save note' }).click();
     await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Up next' })).toBeVisible();
     await expect(page.locator('.navigator-main [data-testid="action-card"]')).toHaveCount(1);
     await expect(page.getByRole('button', { name: /task workspace|Back to Navigator/ })).toHaveCount(0);
   });
 
-  test('supports direct recording when the current task was already completed', async ({ page }) => {
+  test('supports direct completion when the current task was already performed', async ({ page }) => {
     await createCase(page, 'Already completed task incident');
 
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
     const actionTitle = await card.locator('h3').innerText();
-    await card.getByRole('button', { name: 'Already completed' }).click();
     await expect(card.getByLabel('Progress or result note — optional')).toBeVisible();
     await card.getByLabel('Progress or result note — optional').fill('Safety and essential-continuity impact were assessed before CIRN was opened.');
-    await card.getByRole('button', { name: 'Record completion' }).click();
+    await card.getByRole('button', { name: 'Complete and move on' }).click();
     await expect(page.locator('.next-best-section [data-testid="action-card"] h3')).not.toHaveText(actionTitle);
   });
 
@@ -346,7 +340,6 @@ test.describe('stress-first incident navigator', () => {
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
     await card.locator('.quick-fact', { hasText: 'Could anyone be physically harmed' }).getByRole('button', { name: 'I don’t know yet', exact: true }).click();
     await expect(page.locator('.answer-consequence')).toContainText('no immediate plan change');
-    await card.getByRole('button', { name: 'Start working' }).click();
     await card.getByPlaceholder('What was done, what remains uncertain, or what the next person needs').fill('Initial containment notes: finance workstation isolated; identity reset still uncertain.');
     await card.getByRole('button', { name: 'Complete and move on' }).click();
 
@@ -369,8 +362,8 @@ test.describe('stress-first incident navigator', () => {
     await expect(page.locator('.navigator-footer')).toHaveCSS('position', 'static');
     await page.locator('.next-best-section').scrollIntoViewIfNeeded();
     const card = page.locator('.next-best-section [data-testid="action-card"]').first();
-    await expect(card.getByRole('button', { name: 'Start working' })).toBeVisible();
-    await card.getByRole('button', { name: 'Start working' }).click();
-    await expect(page.getByRole('heading', { name: 'Continue current task' })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Start working' })).toHaveCount(0);
+    await expect(card.getByLabel('Progress or result note — optional')).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Complete and move on' })).toBeVisible();
   });
 });

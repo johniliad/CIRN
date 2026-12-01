@@ -86,7 +86,7 @@ export function EmbeddedFactAssessment({ snapshot, onAnswer, questionKeys }: { s
   );
 }
 
-export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [], visibleCount = 1, excludeKeys = [] }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void>; priorityKeys?: readonly string[]; visibleCount?: number; excludeKeys?: readonly string[] }): React.JSX.Element | null {
+export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [], visibleCount = 1, excludeKeys = [], showAllWhenNoPriority = false, title = 'Critical questions' }: { snapshot: CaseSnapshot; onAnswer: (key: string, answer: FactAnswer) => Promise<void>; priorityKeys?: readonly string[]; visibleCount?: number; excludeKeys?: readonly string[]; showAllWhenNoPriority?: boolean; title?: string }): React.JSX.Element | null {
   const excluded = new Set(excludeKeys);
   const ordered = [...CORE_FACT_QUESTIONS].filter((question) => !excluded.has(question.key)).sort((left, right) => {
     const leftIndex = priorityKeys.indexOf(left.key);
@@ -95,14 +95,15 @@ export function QuickFactPanel({ snapshot, onAnswer, priorityKeys = [], visibleC
   });
   const prioritySet = new Set(priorityKeys);
   const prioritized = ordered.filter((question) => prioritySet.has(question.key));
-  if (!prioritized.length) return null;
+  if (!prioritized.length && !showAllWhenNoPriority) return null;
   const priorityCount = Math.max(1, Math.min(3, visibleCount));
-  const primary = prioritized.slice(0, priorityCount);
-  const secondary = [...prioritized.slice(priorityCount), ...ordered.filter((question) => !prioritySet.has(question.key))];
+  const primarySource = prioritized.length ? prioritized : ordered;
+  const primary = primarySource.slice(0, priorityCount);
+  const secondary = [...primarySource.slice(priorityCount), ...ordered.filter((question) => prioritized.length && !prioritySet.has(question.key))];
   const renderQuestion = (question: (typeof CORE_FACT_QUESTIONS)[number]): React.JSX.Element => <FactQuestionControl key={question.key} snapshot={snapshot} question={question} onAnswer={onAnswer} />;
   return (
     <section className="navigator-panel quick-facts-panel" aria-labelledby="quick-facts-title">
-      <h2 id="quick-facts-title">Decide now</h2>
+      <h2 id="quick-facts-title">{title}</h2>
       <p>Answer only what you know. “Unknown” is safe and is never treated as “no”; “suspected” keeps the question open.</p>
       <div className="quick-fact-list">{primary.map(renderQuestion)}</div>
       {secondary.length ? <details className="all-questions"><summary>Show all critical questions ({secondary.length} more)</summary><div className="quick-fact-list">{secondary.map(renderQuestion)}</div></details> : null}

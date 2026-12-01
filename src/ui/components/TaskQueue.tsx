@@ -18,6 +18,7 @@ export function TaskQueue({ items, emptyMessage = 'No tasks are currently visibl
       {items.map((item, index) => {
         const terminal = TERMINAL_STATES.has(item.state);
         const waiting = item.preconditions.length > 0;
+        const showStatus = !['PROPOSED', 'READY'].includes(item.state);
         return (
           <li key={item.key} className={`task-queue-row ${terminal ? 'task-queue-terminal' : ''}`} data-testid="task-queue-row">
             <div className="task-queue-row-content">
@@ -29,7 +30,7 @@ export function TaskQueue({ items, emptyMessage = 'No tasks are currently visibl
                   {waiting ? ' · waiting on earlier work' : ''}
                 </span>
               </span>
-              <span className={`status-label status-${item.state.toLowerCase()}`}>{item.statusLabel}</span>
+              {showStatus ? <span className={`status-label status-${item.state.toLowerCase()}`}>{item.statusLabel}</span> : null}
             </div>
           </li>
         );
